@@ -1,0 +1,2321 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=3cm, right=2.5cm]{geometry}
+
+% Типографика и шрифты
+\usepackage{microtype}
+\usepackage{parskip} % Разделение абзацев отступами без красной строки (опционально)
+\usepackage[normalem]{ulem} % опция normalem сохраняет стандартное поведение \emph (курсив)
+
+% Таблицы без вертикальных линий
+\usepackage{booktabs}
+
+%картинки цветные
+\usepackage{graphicx}
+
+% Цвета и ссылки
+\usepackage[dvipsnames]{xcolor}
+\definecolor{accentNavy}{RGB}{20, 45, 85}
+
+\usepackage{hyperref}
+\hypersetup{
+	colorlinks=true,
+	linkcolor=accentNavy,
+	citecolor=accentNavy,
+	urlcolor=accentNavy
+}
+
+% Стилизация заголовков
+\usepackage{titlesec}
+\titleformat{\section}
+{\normalfont\Large\bfseries\color{accentNavy}}{\thesection}{1em}{}
+
+%что-то умное математическое
+\usepackage{amsmath}
+\usepackage{amssymb} % \lesssim, \gtrsim
+\usepackage{esint}
+\usepackage{float}
+\usepackage{cancel} % зачёркивание слагаемых, обращающихся в 0
+
+\newcommand{\grad}{\mathop{\mathrm{grad}}\nolimits}
+\newcommand{\divop}{\mathop{\mathrm{div}}\nolimits}
+
+\begin{document}
+	
+	\section{Закон Кулона. Напряженность электростатического поля. Принцип суперпозиции.} 
+	\subsection{Закон Кулона (1785 г.)}
+	\[
+	|\vec{F}_{AB}| = |\vec{F}_{BA}| = k \frac{|q_1 q_2|}{r^2}
+	\]
+	Модель материальных точек (или точечных зарядов): заряды взаимодействуют друг с другом с силой, прямопропорциональной их произведению и обратнопропорциональной квадрату расстояния между ними. \\
+	\[
+	k = \frac{1}{4\pi\epsilon_0}
+	\]
+	Если рассматривается вещество: 
+	\[
+	|\vec{F} = \frac{|Q_1|Q_2}{4\pi\epsilon_0 r^2}
+	\] где $\epsilon$ - диэлектрическая проницаемость вещества в вакууме. \\ 
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=0.5\textwidth]{photo_exphys3s/1.1.jpg}
+		\caption{Взаимодействие двух точечных зарядов}
+		\label{fig:1.1}
+	\end{figure}
+	
+	\subsection{Напряженность электрического поля}
+	\[
+	\vec{F_{AB}} = \sum_i q_i \vec{E}(\vec{r_i})
+	\] где $\vec{E}(\vec{r_i}) = \sum_j \frac{q_i}{4\pi\epsilon_0 r_{ij}} \frac{\vec{r_i} - \vec{r_j}}{|\vec{r_i} - \vec{r_j}|}.$ \\
+	Физический смысл: силовая характеристика, равная силе, действующей на \uline{единичный положительный} заряд. \\ 
+	Свойства силовых линий (возможно, необязательно к указанию в ответе): 
+	\begin{enumerate}
+		\item Направление электростатического поля направлена по касатеоьной к силовой линии. 
+		\item Силовые линии электростатического поля начинаются на положительном заряде и заканчиваются на отрицательном или уходят в бесконечность. Магнитные линии не бывают замкнутыми!
+		\item Густота силовых линий характеризует модуль напряженности.
+		\item Силовые линии никогда не пересекаются. 
+	\end{enumerate}
+	
+	\subsection{Принцип суперпозиции}
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=0.5\textwidth]{photo_exphys3s/1.2.jpg}
+		\caption{Взаимодействие двух произвольных элементов}
+		\label{fig:1.2}
+	\end{figure}
+	Взаимодействие двух элементов (тел A и B) не зависит от других элементов. 
+	\[
+	\vec{F_{AB}} = \sum_{ij} \vec{F_{ij}} = \sum_{ij} \frac{q_i q_j}{4\pi\epsilon_0 r_{ij}} \frac{\vec{r_i} - \vec{r_j}}{|\vec{r_i} - \vec{r_j}|}
+	\] где $\vec{r_{ij}} = \vec{r_i} - \vec{r_j}$
+	Распределение зарядов по телу:
+	\begin{enumerate}
+		\item $\rho = \frac{dq}{dV}$ - объемная плотность заряда; $q = \iiint\limits_V \rho dV$
+		\item $\sigma = \frac{dq}{dS}$ - поверхностная плотность заряда; $q = \iint\limits_S \rho dS$
+		\item $\lambda = \frac{dq}{dl}$ - линейная плотность заряда; $q = \int_l \rho dl$
+	\end{enumerate}
+	
+	\section{Теорема Гаусса в пустоте}
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=0.5\textwidth]{photo_exphys3s/2.1.jpg}
+		\caption{Рисунок к формулировке}
+		\label{fig:2.1}
+	\end{figure}
+	\[
+	\vec{E}(\vec{r}) = \sum_i \frac{q_i}{4\pi\epsilon_0 R_i^2}
+	\]
+	\[
+	\vec{D}(\vec{r}) = \epsilon_0 \vec{E}(\vec{r})
+	\] где $\vec{D}$ - вектор электромагнитной индукции (электрического смещения) \\
+	Формулировка: Поток вектора электрической индукции через \uline{любую} замкнутую поверхность \uline{наружу} этой поверхности равен суммарному заряду, заключенному внутри этой поверхности. \\ 
+	Доказательство: (сначала для одного заряда)
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=0.5\textwidth]{photo_exphys3s/2.2.jpg}
+		\caption{Рисунок к доказательству}
+		\label{fig:2.2}
+	\end{figure}
+	$D_n \cdot dS = d\Phi$ - элементарный поток вектора электрической индукции $D_n$ (проекция $\vec{D}$ на $\vec{n}$) через площадку dS.  \\
+	> Пояснения к рисунку: $d\omega$ - телесный угол конуса, который мы опускаем из точки O на основание неизвестного рельефа $dS$. $d\sigma$ - гладкий участок сферы, которым мы заменяем «неприятное» основание нашего конуса. Причем оба основания (поверхности) конуса содержат точку P, через которую проходят $\vec{D}, \vec{n}$\\
+	\[
+	\Phi = \oint d\Phi = \oiint\limits_S D_n dS
+	\]
+	\[
+	d\sigma = dS cos\theta = |OP|^2 d\omega
+	\]
+	\[
+	D = \frac{q}{4\pi|OP|^2}
+	\]
+	\[
+	d\Phi = \frac{q}{4\pi{OP}^2} cos\theta dS = \frac{q}{4\pi{OP}^2} d\sigma= \frac{q}{4\pi|OP|^2} |OP|^2 d\omega = \frac{q}{4\pi} d\omega
+	\]
+	\[
+	\Phi = \oint d\Phi = \frac{q}{4\pi} \oint d\omega = \frac{q}{4\pi} \cdot 4\pi = q
+	\]
+	Если зарядов несколько $q_1, q_2, ..., q_n$, то по принципу суперпозции $\Phi = \Phi_1 + \Phi_2 + ... + \Phi_3 \implies \oiint\limits_S D_n dS = \sum_i q_i$ 
+	
+	\section{Потенциал электростатического поля. Связь напряженности и потенциала}
+	\subsection{Потенциал электростатического поля}
+	\subsection{Связь напряжения и потенциала} 
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=0.5\textwidth]{photo_exphys3s/3.jpg}
+		\caption{Рисунок к вопросу}
+		\label{fig:3}
+	\end{figure}
+	\[
+	\vec{E}(\vec{r}) = \sum_i \frac{q_i}{4\pi\epsilon_0 R_i^2}(\vec{r} - \vec{r_i})
+	\]
+	\[
+	E_x(r) = \sum_i\frac{q_i}{4\pi\epsilon_0 R_i^3 (x - x_i)}
+	\]
+	\[
+	R_i = \sqrt{(x-x_i)^2 + (y-y_i)^2 + (z - z_i)^2}
+	\]
+	\[
+	\frac{\partial}{\partial x} (\frac{1}{R_i}) = -\frac{1}{R_i^2} \frac{\partial R_i}{\partial x} = - \frac{1}{R_i^2} \frac{1}{2} \frac{2 (x - x_i)}{R_i} = - \frac{x - x_i}{R_i^3}
+	\]
+	\[
+	E_x(r) = -\sum_i \frac{q_i}{4\pi\epsilon_0} \frac{\partial}{\partial x} \frac{1}{R_i} = - \frac{\partial}{\partial x} \sum_i \frac{q_i}{4 \pi \epsilon_0 R_i}
+	\]
+	\[
+	\phi(r) = \sum_i \frac{q_i}{4\pi\epsilon_0r_i} \implies E_x(r) = -\frac{\partial \phi}{\partial x}, E_y = -\frac{\partial \phi}{\partial y}, E_z = -\frac{\partial \phi}{\partial z} 
+	\]
+	\[
+	\vec{E} = \vec{i} E_x + \vec{j} E_y + \vec{k} E_z = - (\vec{i} \frac{\partial \phi}{\partial x} + \vec{j}\frac{\partial \phi}{\partial y} + \vec{k} \frac{\partial \phi}{\partial z}) = -\operatorname{grad}\phi(r)
+	\]
+	\[
+	E_l = -\operatorname{grad} \phi = -\frac{\partial \phi}{\partial l}
+	\]
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=0.5\textwidth]{photo_exphys3s/3.2.jpg}
+		\caption{}
+		\label{fig:3.2}
+	\end{figure}
+	
+	\section{Потенциал электростатического поля. Физический смысл потенциала}
+	\subsection{Потенциал электростатического поля}
+	\subsection{Физический смысл потенциала}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.5\textwidth]{photo_exphys3s/4.1.jpg}
+		\caption{К физическому смыслу потенциала}
+		\label{fig:4.1}
+	\end{figure}
+	Перемещаем q из N в M квазиравновесным (без ускорения) способом (рис. 7).
+	\[
+	\vec{F} + \vec{F_{\text{эл}}} = 0 \implies \vec{F} = - \vec{F_\text{эл}} = -q\vec{E} 
+	\]
+	\[
+	\partial A = (\vec{F}, d\vec{l}) \implies A_{NM} = \int_N^M -q (\vec{E}, d\vec{l}) = -q \int_N^M E_l dl = -q \int_N^M -\frac{\partial\phi}{\partial l} dl = q \int_N^M d\phi = q(\phi_M - \phi_N)
+	\]
+	\[
+	A_{\text{эл}} = q (\phi_M - \phi_N) \implies W_\text{п} = q\phi
+	\]
+	Если $M \to \infty$, то $W_\text{пот}(\infty) = 0 \implies A_\text{эл} = q\phi_N$. 
+	Таким образом, физический смысл потенциала заключается в том, что он является характеристикой, равной работе поля для переноса единичного положительного заряда из данной точки на бесконечность.
+	\uline{Замечания:}
+	\begin{enumerate}
+		\item Если т. N совпадает с т. M, то $A_\textit{поля} \implies \oint\delta A_\textit{поля} = 0 \implies$ электростатические силы консервативны. 
+		\item $A = q(\phi_M - \phi_N) = W_\textit{кон} - W_\textit{нач}$. 
+	\end{enumerate}
+	\subsection{Потенциальная энергия заряженного тела}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.4\textwidth]{photo_exphys3s/4.2.jpg}
+		\caption{К разбиению тела на малые части}
+		\label{fig:4.2}
+	\end{figure}
+	Разобъем тело на бесконечное малые части, каждая из которых будет иметь заряд $q_i$ $\implies Q = \sum_{i=1}^N q_i$. \\
+	Исходя из приницпа суперпозиции каждые 2 элемента взаимодействуют друг с другом по закону Кулона, \uline{независимо от наличия других малых частей}: $W = \sum_{i,j} W_{ij}$, где $W_{ij}$ - потенциальная энергия взаимодействия $q_i$ и $q_j$, а W - потенциальная энергия системы. \\ 
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.4\textwidth]{photo_exphys3s/4.3.jpg}
+		\caption{К совершению работы}
+		\label{fig:4.3}
+	\end{figure}
+	\[
+	A = q_i \phi(r_{ij}) - q_j \cdot 0 = q_j \frac{q_i}{4\pi\epsilon r_{ij}} = \frac{q_i q_j}{4\pi\epsilon r_{ij}} = W_{ij} \implies W = \frac{1}{2} \sum_{i, j, i \neq j} \frac{q_i q_j}{4\pi\epsilon_0 r_{ij}}
+	\]
+	
+	\section{Два фундаментальных свойства электростатического поля в пустоте.}
+	\begin{enumerate}
+		\item $\oint_L (\vec{E}, d\vec{l}) = \oint_L E_l dl = 0$. Циркуляция вектора напряженности электростатического поля по любому замкнутому контуру равно 0. \\
+		Док-во: $\delta A = (\vec{F}_\textit{эл}, d\vec{l}) = (q\vec{E}, d\vec{l}) = q(\vec{E}, d\vec{l}); A = \oint_L \delta A = 0 \implies \oint_L q(\vec{E}, d\vec{l}) = 0 \implies q \oint (\vec{E}, d\vec{l}) = 0  \implies \oint_L (\vec{E}, d\vec{l}) = 0$
+		\item т. Гаусса $\oiint D_n dS = Q$. Формулировку и доказательство см. вопрос 2. 
+	\end{enumerate}
+	
+	\section{Условие равновесного распределения зарядов на примере заряженного проводника}
+	Для нахождения равновесного состояния используем принцип виртуальных перемещений. Будем искать минимум потенциальной энергии взаимодействия зарядов методом неопределенных коэффициентов Лагранжа. \\
+	Условие связи: $\sum_i = q_i = Q$. Вариация: $W = \frac{1}{2} \sum_{ij}\frac{q_i q_j}{4\pi\epsilon_0 r_i}$ \\ 
+	Составим вариационное уравнение: 
+	\[
+	\delta W = \alpha \delta (\sum_i q_i) = 0 (*)
+	\]
+	Рассмотрим $\delta W = \delta(\frac{1}{2} \sum_{ij, i\neq j} \frac{q_i q_j}{4\pi\epsilon_1 r_{ij}} = \frac{1}{2} \sum_{ij, i\neq j} \frac{\delta q_i q_j}{4\pi\epsilon_0 r_{ij}} + \frac{1}{2} \sum_{ij, i \neq j} \frac{q_i \delta q_j}{4\pi\epsilon_0 r_{ij}} = \sum_{ij, i\neq j} \frac{q_i \delta q_j}{4\pi\epsilon_0 r_{ij}} = \sum_i (\sum_{j, i\neq j} \frac{q_i}{4\pi\epsilon_0 r_{ij}}) \delta q_i = \sum_i \phi(r_i) \delta q_i$ \\
+	Из вариацонного условия (*): \\
+	$ \sum_i \phi (r_i) \delta q_i  - \alpha \delta (\sum_i q_i) = 0 \implies \sum_i \phi (r_i) \delta q_i - \sum_i \alpha \delta q_i = 0 \implies \sum_i (q(r_i) - \alpha) \delta q_i = 0$ \\
+	Это условие выполняется при \uline{любых} варьирующих $\delta q_i = 0$. Следовательно, $\phi (r_i) - \alpha = 0 \implies \phi (r_i) = \alpha = const$ \\
+	При равновесном распределении в любой точке проводника потенциал - константа. 
+	
+	\section{Свойства равновесного распределения зарядов в проводнике}
+	\begin{enumerate}
+		\item Напряженность электрического поля внутри проводника во всех его точках равна 0. $\vec{E} = -grad \phi$, но $\phi = const \implies \vec{E} = -grad \phi = 0$. 
+		\item Объемная плотность электрического заряда проводника равна 0 ($\rho = 0$). \\
+		Док-во: возьмем любую точку на проводнике и окружим ее некой Гауссовой поверхностью.
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=0.4\textwidth]{photo_exphys3s/7.1.jpg}
+			\caption{К п.2}
+			\label{fig:7.1}
+		\end{figure}
+		Тогда $\oiint D_n dS = \iiint_v \rho dV$. $\vec{E} = 0 \implies \vec{D} = 0 \implies \oiint_S D_n dS = 0 \implies \iiint_V \rho dV = 0$. \\
+		$v_\textit{мал} \implies \iiint_V \rho V = 0 \implies \rho = 0$. 
+		\item Напряженность электрического поля в любой точке поверхности проводника перпендикулярна его внешней поверхности. \\
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=0.4\textwidth]{photo_exphys3s/7.2.jpg}
+			\caption{К п.3}
+			\label{fig:7.2}
+		\end{figure}
+		Док-во: $\phi (M) = \phi(M_1) = const \implies \frac{\Delta \phi}{\Delta l} = 0 \implies \frac{d\phi}{dl} = 0$. \\
+		$\frac{d\phi}{dl} = grad_l \phi = 0 \implies [E_l = -grad_l \phi] \implies E_l = 0 \implies \vec{E} \uparrow\uparrow \vec{n}$. 
+		\item $E = \frac{\sigma}{\epsilon_0}$, где $\sigma$ - поверхностная плотность заряда в данной точке проводника. \\
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=0.4\textwidth]{photo_exphys3s/7.3.jpg}
+			\caption{К п.4}
+			\label{fig:7.3}
+		\end{figure}
+		Док-во: $\oiint D_n dS = \iint_{S_1} D_n dS + \iint_{S_2} D_n dS + \iint_\textit{бок} D_n dS$. Первое слагаемое уходит в 0 по первому свойству, а третье слагаемое - по третьему. Далее: $ \iint_{S_2} D_n dS = D \cdot S_2$ \\
+		$Q = \sigma \cdot S_3 \implies D \cdot S_2 = \sigma \cdot S_3 \implies [S_2 = S_3] \implies D = \sigma \implies E = \frac{D}{\epsilon_0} \implies E = \frac{\sigma}{\epsilon_0}$. 
+	\end{enumerate}
+	\section{Уравнение Лапласа и Пуассона. Краевая задача электростатики}
+	\subsection{Уравнение Лапласа и Пуассона}
+	Теорема Гаусса в пустоте: $\oiint_S D_n dS = Q$, а также известно, что $Q = \iiint_V \rho dV$. \\
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.4\textwidth]{photo_exphys3s/8.jpg}
+		\caption{Для любой точки M вожем выделить замкнутую Гауссову поверхность с некоторым объемом V}
+		\label{fig:8}
+	\end{figure}
+	Таким образом: 
+	\[
+	\oiint_S D_n dS = \iiint_V \rho dV \implies [\textit{по теореме Гаусса-Остроградского}] \implies \iiint_V div \vec{D} dV = \iiint_V \rho dV \implies [\textit{выберем некоторый малый объем v}] \implies \div \vec{D} v = \rho v \implies \div \vec{D} = \rho
+	\] - теорема Гаусса в дифференциальном виде. \\ 
+	$\vec{D} = \epsilon_0 \vec{E}$; $\vec{E} = -\grad \phi \implies \vec{D} = -\epsilon_0 \grad \phi \implies \divop \vec{D} = -\epsilon_0 \divop \grad \phi = -\epsilon_0 \nabla^2 \phi \implies -\epsilon_0 \nabla^2 \phi = \rho \implies \nabla^2 \phi = -\frac{\rho}{\epsilon_0} \equiv \Delta \phi = -\frac{\rho}{\epsilon_0}$ - уравнение Пуассона. \\
+	Если $\rho = 0 \implies [\Delta \phi = 0]$ - уравнение Лапласа \\
+	\subsection{Краевая задача электростатики}
+	Задание граничных условий для нахождения однозначного решения этих уравнений называется краевой задачей электростатики. 
+	
+	\section{Поле, созданное точечным диполем.} 
+	Диполь - заряженный  объект из 2х точечных зарядов равных по модулю и противоположных по знаку на расстоянии l: $\vec{p} = q \vec{l}$ \\
+	Диполь называется точечным, если $l \to 0, q \to \infty$, т.е. $\vec{p} = \lim_{q\to\infty, l\to0} \frac{q}{\vec{l}}$. \\
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.4\textwidth]{photo_exphys3s/9.jpg}
+		\caption{}
+		\label{fig:9}
+	\end{figure}
+	$|R| >> l$ \\
+	\[
+	\phi_M = -\frac{q}{4\pi\epsilon_0 R_0} + \frac{q}{4\pi\epsilon_0 R}
+	\]
+	\[
+	\vec{R} = \vec{R_0} - \vec{l} \implies R^2 = R_0^2 - 2 (\vec{R_0}, \vec{l}) + l^2 \approx R_0^2 - 2 (\vec{R_0}, \vec{l})
+	\]
+	\[
+	R^2 = R_0^2 (1 - 2\frac{(\vec{R_0}, \vec{l})}{R_0^2} \implies R = R_0 \sqrt{1 - \frac{2(\vec{R_0}, \vec{l})}{R_0^2}} 
+	\]
+	Тут точно должны быть какие-то слова
+	\[
+	\vec{E} = -\grad q = - \frac{1}{4\pi\epsilon_0} grad \frac{(\vec{p}, \vec{r})}{r^3} \implies [\grad \frac{1}{r^3} = - \frac{3}{r^4} \grad r = -\frac{\vec{r}}{r^5} \implies 
+	\]
+	\[
+	\frac{1}{R} = \frac{1}{R_0\sqrt{1 - \frac{2(\vec{R}_0, \vec{l})}{R_0^2}}} \approx \frac{1}{R_0} \left[1 + \frac{(\vec{l}, \vec{R}_0)}{R_0^2}\right] \implies \phi_M = -\frac{q}{4\pi\epsilon_0 R_0} + \frac{q}{4\pi\epsilon_0 R_0} + \frac{q (\vec{l}, \vec{R}_0)}{4\pi\epsilon_0 R_0^3} = \frac{(\vec{p}, \vec{R}_0)}{4\pi\epsilon_0 R_0^3}
+	\]
+	\[
+	\implies \vec{E} = -\frac{1}{4\pi\epsilon_0} \left[\frac{\vec{p}}{r^3} - \frac{3(\vec{p}, \vec{r})\vec{r}}{r^5}\right]
+	\]
+	
+	\section{Электростатическое поле в диэлектрике. Вектор электрической поляризации. Связь электрических векторов.}
+	\subsection{Электростатическое поле в диэлектрике} 
+	Диэлектрики - вещества, практически не содержащие свободных зарядов. При внесении диэлектрика во внешнее электростатическое поле $E_0$ происходит процесс поляризации: связанные заряды смещаются из положений равновесия, либо дипольные молекулы ориентируются по полю. В результате на поверхностях и в объеме диэлектрика возникают нескомпенсированные связанные заряды с объемной плотностью $\rho'$ и поверхностной плотностью $\sigma'$. 
+	\subsection{Вектор электрической поляризации}
+	$\vec{P}$ - вектор поляризации. $\vec{P} \cdot dV = \sum_i \vec{p_i}$ - суммарный дипоьльный момент объема dV.  Из последнего выражения можно выразить: $\vec{P} = \frac{\sum_i \vec{p_i}}{dV}$. Т.о. вектор поляризации - дипольный момент единичного объема dV. \\
+	Вектор поляризации состоит из двух составляющих: $\vec{P} = \vec{P_o} + \vec{P_\textit{инд}}$, где $\vec{P_o}$ - спонтанная поляризация (например, сегнетова соль), $\vec{P_\textit{инд}}$ - индуцированная поляризация. \\
+	\subsection{Связь электрических векторов}
+	$\vec{P} = (\epsilon - 1)\epsilon_0 \vec{E}$. Учитывая, что $\ae = \epsilon - 1$ - диэлектрическая восприимчивость: 
+	\[
+	\vec{D}(\vec{r}) = \epsilon_0 \vec{E}(\vec{r}) + \vec{P}(\vec{r}) = \epsilon_0 \vec{E}(r) + (\epsilon - 1) \epsilon_0 \vec{E}(\vec{r}) =  \epsilon\epsilon_0\vec{E}(\vec{r})
+	\]
+	\[
+	\implies \vec{D}(\vec{r}) = \epsilon\epsilon_0\vec{E}(\vec{r})
+	\]
+	
+	\section{Связь вектора электрической поляризации с объемной и поверхностной плотностями связанного заряда}
+	Эквивалентые данной поляризации связанные электрические заряды вычисляются по формулам: $\rho' = -\divop \vec{P}, \sigma' = P_n $, причем диэлектрик находится в пустоте, а $\vec{n}$ - внешняя нормаль. \\
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.4\textwidth]{photo_exphys3s/11.1.jpg}
+		\caption{}
+		\label{fig:11.1}
+	\end{figure}
+	На рисунке: q - источник поля, а $\vec{r_q}$ - задает положение источника пока, $\vec{r_a}$ - задает положение точки наблюдателя. \\ 
+	\[
+	\phi_\textit{1дип}  = \frac{1}{4\pi\epsilon_0} \frac{(\vec{P}, \vec{r})}{r^3}
+	\]
+	\[
+	d\phi = \sum \phi_\textit{1дип} = \sum_i \frac{1}{4\pi\epsilon_0} \frac{(\vec{P_i}, \vec{r_i})}{r^3} = \frac{1}{4\pi\epsilon_0} \frac{\sum (\vec{P_i}, \vec{r_i})}{r^3} \implies q_M = \iiint_V \frac{1}{4\pi\epsilon_0} \frac{(\vec{P}, \vec{r})}{r^3} dV
+	\]
+	\[
+	\vec{r} = \vec{r_a} - \vec{r_b} \implies r = \sqrt{(x_a - x_q)^2 + (y_a - y_q)^2 + (z_a - z_q)^2}
+	\]
+	\[
+	\frac{\delta}{\delta x_q} \frac{1}{r} = -\frac{1}{r_0} \frac{\delta}{\delta x_q} = \frac{x_a - x_q}{r^3}
+	\]
+	\[
+	\implies \grad_q \frac{1}{r} = \frac{\vec{r}}{r^3}
+	\]
+	\[
+	\implies \frac{\vec{P}, \vec{r}}{r^3} = (\vec{P}, \grad_q \frac{1}{r})
+	\]
+	\[
+	\divop \phi \vec{a} = \phi \divop \vec{a} + \grad (\phi, \vec{a}); \phi = \frac{1}{r}; \vec{a} \equiv \vec{P}
+	\]
+	\[
+	\implies \divop \frac{\vec{P}}{\vec{r}} = \frac{1}{2}\divop_a\vec{P} + \grad_q \frac{1}{r}
+	\]	
+	\[
+	\implies (\vec{P}, \grad_q \frac{1}{r}) = \divop_q \frac{\vec{P}}{\vec{r}} - \frac{1}{r} \divop_q \vec{P} = \frac{(\vec{P}, \vec{r})}{r^3}
+	\]
+	\[
+	\implies \phi = \frac{1}{4\pi\epsilon_0} \iiint_V \divop_q \frac{\vec{P}}{\vec{r}} dV - \frac{1}{4\pi\epsilon_0} \iiint_V \frac{1}{r} \divop_q \vec{P} dV
+	\]
+	К первому члену разности применим теорему Гаусса-Остроградского: 
+	\[
+	\phi = \oiint_S \frac{P_n}{4\pi\epsilon_0r} dS + \iiint_V \frac{-\divop_q \vec{P}}{4\pi\epsilon_0r} dV = \oiint_S \frac{\sigma' dS}{4\pi\epsilon_0r} + \iiint_V \frac{\rho' dV}{4\pi\epsilon_0r}
+	\]
+	Итого: 
+	\[
+	\implies \sigma' = P_n; \rho' = -\divop \vec{P}
+	\]
+	Следствие: в любом диэлектрике сумма связанных зарядов всегда равна 0. 
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.4\textwidth]{photo_exphys3s/11.2.jpg}
+		\caption{К следствию. vec\{n\} $\equiv \vec{n}$ - нормаль}
+		\label{fig:11.2}
+	\end{figure}
+	\[
+	Q' = \iiint_V \rho' dV + \oiint_S \sigma' dS = \iiint_V (-\divop \vec{P}) dV + \oiint P_n dS
+	\]
+	\[
+	\implies [\text{по т. Гаусса-Остроградского}] \implies \iiint_V (-\divop \vec{P}) dV + \iiint_V \divop \vec{P} dV = 0 
+	\]
+	
+	\section{Теорема Гаусса при наличии диэлектрика.}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.4\textwidth]{photo_exphys3s/12.1.png}
+		\caption{т. Гаусса с диэлектриком}
+		\label{fig:12.1}
+	\end{figure}
+	Формулировка: поток вектора электрической индукции через \uline{любую} замкнутую поверхность \uline{наружу} этой поверхности равен \uline{свободному} заряду, заключенному внутри этой поверхности. \\
+	Доказательство: пусть $S_3$ - площадь поверхности диэлеткрика внутри гауссовой поверхности, а $V_3$ - объем диэлектрика внутри гауссовой поверхности. Тогда:
+	\[
+	Q' = \iint_S \sigma' dS + \iiint_{V_3} \rho' dV = \iint_{S_3} D_n dS - \iiint_{V_3} \divop \vec{P} dV = \iint_{S_3} D_n dS - \oiint_{S_3 + S_2} D_n dS = -\iint_{S_2} D_n dS
+	\]
+	\[
+	\oiint_{S_1} P_n dS = 0 \implies Q' = -\oiint_{S_1} P_n dS - \iint_{S_3} P_n dS = -\oiint P_n dS
+	\]
+	\[
+	\oiint \epsilon_0 E_n dS = Q - \oiint_S P_n dS \implies \oiint_S (\epsilon_0 E_n + P_n)dS = Q \implies \oiint D_n dS = Q
+	\]
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.4\textwidth]{photo_exphys3s/12.2.jpg}
+		\caption{}
+		\label{fig:12.2}
+	\end{figure}
+	
+	\section{Энергия электрического поля. Конденсаторы}
+	\subsection{Конденсаторы}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.4\textwidth]{photo_exphys3s/13.3.jpg}
+		\caption{}
+		\label{fig:13.3}
+	\end{figure}
+	Конденсатор - система проводников, локализирующих электрическое поле в определенной области. \\ 
+	Емкость конденсатора не зависит от других тел и определяется только его размерами, геометрией и наполнением (диэлектриком внутри). \\
+	\[
+	C = \frac{q}{\phi_1 - \phi_2}. \text{Для проводника: } C = \frac{q}{\phi}
+	\]
+	\subsection{Энергия электрического поля.}
+	% многа многа рисункаф
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.4\textwidth]{photo_exphys3s/13.1.png}
+		\caption{}
+		\label{fig:13.1}
+	\end{figure}
+	\[
+	\vec{F_\textit{эл}} = -q \vec{E}_+ = \frac{-q\sigma}{2\epsilon\epsilon_0}
+	\]
+	\[
+	\vec{F} + \vec{F_\textit{эл}} = 0 \implies \vec{F} = \frac{q \sigma \vec{i}}{2\epsilon\epsilon_0}
+	\]
+	\[
+	\delta A = F \cdot dl = \frac{q \sigma}{2 \epsilon \epsilon_0} dl
+	\]
+	\[
+	A_{12} = \frac{\sigma^2 S}{2\epsilon\epsilon_0} (l_2 - l_1) = \frac{\sigma^2 S \Delta l}{2\epsilon\epsilon_0} = W_2 - W_1
+	\]
+	\[
+	\Delta W = \frac{\sigma^2 S \Delta l}{2\epsilon\epsilon_0} = \frac{\sigma^2}{2\epsilon\epsilon_0} \Delta V
+	\]
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.4\textwidth]{photo_exphys3s/13.2.png}
+		\caption{}
+		\label{fig:13.2}
+	\end{figure}
+	\[
+	E_\textit{внешн}  = 0
+	\] 
+	\[
+	E_\textit{внутр} = 2E_+ = \frac{\sigma}{\epsilon\epsilon_0} \implies \sigma = \epsilon\epsilon_0 E \implies \Delta W = \frac{\epsilon\epsilon_0 E^2}{2} \Delta V
+	\] откуда:
+	\[
+	\omega_\textit{эл} = \frac{\epsilon\epsilon_0 E^2}{2}
+	\] - объемная плотность энергии электрического поля
+	\[
+	W_\textit{эл} = \iiint_V \omega_\textit{эл} dV 
+	\] - энергия электрического поля
+	
+	\section{Изменение электростатических векторов на границе раздела двух диэлектриков}
+	% рис
+	\[
+	\oint E_l dl = 0 \implies \int_A^B E_l dl + \int_B^C E_l dl + \int_C^D E_l dl + \int_D^A E_l dl =
+	\]
+	Т.к. AB, CD имеют нулевую проекцию на границу раздела диэлектриков, соответствующие этим отрезкам интегралы зануляются. 
+	\[
+	= E_{2\tau} x - E_{1\tau} x = 0 \implies E_{2\tau} = E_{1\tau}
+	\]
+	\[
+	D = \epsilon\epsilon_0 E \implies E = \frac{D}{\epsilon\epsilon_0} \implies \frac{D_{1\tau}}{\epsilon\epsilon_0} = \frac{D_{2\tau}}{\epsilon\epsilon_0} \implies \frac{D_{1\tau}}{D_{2\tau}} = \frac{\epsilon_1}{\epsilon_2} 
+	\]
+	\[
+	\oiint D_n dS = 0 \implies \iint_\textit{бок} D_n dS + \iint_{S1} D_{n1} dS + \iint_{S2} D_{n2} dS = -D_{n1} S_1 + D_{n2} D_2 = 0 \implies D_{n1} = D_{n2}
+	\]
+	\[
+	D = \epsilon\epsilon_0E \implies \epsilon_1 \epsilon_0 E_{1n} = \epsilon_2 \epsilon_0 E_{2n} \implies \frac{E_{1n}}{E_{2n}} = \frac{\epsilon_2}{\epsilon_1}
+	\]
+	где каждый из векторов $D, E$ раскладывается на две составляющие: тангенциальную и нормальную
+	
+	\section{Теорема Томсона в электростатике}
+	Формулировка: потенциальная энергия взаимодействия зарядов можно представить как энергию электрического поля, созданными этими зарядами во всем бесконечном пространстве, т.е. $W_\textit{проводник} = W_\textit{поля}$
+	Доказательство: \\
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.4\textwidth]{photo_exphys3s/14.1.jpg}
+		\caption{к т. Томсона}
+		\label{fig:14.1}
+	\end{figure}
+	\begin{enumerate}
+		\item \[ W = \frac{1}{2} \sum_{ij, i\neq 
+			j} \frac{q_i q_j}{4\pi\epsilon_0 r_{ij}} = \frac{1}{2} \sum_j q_j \sum_i \frac{q_i}{4\pi\epsilon_0 r_{ij}} = \frac{1}{2} \sum_j q_j \phi(r_j) = \frac{1}{2} \phi \sum_j q_j = \frac{1}{2} \phi Q = \frac{1}{2} \phi \oiint_S \sigma dS = \]
+		\[
+		=  \{ E_n = \frac{\sigma}{\epsilon_0} \} = \frac{1}{2} \oiint_S \phi\epsilon_0 E_n dS = \{ E_n = -\frac{d\phi}{dn} \} \implies W_\textit{проводник} = -\frac{\epsilon_0}{2} \oiint_S \phi \frac{d\phi}{dn} dS 
+		\]
+		\item 1-я формула Грина: $\oiint_{S + \sum} \phi \frac{d\phi}{d\nu} dS = \iiint_{\widetilde{v}} \phi \nabla^2 dV + \iiint_{\widetilde{v}} (\grad \phi)^2 dV$ \\
+		\[
+		\iint_\sum \phi \frac{d\phi}{d\nu} dS = 0 \to 0, \nabla^2\phi = 0 \implies \oiint_S \phi \frac{d\phi}{d\nu} dS = \iiint_{\widetilde{v}} (\grad^2 \phi) dV \implies
+		\]
+		\[
+		\implies -\oiint_S \phi \frac{d\phi}{dn}dS = \iiint_{\widetilde{v}} (\grad \phi)^2 dV \implies
+		\]
+		\[
+		\implies -\frac{\epsilon_0}{2}\oiint_S \phi \frac{d\phi}{dn} dS = \iiint_{\widetilde{v}} (\grad \phi)^2 dV \implies
+		\]
+		\[
+		\implies \{ \vec{E} = -\vec{\grad}\phi \} \implies -\frac{\epsilon_0}{2} \oiint_S \frac{\delta\phi}{\delta n} dS =
+		\]
+		\[
+		= \iiint_{\widetilde{v}} \frac{\epsilon_0 E^2}{2} dV = W_\textit{эл. поля} 
+		\]
+	\end{enumerate}
+	Итог: $W_\textit{эл. поля} = W_\textit{проводник}$. \\
+	Вывод: доказав эту теорему Томсон перевел теорию дальнодействия в теорию близкодействия, т.е. определил электрическому полю самостоятельное физическое существование как материального объекта.
+	
+	\section{Постоянный электрический ток. Основные дифференциальные законы постоянного тока}
+	\subsection{Постоянный электрический ток}
+	Электрическим током называют направленное движение электрических зарядов.
+	\[
+	I = \frac{\Delta q}{\Delta t} = \frac{dq}{dt}
+	\] - заряд за единицу времени, СИ: Кл/с = А \\
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.4\textwidth]{photo_exphys3s/15.1.jpg}
+		\caption{к плотности тока}
+		\label{fig:15.1}
+	\end{figure}
+	Из рисунка: рассмотрим dq (количество положительного электричества) через dS за время t до t + dt. Тогда $dq = j\cdot n\cdot dS\cdot dt \implies I = \iint_S j\cdot n\cdot dS$ \\
+	Свойства плотности тока: \\
+	\begin{enumerate}
+		\item $\oiint_S j\cdot n dS = 0 \implies \iiint_V \divop \vec{j} dV = 0 \implies \textit{\{v-мал\}} \implies v\divop \vec{j} = 0 \implies \divop \vec{j} = 0$. Т.о. дивергенция тока в любой точке проводника равна 0 (нет источников и стоков) \\
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=0.4\textwidth]{photo_exphys3s/15.2.jpg}
+			\caption{к свойствам плотности тока 1}
+			\label{fig:15.2}
+		\end{figure}
+		\item Т.к. ток не выхожит наружу проводника, то нормальная составляющая плотности тока в любой поверхности проводника равна 0: $j\cdot n \big|_{S} = 0$. \\
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=0.4\textwidth]{photo_exphys3s/15.3.jpg}
+			\caption{к свойствам плотности тока 2}
+			\label{fig:15.3}
+		\end{figure}
+	\end{enumerate}
+	\subsection{Основные дифференциальные законы постоянного тока}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.4\textwidth]{photo_exphys3s/15.4.jpg}
+		\caption{к плотности тока}
+		\label{fig:15.4}
+	\end{figure}
+	\[
+	\vec{E} = -\grad \phi
+	\]
+	\[
+	\oint_l E_l dl = 0
+	\]
+	\begin{enumerate}
+		\item Дифференциальный закон Ома (далее - ДЗО) в проводнике вне источника тока: $\vec{j}= \sigma \vec{E}$, где $\sigma$ - удельная теплопроводность (зависит от материала), $\rho = \frac{1}{\sigma}$ - удельное сопротивление.
+		\item ДЗО в проводнике внутри источника тока: $\vec{j} = \sigma (\vec{E} + \vec{E_0})$, где $E_0$ - сила неэлектрческого происхождения, действующая на единицу положительного заряда внутри источника.
+		\item закон Джоуля-Ленца:
+		\[
+		q \cdot dV \cdot dt = \delta Q = \frac{j^2}{\sigma} \cdot dV \cdot dt \implies q = \frac{j^2}{\sigma} 
+		\], q - объёмная плотность мощности Джоулева тепла
+		\[
+		Pdt = \iiint_V q\cdot dV\cdot dt
+		\]
+		\[
+		P = \iiint_V q dV
+		\]
+		\[
+		Q = \int P dt
+		\]
+	\end{enumerate}
+	\section{Постоянный электрический ток. Интегральные законы постоянного тока. Понятие ЭДС источника тока}
+	\subsection{Постоянный электрический ток}
+	см. раздел 16.1
+	\subsection{Интегральные законы постоянного тока. Понятие ЭДС источника тока}
+	
+	Рассмотрим два участка:
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.4\textwidth]{photo_exphys3s/16.1.jpg}
+		\caption{к понятию эдс источника тока}
+		\label{fig:16.1}
+	\end{figure}
+	\begin{enumerate}
+		\item 2a1: $\vec{j} = \sigma \vec{E}$. Из фундаментального свойства: $j_l = \sigma E_l$
+		\item 1b2: $\vec{j} = \sigma(\vec{E} + \vec{E_0})$. Из фундаментального свойства:  $j_l = \sigma (E_l + E_{0l})$
+	\end{enumerate}
+	Учитывая, что: 1. $I = j_l S = \textit{const}$ и 2. $\oint_l E_l dl = 0$ рассмотрим интегралы по каждому из участков: 
+	\[
+	\int_{2a1} E_l dl = \int_{2a1} \frac{jl}{\sigma} dl = \int_{2a1} \frac{j_l S}{S \sigma} dl = I \int_{2a1} \frac{1}{\sigma S} dl
+	\]
+	Аналогично находится $\int_{1b2} (E_l + E_{0l}) dl = I \int_{1b2} \frac{1}{\sigma S} dl$ \\
+	\[
+	\int_{2a1} E_l dl + \int_{1b2} (E_l + E_{0l}) dl = I (\int_{2a1} \frac{\rho dl}{S} + \int_{1b2} \frac{\rho dl}{S}) \implies \epsilon = I(R + r)
+	\] т.о. получили закон Ома для замкнутой цепи: $\epsilon = I(R+ r)$. \\
+	Если цепь разомкнута, то $I = 0 \implies E_l = -E_{0l}$
+	\[
+	\phi_1 - \phi_2 - \int_{1b2} E_l dl = -\int_{1b2} E_l dl = -\epsilon \implies  \phi_2 - \phi_1 = \epsilon
+	\]
+	
+	\section{Постоянный электрический ток. Теорема Друде-Лоренца электрического тока в металлах}
+	\subsection{Постоянный электрический ток}
+	см раздел вопроса 16.1
+	\subsection{Теорема Друде-Лоренца электрического тока в металлах}
+	$v_\textit{тепл} \approx 100 \frac{\textit{км}}{\textit{с}}$, l - длина свободного пробега, $\tau$ - время свободного пробега. \\ 
+	При включении электрического поля появляется скорость движения электронов - т.н. дрейфовая скорость u, приблизительно равная 1 мм/с. \\
+	Друде предположил, что после каждого столкновения с ионом кристаллической решетки электрон полностью теряет дрейфовую скорость. \\ 
+	По 2-му закону Ньютона: 
+	\[
+	m\vec{a} = \vec{F} \implies ma = eE \implies a = \frac{eE}{m} \implies u_{max} = a\tau = \frac{eE}{m} \tau
+	\]
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.4\textwidth]{photo_exphys3s/17.1.jpg}
+		\caption{график дрейфовой скорости некоторой частицы от столкновения до столкновения}
+		\label{fig:17.1}
+	\end{figure}
+	\[
+	u = \frac{u_{max}}{2} - \frac{a\tau}{2} - \frac{e\tau}{2m} E
+	\]
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.4\textwidth]{photo_exphys3s/17.2.jpg}
+		\caption{}
+		\label{fig:17.2}
+	\end{figure}
+	\[
+	dN = n \cdot dV = n \cdot S \cdot u dt \implies dq = e \cdot dN = e \cdot n \cdot S \cdot u \cdot \implies
+	\]
+	\[
+	\implies j \cdot dS \cdot dt = e \cdot n \cdot S \cdot u \cdot \implies j = e\cdot n\cdot u; \vec{j} = -e\cdot n \vec{u}
+	\]
+	\[
+	j = enu = en\frac{e\tau}{2m} E \implies j = \frac{ne^2\tau}{2m} E; \vec{j} = \sigma \vec{E} \implies \sigma = \frac{ne^2\tau}{2m}	
+	\]
+	Проверим найденную $\sigma$:
+	\[
+	q dV dt = \frac{m v_{max}^2}{2} \cdot ndV \cdot \frac{dt}{\tau} = \frac{m a^2 t^2}{2}\cdot \frac{n}{\tau} dV dt \implies q = \frac{ma^2\tau}{2} n = \frac{m\tau e^2 E^2}{2m^2} n = \frac{\tau e^2 n}{2m} E^2 = \sigma E^2
+	\]
+	
+	\section{Закон Ампера. Понятие магнитного поля, индукция магнитного поля. Закон Био-Савара}
+	\subsection{Закон Ампера}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.6\textwidth]{photo_exphys3s/19.1.jpg}
+		\caption{Взаимодействие двух контуров с токами: $I_1$ - контур A (слева), $I_2$ - контур B (справа)}
+		\label{fig:ampere}
+	\end{figure}
+	Рассмотрим два контура A и B с токами $I_1$ и $I_2$. Выделим в них элементарные токи $I_1 d\vec{l}_i$ и $I_2 d\vec{l}_j$, положение которых задают радиус-векторы $\vec{r_i}$ и $\vec{r_j}$. Сила, с которой элемент $d\vec{l}_j$ действует на элемент $d\vec{l}_i$:
+	\[
+	\vec{F}_{ij} = \frac{\mu\mu_0 I_1 I_2}{4\pi} \cdot \frac{[d\vec{l}_i, [d\vec{l}_j, (\vec{r_i} - \vec{r_j})]]}{|\vec{r_i} - \vec{r_j}|^3}, \quad |\vec{r_i} - \vec{r_j}| = r_{ij}
+	\]
+	Формулировка: два элементарных тока действуют друг на друга с силой, \uline{прямо} пропорциональной произведению сил токов и \uline{обратно} пропорциональной квадрату расстояния между ними. \\
+	Сила, с которой контур B действует на контур A (по принципу суперпозиции):
+	\[
+	\vec{F}_{AB} = \frac{\mu\mu_0 I_1 I_2}{4\pi} \sum_{i,j} \frac{[d\vec{l}_i, [d\vec{l}_j, (\vec{r_i} - \vec{r_j})]]}{r_{ij}^3}, \quad \vec{F}_{AB} = -\vec{F}_{BA}
+	\]
+	Пример определения направления силы:
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.5\textwidth]{photo_exphys3s/19.2.jpg}
+		\caption{Вектор $[d\vec{l}_j, \vec{r}_{ij}]$ направлен от нас ($\otimes$), сила $\vec{F}_{ij}$ перпендикулярна $d\vec{l}_i$}
+		\label{fig:ampere_example}
+	\end{figure}
+	
+	\subsection{Понятие магнитного поля, индукция магнитного поля. Закон Био-Савара}
+	Сила Ампера является силой \uline{дальнодействия}. Можно ли силу дальнодействия перевести в силу близкодействия? Да. Для этого взаимодействие контуров разбивается на два шага: контур B создаёт в пространстве магнитное поле, а это поле действует на элементы контура A.
+	\begin{enumerate}
+		\item Закон Био-Савара:
+		\[
+		\vec{H}_i = \frac{I_2}{4\pi} \sum_j \frac{[d\vec{l}_j, (\vec{r_i} - \vec{r_j})]}{r_{ij}^3}, \quad \vec{B} = \mu\mu_0 \vec{H}
+		\]
+		где $\vec{H}$ - напряжённость магнитного поля, $\vec{B}$ - индукция магнитного поля, $\vec{H}_i$ - напряжённость магнитного поля, созданного контуром B в точке, где находится элемент $d\vec{l}_i$.
+		\[
+		\vec{B}_i = \frac{\mu\mu_0 I_2}{4\pi} \sum_j \frac{[d\vec{l}_j, (\vec{r_i} - \vec{r_j})]}{r_{ij}^3} = \frac{\mu\mu_0 I_2}{4\pi} \oint \frac{[d\vec{l}_j, \vec{r}_{ij}]}{r_{ij}^3}
+		\]
+		\item Сила Ампера:
+		\[
+		\vec{F}_{AB} = I_1 \sum_i [d\vec{l}_i, \vec{B}_i]; \quad \vec{F} = I \int [d\vec{l}, \vec{B}]
+		\]
+	\end{enumerate}
+	
+	\section{Векторный магнитный потенциал. Связь индукции магнитного поля с векторным магнитным потенциалом}
+	\subsection{Сведения из векторного анализа}
+	\begin{enumerate}
+		\item $\operatorname{rot}(\phi\vec{a}) = \phi \operatorname{rot}\vec{a} + [\grad \phi, \vec{a}]$
+		\item $\operatorname{rot}\operatorname{rot}\vec{a} = -\nabla^2 \vec{a} + \grad(\divop \vec{a})$
+		\item Теорема Стокса:
+		\[
+		\oint_L a_l dl = \iint_S (\operatorname{rot}\vec{a})_n dS
+		\]
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=0.2\textwidth]{photo_exphys3s/20.1.jpg}
+			\caption{К теореме Стокса}
+			\label{fig:stokes}
+		\end{figure}
+		Циркуляция векторного поля по любому замкнутому контуру равна потоку ротора этого поля через поверхность, опирающуюся на этот контур. \\
+		Обход по замкнутому контуру и направление нормали к поверхности, натянутой на контур, синхронизированы правилом правого винта.
+	\end{enumerate}
+	
+	\subsection{Векторный магнитный потенциал}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.4\textwidth]{photo_exphys3s/20.2.jpg}
+		\caption{Проводник с током: элемент $d\vec{l}_i$ (объём $dV$) в точке q, точка наблюдения A}
+		\label{fig:vector_potential}
+	\end{figure}
+	По закону Био-Савара (в пустоте):
+	\[
+	\vec{B} = \frac{\mu_0}{4\pi} I \sum_i \frac{[d\vec{l}_i, \vec{R}_i]}{R_i^3}
+	\]
+	Перейдём к объёмной плотности тока: $I d\vec{l}_i = j S \cdot d\vec{l}_i = \vec{j} (S dl_i) = \vec{j} dV$, тогда
+	\[
+	\vec{B} = \frac{\mu_0}{4\pi} \iiint_V \frac{[\vec{j}, \vec{R}]}{R^3} dV
+	\]
+	\[
+	\vec{R} = \vec{r_a} - \vec{r_q} \implies R = \sqrt{(x_a - x_q)^2 + (y_a - y_q)^2 + (z_a - z_q)^2}
+	\]
+	\[
+	\grad_a \frac{1}{R} = -\frac{\vec{R}}{R^3} = -\grad_q \frac{1}{R}
+	\]
+	\[
+	\implies \vec{B} = -\frac{\mu_0}{4\pi} \iiint_V [\vec{j}, \grad_a \frac{1}{R}] dV = \frac{\mu_0}{4\pi} \iiint_V [\grad_a \frac{1}{R}, \vec{j}] dV
+	\]
+	Воспользуемся формулой 1 из сведений векторного анализа: $\phi = \frac{1}{R}, \vec{a} = \vec{j}$:
+	\[
+	\operatorname{rot}_a (\frac{\vec{j}}{R}) = \frac{1}{R} \operatorname{rot}_a \vec{j} + [\grad_a \frac{1}{R}, \vec{j}] \implies [\grad_a \frac{1}{R}, \vec{j}] = \operatorname{rot}_a (\frac{\vec{j}}{R}) - \frac{1}{R} \operatorname{rot}_a \vec{j}
+	\]
+	$\operatorname{rot}_a \vec{j} = 0$, т.к. $\vec{j}$ не зависит от координат точки наблюдения. Тогда:
+	\[
+	\vec{B} = \frac{\mu_0}{4\pi} \iiint_V \operatorname{rot}_a (\frac{\vec{j}}{R}) dV = \frac{\mu_0}{4\pi} \operatorname{rot}_a \iiint_V \frac{\vec{j}}{R} dV = \operatorname{rot}_a (\frac{\mu_0}{4\pi} \iiint_V \frac{\vec{j}}{R} dV) = \operatorname{rot}_a \vec{A}
+	\]
+	\subsection{Связь индукции магнитного поля с векторным магнитным потенциалом}
+	\[
+	\vec{A} = \frac{\mu_0}{4\pi} \iiint_V \frac{\vec{j}}{R} dV
+	\] - векторный магнитный потенциал.
+	\[
+	\implies \boxed{\vec{B} = \operatorname{rot}\vec{A}}
+	\]
+	
+	\section{Свойство векторного магнитного потенциала}
+	Важное свойство векторного магнитного потенциала: в любой точке пространства
+	\[
+	\divop \vec{A} = 0
+	\]
+	Доказательство: вспомним свойства плотности тока (см. вопрос 16): $\divop \vec{j} = 0$; $j_n \big|_{S} = 0$.
+	\[
+	\divop \vec{A} = \frac{\mu_0}{4\pi} \iiint_V \divop_a \frac{\vec{j}}{R} dV; \quad \divop(\phi\vec{a}) = \phi \divop \vec{a} + (\grad \phi, \vec{a}); \quad \phi \equiv \frac{1}{R}, \vec{a} \equiv \vec{j}
+	\]
+	\[
+	\divop_a (\frac{\vec{j}}{R}) = \frac{1}{R} \divop_a \vec{j} + (\grad_a \frac{1}{R}, \vec{j}) = (\grad_a \frac{1}{R}, \vec{j}) = -(\grad_q \frac{1}{R}, \vec{j})
+	\]
+	($\divop_a \vec{j} = 0$, т.к. $\vec{j}$ не зависит от координат точки наблюдения)
+	\[
+	\divop_q (\frac{\vec{j}}{R}) = \frac{1}{R} \divop_q \vec{j} + (\grad_q \frac{1}{R}, \vec{j}) = (\grad_q \frac{1}{R}, \vec{j})
+	\]
+	($\divop_q \vec{j} = 0$ по свойству плотности тока)
+	\[
+	\implies \divop_a (\frac{\vec{j}}{R}) = -\divop_q (\frac{\vec{j}}{R}) \implies \divop \vec{A} = -\frac{\mu_0}{4\pi} \iiint_V \divop_q (\frac{\vec{j}}{R}) dV =
+	\]
+	\[
+	= [\textit{по т. Гаусса-Остроградского}] = -\frac{\mu_0}{4\pi} \oiint_S \frac{j_n}{R} dS = 0
+	\]
+	($j_n = 0$ по свойству плотности тока) $\implies \divop \vec{A} = 0$.
+	
+	
+	\section{Теорема Стокса в пустоте в интегральной и дифференциальной формах}
+	\label{sec:stocks_empty}
+	\subsection{Дифференциальная форма}
+	Известно (см. вопрос 20): $\vec{B} = \operatorname{rot}\vec{A}$, $\vec{A} = \frac{\mu_0}{4\pi} \iiint_V \frac{\vec{j}}{R} dV$. В пустоте $\vec{B} = \mu_0 \vec{H}$, тогда:
+	\[
+	\mu_0 \vec{H} = \operatorname{rot}\vec{A} \quad \Big| \cdot \operatorname{rot} \implies \operatorname{rot}(\mu_0 \vec{H}) = \operatorname{rot}\operatorname{rot}\vec{A} \implies \mu_0 \operatorname{rot}\vec{H} = -\nabla^2 \vec{A} + \grad \divop \vec{A}
+	\]
+	По свойству векторного магнитного потенциала (см. вопрос 21) $\divop \vec{A} = 0$:
+	\[
+	\implies \mu_0 \operatorname{rot}\vec{H} = -\nabla^2 \vec{A}
+	\]
+	Воспользуемся аналогией с электростатикой: $\nabla^2 \phi = -\frac{\rho}{\epsilon_0}$, где $\phi = \iiint_V \frac{\rho dV}{4\pi\epsilon_0 R}$. Каждая проекция векторного потенциала имеет такой же вид:
+	\[
+	A_x = \frac{\mu_0}{4\pi} \iiint_V \frac{j_x}{R} dV, \quad \frac{\rho}{\epsilon_0} \to \mu_0 j_x \implies \nabla^2 A_x = -\mu_0 j_x \implies \nabla^2 \vec{A} = -\mu_0 \vec{j}
+	\]
+	\[
+	\implies \mu_0 \operatorname{rot}\vec{H} = -\nabla^2 \vec{A} = \mu_0 \vec{j} \implies \boxed{\operatorname{rot}\vec{H} = \vec{j}}
+	\] - теорема Стокса в дифференциальном виде.
+	\subsection{Интегральная форма}
+	По теореме Стокса из векторного анализа: $\iint_S (\operatorname{rot}\vec{a})_n dS = \oint_L a_l dl$. Тогда:
+	\[
+	\iint_S (\operatorname{rot}\vec{H})_n dS = \iint_S j_n dS \implies \boxed{\oint_L H_l dl = \iint_S j_n dS = I = \sum_i I_i}
+	\] - теорема Стокса в интегральном виде. \\
+	Формулировка: циркуляция вектора напряжённости магнитного поля по \uline{любому} замкнутому контуру равна суммарному току, охватываемому этим контуром, причём обход контура и направление тока синхронизированы правилом правого винта.
+	
+	\section{Магнитное поле в веществе. Вектор намагниченности. Связь вектора намагниченности с напряжённостью магнитного поля}
+	\subsection*{\textsl{Контекст вопроса:} Магнитный диполь}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.35\textwidth]{photo_exphys3s/23.1.jpg}
+		\caption{Магнитный диполь: виток с током I площадью S, нормаль $\vec{n}$}
+		\label{fig:23.1}
+	\end{figure}
+	Магнитный диполь - малый виток с током I, площадь которого S. Его магнитный момент:
+	\[
+	\vec{m} = I S \vec{n}
+	\]
+	На расстояниях, много больших размеров витка ($r \gg R$):
+	\[
+	\vec{A} = \frac{\mu_0}{4\pi} \frac{[\vec{m}, \vec{r}]}{r^3}, \quad \vec{B} = \operatorname{rot}\vec{A}
+	\]
+	\subsection{Магнитное поле в веществе. Вектор намагниченности}
+	Вещество (магнетик) можно представить как совокупность магнитных диполей с моментами $\vec{m_i}$. \\
+	$\vec{M}$ - вектор намагниченности: $\vec{M} \cdot dV = \sum_i \vec{m_i}$ - суммарный магнитный момент объёма dV. Т.о. намагниченность - магнитный момент единичного объёма. \\
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.4\textwidth]{photo_exphys3s/23.2.jpg}
+		\caption{Магнетик: элемент объёма dV с моментами $\vec{m_i}$, ищем $\vec{A}$ в точке наблюдения}
+		\label{fig:23.2}
+	\end{figure}
+	Векторный потенциал одного диполя:
+	\[
+	\vec{A_i} = \frac{\mu_0}{4\pi} \frac{[\vec{m_i}, \vec{r}]}{r^3} \implies [\textit{по принципу суперпозиции}] \implies
+	\]
+	\[
+	\implies d\vec{A} = \sum_i \vec{A_i} = \frac{\mu_0}{4\pi} \frac{[\sum_i \vec{m_i}, \vec{r}]}{r^3} = \frac{\mu_0}{4\pi} \frac{[\vec{M}, \vec{r}]}{r^3} dV
+	\]
+	\[
+	\implies \vec{A} = \frac{\mu_0}{4\pi} \iiint_V \frac{[\vec{M}, \vec{r}]}{r^3} dV
+	\]
+	\subsection{Связь вектора намагниченности с напряжённостью магнитного поля}
+	\[
+	\vec{M} = (\mu - 1)\vec{H}
+	\], где $\mu$ - магнитная проницаемость вещества. \\
+	Напряжённость магнитного поля в веществе:
+	\[
+	\vec{H} = \frac{\vec{B}}{\mu_0} - \vec{M} \implies \vec{B} = \mu_0 (\vec{H} + \vec{M}) = \mu_0 (\vec{H} + (\mu - 1)\vec{H}) \implies \boxed{\vec{B} = \mu\mu_0 \vec{H}}
+	\]
+	Классификация магнетиков:
+	\begin{enumerate}
+		\item Диамагнетики: $\mu < 1$, $|\mu - 1| \approx 10^{-3} \div 10^{-4}$
+		\item Парамагнетики: $\mu > 1$, $|\mu - 1| \approx 10^{-3} \div 10^{-4}$
+		\item Ферромагнетики: $\mu \gg 1$, $\mu \sim 10^4$
+	\end{enumerate}
+	
+	\section{Теорема о связи вектора намагниченности и молекулярных токов намагниченности}
+	Формулировка: эквивалентные вектору магнитной поляризации (намагниченности) молекулярные токи намагниченности вычисляются по формулам:
+	\[
+	\vec{j}_\textit{мол} = \operatorname{rot}\vec{M}, \quad \vec{i}_\textit{мол} = [\vec{M}, \vec{n}]
+	\]
+	где $\vec{j}_\textit{мол}$ - объёмная плотность тока намагниченности, $\vec{i}_\textit{мол}$ - поверхностная плотность тока намагниченности. \\
+	Т.е. поле намагниченного вещества совпадает с полем этих токов:
+	\[
+	\vec{A} = \frac{\mu_0}{4\pi} \iiint_V \frac{[\vec{M}, \vec{R}]}{R^3} dV = \frac{\mu_0}{4\pi} \iiint_V \frac{\vec{j}_\textit{мол}}{R} dV + \frac{\mu_0}{4\pi} \oiint_S \frac{\vec{i}_\textit{мол}}{R} dS
+	\]
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.4\textwidth]{photo_exphys3s/24.3.jpg}
+		\caption{Намагниченный объём dV и точка наблюдения}
+		\label{fig:24.3}
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.4\textwidth]{photo_exphys3s/24.4.jpg}
+		\caption{Эквивалентные объёмные $\vec{j}_\textit{мол}$ и поверхностные $\vec{i}_\textit{мол}$ токи}
+		\label{fig:24.4}
+	\end{figure}
+	Доказательство:
+	\[
+	\frac{\vec{R}}{R^3} = \grad_q \frac{1}{R}; \quad \vec{A} = \frac{\mu_0}{4\pi} \iiint_V \frac{[\vec{M}, \vec{R}]}{R^3} dV; \quad \frac{[\vec{M}, \vec{R}]}{R^3} = [\vec{M}, \grad_q \frac{1}{R}] = -[\grad_q \frac{1}{R}, \vec{M}]
+	\]
+	\[
+	\operatorname{rot}(\phi\vec{a}) = \phi \operatorname{rot}\vec{a} + [\grad \phi, \vec{a}]; \quad \vec{a} \equiv \vec{M}, \phi \equiv \frac{1}{R} \implies
+	\]
+	\[
+	\implies \operatorname{rot}_q \frac{\vec{M}}{R} = \frac{1}{R} \operatorname{rot}_q \vec{M} + [\grad_q \frac{1}{R}, \vec{M}] \implies [\grad_q \frac{1}{R}, \vec{M}] = \operatorname{rot}_q \frac{\vec{M}}{R} - \frac{1}{R} \operatorname{rot}_q \vec{M}
+	\]
+	\[
+	\implies \frac{[\vec{M}, \vec{R}]}{R^3} = \frac{1}{R} \operatorname{rot}_q \vec{M} - \operatorname{rot}_q \frac{\vec{M}}{R} \implies
+	\]
+	\[
+	\implies \vec{A} = \frac{\mu_0}{4\pi} \iiint_V \frac{1}{R} \operatorname{rot}_q \vec{M} dV - \frac{\mu_0}{4\pi} \iiint_V \operatorname{rot}_q \frac{\vec{M}}{R} dV =
+	\]
+	\[
+	= [\iiint_V \operatorname{rot}\vec{a} dV = \oiint_S [\vec{n}, \vec{a}] dS] =
+	\]
+	\[
+	= \frac{\mu_0}{4\pi} \iiint_V \frac{1}{R} \operatorname{rot}_q \vec{M} dV - \frac{\mu_0}{4\pi} \oiint_S [\vec{n}, \frac{\vec{M}}{R}] dS =
+	\]
+	\[
+	= \frac{\mu_0}{4\pi} \iiint_V \frac{\operatorname{rot}_q \vec{M}}{R} dV + \frac{\mu_0}{4\pi} \oiint_S \frac{[\vec{M}, \vec{n}]}{R} dS
+	\]
+	Сравнивая с формулой для $\vec{A}$ через молекулярные токи: $\vec{j}_\textit{мол} = \operatorname{rot}\vec{M}$, $\vec{i}_\textit{мол} = [\vec{M}, \vec{n}]$.
+	
+	\section{Теорема Стокса при наличии магнетика}
+	\label{sec:stocks_magnetic}
+	В пустоте (\hyperref[sec:stocks_empty]{см. вопрос 22}): $\oint_L H_l dl = I$; $\frac{1}{\mu_0} \oint_L B_l dl = I$. \\
+	В веществе к току проводимости добавляются молекулярные токи: $\frac{1}{\mu_0} \oint_L B_l dl = I + I_\textit{мол}$.
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.4\textwidth]{photo_exphys3s/25.1.jpg}
+		\caption{Контур $L = L_1 + L_2$: $L_1$ - в пустоте, $L_2$ - через магнетик}
+		\label{fig:25.1}
+	\end{figure}
+	Объёмные молекулярные токи проходят через S, а поверхностные - через $L_3$ (линию пересечения S с поверхностью магнетика):
+	\[
+	I_\textit{мол} = \iint_S j_{\textit{мол}, n} dS + \int_{L_3} (\vec{i}_\textit{мол}, [\vec{\nu}, d\vec{l}])
+	\]
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.3\textwidth]{photo_exphys3s/25.2.jpg}
+		\caption{Линия $L_3$ на поверхности магнетика, $\vec{\nu}$ - нормаль к поверхности магнетика}
+		\label{fig:25.2}
+	\end{figure}
+	Объёмные токи:
+	\[
+	\iint_S j_{\textit{мол}, n} dS = \iint_S (\operatorname{rot}\vec{M})_n dS = [\textit{по т. Стокса}] = \oint_{L_2 + L_3} M_l dl
+	\]
+	Поверхностные токи:
+	\[
+	\int_{L_3} (\vec{i}_\textit{мол}, [\vec{\nu}, d\vec{l}]) = \int_{L_3} (d\vec{l}, [\vec{i}_\textit{мол}, \vec{\nu}]) = \int_{L_3} [\vec{i}_\textit{мол}, \vec{\nu}]_l dl = \int_{L_3} [[\vec{M}, \vec{\nu}], \vec{\nu}]_l dl = -\int_{L_3} [\vec{\nu}, [\vec{M}, \vec{\nu}]]_l dl =
+	\]
+	\[
+	= -\int_{L_3} M_l (\vec{\nu}, \vec{\nu}) dl + \int_{L_3} \nu_l (\vec{\nu}, \vec{M}) dl = -\int_{L_3} M_l dl
+	\]
+	(т.к. $(\vec{\nu}, \vec{\nu}) = 1$, а $\nu_l = 0$, потому что $\vec{\nu} \perp d\vec{l}$). Тогда:
+	\[
+	I_\textit{мол} = \oint_{L_2 + L_3} M_l dl - \int_{L_3} M_l dl = \int_{L_2} M_l dl
+	\]
+	В пустоте намагниченности нет: $\int_{L_1} M_l dl = 0 \implies I_\textit{мол} = \oint_L M_l dl$
+	\[
+	\implies \frac{1}{\mu_0} \oint_L B_l dl = I + \oint_L M_l dl \implies \oint_L \left(\frac{B_l}{\mu_0} - M_l\right) dl = I \implies \boxed{\oint_L H_l dl = I}
+	\]
+	Формулировка: циркуляция вектора напряжённости магнитного поля по \uline{любому} замкнутому контуру равна \uline{току проводимости}, охватываемому этим контуром (направления синхронизированы по правому винту).
+	
+	\section{Два фундаментальных свойства магнитостатического поля}
+	\begin{enumerate}
+		\item Теорема о циркуляции (Стокса): $\oint_L H_l dl = \sum_i I_i = I = \iint_S j_n dS$ - только для магнитостатических полей. Формулировку и доказательство см. вопросы \hyperref[sec:stocks_empty]{22} и \hyperref[sec:stocks_magnetic]{25}.
+		\item Теорема Гаусса: $\divop \vec{B} = 0$ в любой точке пространства. \\
+		Док-во: $\vec{B} = \operatorname{rot}\vec{A}$,
+		\[
+		\operatorname{rot}\vec{A} = \begin{vmatrix} \vec{i} & \vec{j} & \vec{k} \\ \frac{\partial}{\partial x} & \frac{\partial}{\partial y} & \frac{\partial}{\partial z} \\ A_x & A_y & A_z \end{vmatrix} = \vec{i}\left(\frac{\partial A_z}{\partial y} - \frac{\partial A_y}{\partial z}\right) - \vec{j}\left(\frac{\partial A_z}{\partial x} - \frac{\partial A_x}{\partial z}\right) + \vec{k}\left(\frac{\partial A_y}{\partial x} - \frac{\partial A_x}{\partial y}\right)
+		\]
+		\[
+		\divop \operatorname{rot}\vec{A} = \frac{\partial}{\partial x}\left(\frac{\partial A_z}{\partial y} - \frac{\partial A_y}{\partial z}\right) - \frac{\partial}{\partial y}\left(\frac{\partial A_z}{\partial x} - \frac{\partial A_x}{\partial z}\right) + \frac{\partial}{\partial z}\left(\frac{\partial A_y}{\partial x} - \frac{\partial A_x}{\partial y}\right) =
+		\]
+		\[
+		= \frac{\partial^2 A_z}{\partial x \partial y} - \frac{\partial^2 A_y}{\partial x \partial z} - \frac{\partial^2 A_z}{\partial y \partial x} + \frac{\partial^2 A_x}{\partial y \partial z} + \frac{\partial^2 A_y}{\partial z \partial x} - \frac{\partial^2 A_x}{\partial z \partial y} = 0
+		\]
+		(смешанные производные попарно сокращаются). В интегральном виде:
+		\[
+		\oiint_S B_n dS = \iiint_V \divop \vec{B} dV, \quad \iiint_V \divop \vec{B} dV = 0 \implies \boxed{\oiint_S B_n dS = 0}
+		\]
+	\end{enumerate}
+	
+\section{Энергия магнитного поля. Объемная плотность энергии магнитного поля}
+	\subsection{Энергия магнитного поля}
+	Найдём энергию магнитного поля на примере длинного соленоида. \\
+	Задача: длинный соленоид длины l, радиуса r ($r \ll l$), N витков, наполнение $\mu$, ток I. Переводим его в сверхпроводящее состояние. Найти работу $A_{12}$ по расширению соленоида от $r_1$ до $r_2$.
+	\subsubsection*{Поле внутри соленоида}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.45\textwidth]{photo_exphys3s/27.1.jpg}
+		\caption{Контур ABCD к нахождению поля соленоида, снаружи $H = 0$}
+		\label{fig:27.1}
+	\end{figure}
+	\[
+	\oint_L H_l dl = \sum_i I_i \implies \int_{AD} H_l dl + \int_{DC} H_l dl + \int_{CB} H_l dl + \int_{BA} H_l dl = x \cdot H = N_x \cdot I
+	\]
+	Интегралы по DC и BA равны 0, т.к. $\vec{H} \perp d\vec{l}$, по CB - т.к. снаружи $H = 0$. $N_x$ - число витков на длине x, $n = \frac{N}{l}$ - плотность намотки:
+	\[
+	x \cdot H = n \cdot x \cdot I \implies \boxed{H = nI}, \quad \boxed{B = \mu\mu_0 H}
+	\]
+	\subsubsection*{Работа по расширению соленоида}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.6\textwidth]{photo_exphys3s/27.2.jpg}
+		\caption{Силы Ампера на витки соленоида при расширении от r до r + dr}
+		\label{fig:27.2}
+	\end{figure}
+	На провод обмотки действует поле, равное половине поля внутри: $d\vec{F}_A = I[d\vec{l}, \frac{\vec{B}}{2}]$. Расширяем квазиравновесно:
+	\[
+	d\vec{F} + d\vec{F}_A = 0 \implies |d\vec{F}| = |d\vec{F}_A|; \quad \delta A_i = (d\vec{F}, d\vec{r}) = -dF dr
+	\]
+	\[
+	\delta A = \int \delta A_i = -I \frac{B}{2} dr \int dl = [\textit{длина провода } N \cdot 2\pi r] =
+	\]
+	\[
+	= -I \frac{B}{2} N \cdot 2\pi r dr = -\mu\mu_0 \pi n^2 l I^2 r dr
+	\]
+	Замена $a = \mu\mu_0 \pi n^2 l \implies \delta A = -a I^2 r dr$. \\
+	Магнитное поле сверхпроводника имеет важное свойство: $\Psi = const$!
+	\[
+	\Psi = \iint_S B_n dS = const;
+	\]
+	\[
+	\Psi = B\pi r^2 \cdot N = nl \pi r^2 \mu\mu_0 nI = \pi\mu\mu_0 n^2 l I r^2 = a I r^2 = const \implies I = \frac{\Psi}{a r^2}
+	\]
+	\[
+	\delta A = -a I^2 r dr = -a \frac{\Psi^2}{a^2 r^4} r dr = -\frac{\Psi^2}{a r^3} dr
+	\]
+	\[
+	\implies A = \int_{r_1}^{r_2} \delta A = \int_{r_1}^{r_2} -\frac{\Psi^2}{a r^3} dr = \frac{\Psi^2}{2 a r_2^2} - \frac{\Psi^2}{2 a r_1^2}
+	\]
+	Т.о. наша работа потратилась на изменение энергии магнитного поля катушки.
+	\subsubsection*{Энергия магнитного поля соленоида}
+	\[
+	W = \frac{\Psi^2}{2 a r^2}; \quad \textit{т.к. } \Psi = a I r^2 \implies W = \frac{a^2 I^2 r^4}{2 a r^2} = \frac{a I^2 r^2}{2} =
+	\]
+	\[
+	= \frac{\pi\mu\mu_0 n^2 l I^2 r^2}{2} = [V = \pi r^2 l] = \frac{\mu\mu_0 n^2 I^2}{2} \cdot V
+	\]
+	\[
+	H = nI \implies \boxed{W = \frac{\mu\mu_0 H^2}{2} \cdot V}
+	\]
+
+	\subsection{Объемная плотность энергии магнитного поля}
+	Из энергии поля соленоида $W = \frac{\mu\mu_0 H^2}{2} \cdot V$:
+	\[
+	\boxed{\omega = \frac{W}{V} = \frac{\mu\mu_0 H^2}{2}}
+	\] - объёмная плотность энергии магнитного поля. \\
+	Если H неоднородно:
+	\[
+	W_\textit{м} = \iiint_V \omega dV = \iiint_V \frac{\mu\mu_0 H^2}{2} dV
+	\] - энергия магнитного поля.
+	
+	\section{Изменение магнитостатических векторов на границе раздела двух магнетиков}
+	\begin{enumerate}
+		\item Нормальные составляющие.
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=0.45\textwidth]{photo_exphys3s/28.1.jpg}
+			\caption{Цилиндр высоты $h \to 0$ на границе магнетиков $\mu_1$ и $\mu_2$, $S_1 = S_2 = S$}
+			\label{fig:28.1}
+		\end{figure}
+		\[
+		\oiint_{S_0} B_n dS = \iint_\textit{бок} B_n dS + \iint_{S_1} B_{1n} dS + \iint_{S_2} B_{2n} dS = 0
+		\]
+		Интеграл по боковой поверхности стремится к 0 при $h \to 0$:
+		\[
+		\implies -B_{1n} S + B_{2n} S = 0 \implies \boxed{B_{1n} = B_{2n}}
+		\]
+		\[
+		B = \mu\mu_0 H \implies \mu_1\mu_0 H_{1n} = \mu_2\mu_0 H_{2n} \implies \boxed{\frac{H_{1n}}{H_{2n}} = \frac{\mu_2}{\mu_1}}
+		\]
+		\item Тангенциальные составляющие.
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=0.45\textwidth]{photo_exphys3s/28.2.jpg}
+			\caption{Контур ABCD высоты $h \to 0$ на границе магнетиков, длина стороны a}
+			\label{fig:28.2}
+		\end{figure}
+		Токов проводимости на границе нет: $I_\textit{пр} = 0$:
+		\[
+		\oint_L H_l dl = 0 \implies \int_{AB} H_l dl + \int_{BC} H_{2l} dl + \int_{CD} H_l dl + \int_{DA} H_{1l} dl =
+		\]
+		\[
+		= H_{2\tau} a - H_{1\tau} a = 0 \implies \boxed{H_{2\tau} = H_{1\tau}}
+		\]
+		(интегралы по AB и CD стремятся к 0 при $h \to 0$)
+		\[
+		\frac{B_{2\tau}}{\mu_0\mu_2} = \frac{B_{1\tau}}{\mu_0\mu_1} \implies \boxed{\frac{B_{2\tau}}{B_{1\tau}} = \frac{\mu_2}{\mu_1}}
+		\]
+	\end{enumerate}
+	
+	
+	\section{Преобразование полей при переходе от одной системы отсчета в другую}
+	Преобразование э/м полей (при скоростях $\ll$ скорости света), $v \ll c$.
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.5\textwidth]{photo_exphys3s/29.1.jpg}
+		\caption{Система (K) с полями $\vec{E}, \vec{B}$ и система (K'), движущаяся со скоростью $\vec{v}$, с полями $\vec{E}', \vec{B}'$}
+		\label{fig:29.1}
+	\end{figure}
+	\subsection{1 случай}
+	(K): $\vec{B} \neq 0$, $\vec{E} = 0$.
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.4\textwidth]{photo_exphys3s/29.2.jpg}
+		\caption{1 случай: в (K) $\vec{B} \neq 0$, $\vec{E} = 0$; заряд q движется в (K') со скоростью $\vec{u}$}
+		\label{fig:29.2}
+	\end{figure}
+	\[
+	\vec{F}_\textit{Л} = q[(\vec{v} + \vec{u}), \vec{B}] = q[\vec{v}, \vec{B}] + q[\vec{u}, \vec{B}]
+	\]
+	\[
+	\vec{F}_\textit{Л}' = q\vec{E}' + q[\vec{u}, \vec{B}']
+	\]
+	$\vec{F}_\textit{Л} = \vec{F}_\textit{Л}'$ - так должно быть
+	\[
+	\implies \vec{E}' = [\vec{v}, \vec{B}]; \quad \vec{B}' = \vec{B}
+	\]
+	\subsection{2 случай}
+	(K): $\vec{B} = 0$, $\vec{E} \neq 0$.
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.4\textwidth]{photo_exphys3s/29.3.jpg}
+		\caption{2 случай: в (K) $\vec{B} = 0$, $\vec{E} \neq 0$ (заряд q в точке O); (K') движется со скоростью $\vec{v}$}
+		\label{fig:29.3}
+	\end{figure}
+	В (K') q движется со скоростью $\vec{v}_0 = -\vec{v}$.
+	\[
+	d\vec{B} = \frac{\mu_0 I}{4\pi} \frac{[d\vec{l}, \vec{r}]}{r^3}; \quad I d\vec{l} = jS d\vec{l} = \vec{j} dV
+	\]
+	\[
+	\{\vec{j} = en\vec{v}_0\} \implies d\vec{B} = \frac{\mu_0}{4\pi} \cdot \underbrace{en \cdot dV}_{dq} \cdot \frac{[\vec{v}_0, \vec{r}]}{r^3} = \mu_0\varepsilon_0 \Big[\vec{v}_0, \underbrace{\frac{dq \, \vec{r}}{4\pi\varepsilon_0 r^3}}_{d\vec{E}}\Big] = \mu_0\varepsilon_0 [\vec{v}_0, d\vec{E}];
+	\]
+	\[
+	\vec{B} = \mu_0\varepsilon_0 [\vec{v}_0, \vec{E}] \implies \vec{B}' = -\mu_0\varepsilon_0 [\vec{v}, \vec{E}]; \quad \vec{E}' = \vec{E}
+	\]
+	
+	\section{Закон электромагнитной индукции Фарадея. Первый фундаментальный закон Максвелла. Правило Ленца}
+	\subsection{Закон электромагнитной индукции Фарадея}
+	\label{sec:faraday}
+	\[
+	\mathcal{E}_\textit{инд} = -\frac{d\Psi}{dt}, \qquad \Psi = \iint_S B_n dS, \qquad I_\textit{инд} = -\frac{1}{R} \frac{d\Psi}{dt}
+	\]
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.22\textwidth]{photo_exphys3s/30.2.jpg}
+		\caption{Контур R, нормаль $\vec{n}$ и вектор $\vec{B}$ под углом $\alpha$}
+		\label{fig:30.2}
+	\end{figure}
+	Если через площадь, ограниченную провод. рам., измен-ся со временем магн. поток, то в контуре возн. инд. ток.
+	\subsection{Правило Ленца}
+	Физ. смысл «$-$» опр. правилом Ленца: индукционный ток в контуре потечёт в таком направлении, чтобы противодействовать причине, его вызывающей. \\
+	Пример:
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.22\textwidth]{photo_exphys3s/30.3.jpg}
+		\caption{Магнит (N, S) приближается к контуру со скоростью $\vec{u}$: $\vec{B}$, $I_\textit{инд}$, $\vec{B}_\textit{инд}$}
+		\label{fig:30.3}
+	\end{figure}
+	\[
+	\textit{Напр. } B \uparrow \implies \Psi \uparrow \implies \vec{B}_\textit{инд} \uparrow\downarrow \vec{B}
+	\]
+	\subsection{I-й фунд. закон Максвелла}
+	\[
+	\mathcal{E}_\textit{инд} = \oint_L E_{\textit{ф}l} dl \qquad \left(\oint_L E_l^\textit{ст} dl = 0, \quad \oint_L E_{0l} dl = \mathcal{E}\right)
+	\]
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.75\textwidth]{photo_exphys3s/30.4.jpg}
+		\caption{Контур с индукционным током $I_\textit{инд}$}
+		\label{fig:30.4}
+	\end{figure}
+	\[
+	(1)\ \vec{E} = \vec{E}^\textit{ст} + \vec{E}' \implies \oint_L E_l dl = -\frac{d\Psi}{dt} \implies \boxed{\oint_L E_l dl = -\frac{d}{dt} \iint_S B_n dS} \textit{ - I-й ф.з. Максвелла}
+	\]
+	Максвелл предположил, что при изменении магн. потока со временем вихревое электрическое поле появляется не только в контуре, но и во всём пространстве. И т.о. контур становится всего лишь индикатором наличия электр. поля. \\
+	По т. Стокса:
+	\[
+	\oint_L E_l dl = \iint_S (\operatorname{rot}\vec{E})_n dS \implies \iint_S (\operatorname{rot}\vec{E})_n dS = -\frac{d}{dt} \iint_S B_n dS = \iint_S \left(-\frac{d}{dt} B_n\right) dS \implies
+	\]
+	\[
+	\implies (S\textit{-мал.}) \implies (\operatorname{rot}\vec{E})_n \cancel{S} = -\frac{d}{dt} B_n \cdot \cancel{S} \implies (\vec{n}\textit{ - любое}) \implies
+	\]
+	\[
+	\implies \boxed{\operatorname{rot}\vec{E} = -\frac{\partial \vec{B}}{\partial t}} \textit{ - I-й ф.з. Максвелла в дифф. ф.}
+	\]
+	\[
+	\vec{j} = \sigma(\underbrace{\vec{E}^\textit{ст}}_{\textit{электростат. поле}} + \underbrace{\vec{E}_0}_{\textit{поле сторонних сил}} + \underbrace{\vec{E}'}_{\textit{вихревое электр. поле}})
+	\]
+	\textbf{!} Физ. смысл: переменное во времени магнитное поле всегда порождает вихревое электрическое.
+
+	\section{Закон электромагнитной индукции Фарадея. Возникновение ЭДС индукции при движении проводников в магнитном поле}
+	\subsection{Закон электромагнитной индукции Фарадея}
+	\hyperref[sec:farday]{см. вопрос 30}.
+	\subsection{Возникновение ЭДС индукции при движении проводников в магнитном поле}
+	\begin{enumerate}
+		\item $\vec{B} = const$
+	\end{enumerate}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.25\textwidth]{photo_exphys3s/31.1.jpg}
+		\caption{Проводник длины l движется со скоростью $\vec{u}$ в поле $\vec{B}$; $\vec{F}_\textit{м}$, $\vec{F}_\textit{эл}$, $\vec{E}$}
+		\label{fig:31.1}
+	\end{figure}
+	\[
+	\vec{F}_\textit{м} = e[\vec{u}, \vec{B}]; \qquad \vec{F}_\textit{эл} = -e\vec{E}
+	\]
+	Движение прекратится, когда $\vec{F}_\textit{м} + \vec{F}_\textit{эл} = 0 \implies \vec{E}' = -[\vec{u}, \vec{B}]$
+	\[
+	U = E' \cdot l \implies \boxed{|\mathcal{E}_\textit{инд}| = Blu}
+	\]
+	Имеем 2 физ. причины возникновения ЭДС индукции:
+	\begin{enumerate}
+		\item I-й фунд. зак. Максвелла;
+		\item сила Лоренца, действ. на электроны в проводнике, движущемся в магн. поле.
+	\end{enumerate}
+
+	\section{Уравнение непрерывности для электрического тока}
+	\label{sec:current_inf}
+	\begin{enumerate}
+		\item Уравнение непрерывности (в отсутствии зарядов).
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=0.3\textwidth]{photo_exphys3s/32.1.jpg}
+			\caption{Замкнутая поверхность $S = S_1 + S_2$, разделённая контурами $L_1$, $L_2$; нормали $\vec{n}_1$, $\vec{n}_2$}
+			\label{fig:32.1}
+		\end{figure}
+		\[
+		\left.
+		\begin{aligned}
+			\oint_{L_1} H_l dl &= \iint_{S_1} j_{n1} dS \\
+			\oint_{L_2} H_l dl &= \iint_{S_2} j_{n2} dS
+		\end{aligned}
+		\right| + \implies \oint_{L_1} H_l dl + \oint_{L_2} H_l dl = \iint_{S_1} j_{n1} dS + \iint_{S_2} j_{n2} dS \implies 0 = \oiint_S j_n dS
+		\]
+		По т. Г.-О.:
+		\[
+		\oiint_S j_n dS = \iiint_V \divop \vec{j} dV = (V\textit{-мал.}) \implies \divop \vec{j} \cdot V = 0 \implies \boxed{\divop \vec{j} = 0}
+		\]
+		\item При наличии зарядов ($q(t)$ - закл. внутри пов-ти S)
+		\[
+		I = \frac{dq}{dt}, \quad I = \iint_S j_n dS \implies \boxed{\oiint_S j_n dS = -\frac{dq}{dt}}; \quad q = \iiint \rho dV \implies \oiint_S j_n dS = -\frac{d}{dt} \iiint \rho dV \implies
+		\]
+		\[
+		\implies \left\{\oiint_S j_n dS = \iiint_V \divop \vec{j} dV\right\} \implies \iiint_V \divop \vec{j} dV = \iiint_V \left(-\frac{d\rho}{dt}\right) dV \implies
+		\]
+		\[
+		\implies (V\textit{-мал.}) \implies \divop \vec{j} \cdot \cancel{V} = -\frac{\partial \rho}{\partial t} \cdot \cancel{V} \implies \boxed{\divop \vec{j} = -\frac{\partial \rho}{\partial t}}
+		\]
+	\end{enumerate}
+
+	\section{Второй фундаментальный закон Максвелла. Переменное электрическое поле. Ток смещения}
+	1) Уравнение непрерывности (в отсутствии зарядов) и 2) при наличии зарядов - \hyperref[sec:current_inf]{см. вопрос 32}.
+	\begin{enumerate}
+		\setcounter{enumi}{2}
+		\item
+		\[
+		\oiint_S j_n dS = -\frac{dq}{dt}; \quad q = \oiint_S D_n dS \implies \oiint_S j_n dS = -\frac{d}{dt} \oiint_S D_n dS \implies
+		\]
+		\[
+		\implies \iint_{S_1} j_{n1} dS + \iint_{S_2} j_{n2} dS = -\frac{d}{dt} \iint_{S_1} D_n dS - \frac{d}{dt} \iint_{S_2} D_{n2} dS
+		\]
+		Вспомним, что $\oint_{L_1} H_l dl + \oint_{L_2} H_l dl = 0 \implies$
+		\[
+		\iint_{S_1} j_{n1} dS + \iint_{S_2} j_{n2} dS = -\frac{d}{dt} \iint_{S_1} D_n dS - \frac{d}{dt} \iint_{S_2} D_{n2} dS + \oint_{L_1} H_l dl + \oint_{L_2} H_l dl \implies
+		\]
+		\[
+		\implies
+		\begin{cases}
+			\iint_{S_1} j_{n1} dS = -\frac{d}{dt} \iint_{S_1} D_{n1} dS + \oint_{L_1} H_l dl \\[2mm]
+			\iint_{S_2} j_{n2} dS = -\frac{d}{dt} \iint_{S_2} D_{n2} dS + \oint_{L_2} H_l dl
+		\end{cases}
+		\implies
+		\]
+		\[
+		\implies \boxed{\oint_L H_l dl = \overbrace{\iint_S j_n dS}^{\textit{ток проводимости}} + \overbrace{\frac{d}{dt} \iint_S D_n dS}^{\textit{ток смещения}}} \textit{ - II-й фунд. закон Максвелла в интегр. форме}
+		\]
+		\[
+		\implies \oint_L H_l dl = \iint_S j_n dS + \iint_S \frac{\partial D_n}{\partial t} dS
+		\]
+	\end{enumerate}
+	\[
+	\oint_L H_l dl = \iint_S (\operatorname{rot}\vec{H})_n dS \implies \iint_S (\operatorname{rot}\vec{H})_n dS = \iint_S \left(j_n + \frac{\partial D_n}{\partial t}\right) dS \implies \left(\begin{aligned} &S\textit{-мал.} \\ &\vec{n}\textit{ - }\forall \end{aligned}\right) \implies
+	\]
+	\[
+	\implies \boxed{\operatorname{rot}\vec{H} = \vec{j} + \underbrace{\frac{\partial \vec{D}}{\partial t}}_{\textit{плотн. тока смещ.}}} \textit{ - II-й ф.з. Максвелла в дифф. форме}
+	\]
+	Физ. смысл: переменное во времени эл. поле всегда порождает вихревое магнитное.
+
+	\section{Уравнения Максвелла и материальные соотношения}
+	\[
+	\left\{
+	\begin{array}{l|l}
+		\displaystyle \oint_L E_l dl = -\frac{d}{dt} \iint_S B_n dS & \displaystyle \operatorname{rot}\vec{E} = -\frac{\partial \vec{B}}{\partial t} \quad (1) \\[5mm]
+		\displaystyle \oint_L H_l dl = \iint_S j_n dS + \frac{d}{dt} \iint_S D_n dS & \displaystyle \operatorname{rot}\vec{H} = \vec{j} + \frac{\partial \vec{D}}{\partial t} \quad (2) \\[5mm]
+		\displaystyle \oiint_S D_n dS = Q = \iiint_V \rho dV & \divop \vec{D} = \rho \quad (3) \\[5mm]
+		\displaystyle \oiint_S B_n dS = 0 & \divop \vec{B} = 0 \quad (4) \\[3mm]
+		\vec{D} = \varepsilon\varepsilon_0 \vec{E} & \\
+		\vec{B} = \mu\mu_0 \vec{H} & \\
+		\vec{j} = \sigma \vec{E} &
+	\end{array}
+	\right.
+	\]
+	(1):
+	\[
+	\operatorname{rot}\vec{E} = -\frac{\partial \vec{B}}{\partial t} \quad \Big| \divop
+	\]
+	\[
+	\divop \operatorname{rot}\vec{E} = \divop\left(-\frac{\partial \vec{B}}{\partial t}\right), \qquad \divop \operatorname{rot}\vec{A} = 0 \ (\forall \vec{A})
+	\]
+	\[
+	-\frac{\partial}{\partial t}(\divop \vec{B}) = 0 \implies \divop \vec{B} = const \implies \divop \vec{B} = 0 \textit{ - получили (4)}
+	\]
+	(2):
+	\[
+	\operatorname{rot}\vec{H} = \vec{j} + \frac{\partial \vec{D}}{\partial t} \quad \Big| \divop
+	\]
+	\[
+	\divop \operatorname{rot}\vec{H} = \divop \vec{j} + \divop \frac{\partial \vec{D}}{\partial t} \implies \divop \vec{j} + \frac{\partial}{\partial t}(\divop \vec{D}) = 0
+	\]
+	\[
+	\divop \vec{j} = -\frac{\partial \rho}{\partial t} \implies -\frac{\partial \rho}{\partial t} + \frac{\partial}{\partial t}(\divop \vec{D}) = 0 \implies
+	\]
+	\[
+	\implies \frac{\partial}{\partial t}(-\rho + \divop \vec{D}) = 0 \implies -\rho + \divop \vec{D} = const \implies
+	\]
+	\[
+	\implies -\rho + \divop \vec{D} = 0 \implies \divop \vec{D} = \rho \textit{ - получили (3)}
+	\]
+
+	\section{Теорема Пойнтинга для электромагнитного поля}
+	\[
+	\vec{P}_0 = 0, \quad \vec{M}_0 = 0, \quad \vec{E}_0 = 0
+	\]
+	\[
+	\begin{cases}
+		\operatorname{rot}\vec{E} = -\frac{\partial \vec{B}}{\partial t} \\[1mm]
+		\operatorname{rot}\vec{H} = \vec{j} + \frac{\partial \vec{D}}{\partial t} \\[1mm]
+		\vec{B} = \mu\mu_0 \vec{H} \\
+		\vec{D} = \varepsilon\varepsilon_0 \vec{E}
+	\end{cases}
+	\implies
+	\begin{cases}
+		\operatorname{rot}\vec{E} = -\mu\mu_0 \frac{\partial \vec{H}}{\partial t} \quad \Big| \cdot \vec{H} \\[2mm]
+		\operatorname{rot}\vec{H} = \vec{j} + \varepsilon\varepsilon_0 \frac{\partial \vec{E}}{\partial t} \quad \Big| \cdot \vec{E}
+	\end{cases}
+	\implies
+	\]
+	\[
+	\implies \ominus
+	\begin{cases}
+		(\vec{H}, \operatorname{rot}\vec{E}) = -\mu\mu_0 \vec{H} \frac{\partial \vec{H}}{\partial t} \\[2mm]
+		(\vec{E}, \operatorname{rot}\vec{H}) = \vec{j}\vec{E} + \varepsilon\varepsilon_0 \vec{E} \frac{\partial \vec{E}}{\partial t}
+	\end{cases}
+	\implies (\vec{H}, \operatorname{rot}\vec{E}) - (\vec{E}, \operatorname{rot}\vec{H}) = -\mu\mu_0 \vec{H} \frac{\partial \vec{H}}{\partial t} - \vec{j}\vec{E} - \varepsilon\varepsilon_0 \vec{E} \frac{\partial \vec{E}}{\partial t}
+	\]
+	\[
+	(\vec{H}, \operatorname{rot}\vec{E}) - (\vec{E}, \operatorname{rot}\vec{H}) = \divop [\vec{E}, \vec{H}]
+	\]
+	\[
+	\divop [\vec{E}, \vec{H}] = -(\vec{j}, \vec{E}) - \frac{\partial}{\partial t}\left(\frac{\mu\mu_0 H^2}{2} + \frac{\varepsilon\varepsilon_0 E^2}{2}\right)
+	\]
+	(не нужно в защите, проверка: $\frac{\partial}{\partial t}\left(\frac{\mu\mu_0 H^2}{2}\right) = \frac{\mu\mu_0}{2} 2H \frac{\partial H}{\partial t} = \mu\mu_0 \vec{H} \frac{\partial \vec{H}}{\partial t}$)
+	\[
+	w_\textit{м} = \frac{\mu\mu_0 H^2}{2}; \quad w_\textit{эл} = \frac{\varepsilon\varepsilon_0 E^2}{2}; \quad w = w_\textit{эл} + w_\textit{м} \implies
+	\]
+	\[
+	\implies \divop [\vec{E}, \vec{H}] = -(\vec{j}, \vec{E}) - \frac{\partial w}{\partial t};
+	\]
+	$[\vec{E}, \vec{H}] = \vec{S}$ - вектор Пойнтинга, \\
+	$(\vec{j}, \vec{E}) = q$ - кол-во Джоулева тепла, выдел. в ед. объёма за ед. времени,
+	\[
+	\boxed{-\frac{\partial w}{\partial t} = q + \divop \vec{S}} \textit{ - т. Пойнтинга в дифф. виде.}
+	\]
+	Возьмём некий V:
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.25\textwidth]{photo_exphys3s/35.1.jpg}
+		\caption{Объём V, ограниченный поверхностью $S_0$ с нормалью $\vec{n}$}
+		\label{fig:35.1}
+	\end{figure}
+	\[
+	\iiint_V \left(-\frac{\partial w}{\partial t}\right) dV = \iiint_V q dV + \iiint_V \divop \vec{S} dV
+	\]
+	\[
+	\iiint_V \left(-\frac{\partial w}{\partial t}\right) dV = -\frac{\partial}{\partial t} \iiint_V w dV = -\frac{\partial W}{\partial t}
+	\]
+	\[
+	\iiint_V q dV = \frac{\delta Q}{dt}
+	\]
+	\[
+	\iiint_V \divop \vec{S} dV = \oiint_{S_0} S_n dS
+	\]
+	\[
+	\implies \boxed{-\frac{dW}{dt} = \frac{\delta Q}{dt} + \oiint_{S_0} S_n dS} \textit{ - т. Пойнтинга в интегр. виде.}
+	\]
+	Физ. смысл т. Пойнтинга в интегр. виде - это закон сохран. энергии. \\
+	Вектор Пойнтинга - плотность потока энергии (энергия, проходящая через ед. пов-ти за ед. времени). \\
+	Убыль энергии электромагнитного поля в объёме V за единицу времени равна сумме мощностей Джоулева тепла, выделяющегося в этом объёме, и потоку энергии электромагнитного поля, вытекшей наружу из объёма V за ед. времени.
+
+	\section{Релаксация электрического заряда в проводниках. Время релаксации}
+	% Перед "σ = 0" в конспекте неразборчиво написано слово (похоже на «Снаружи»)
+	Снаружи $\sigma = 0$; \quad $t = 0$: $Q(0) = Q_0$
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.22\textwidth]{photo_exphys3s/36.1.jpg}
+		\caption{Проводник объёма V с зарядом $Q_0$, поверхность S, нормаль $\vec{n}$}
+		\label{fig:36.1}
+	\end{figure}
+	\[
+	-\frac{dQ}{dt} = \oiint_S j_n dS \textit{ - ур. непрерывн.}
+	\]
+	\[
+	j = \sigma E = \sigma \frac{D}{\varepsilon\varepsilon_0} \implies j_n = \frac{\sigma D_n}{\varepsilon\varepsilon_0} \implies -\frac{dQ}{dt} = \oiint_S \frac{\sigma D_n}{\varepsilon\varepsilon_0} dS
+	\]
+	\[
+	\implies -\frac{dQ}{dt} = \frac{\sigma}{\varepsilon\varepsilon_0} \oiint_S D_n dS \implies -\frac{dQ}{dt} = \frac{\sigma}{\varepsilon\varepsilon_0} Q \implies
+	\]
+	\[
+	\implies \frac{dQ}{Q} = -\frac{\sigma}{\varepsilon\varepsilon_0} dt \implies
+	\]
+	\[
+	\implies \int_{Q(0)}^{Q(t)} \frac{dQ}{Q} = -\int_0^t \frac{\sigma}{\varepsilon\varepsilon_0} dt \implies \ln\frac{Q(t)}{Q_0} = -\frac{\sigma}{\varepsilon\varepsilon_0} t \implies \boxed{Q(t) = Q_0 e^{-\frac{\sigma}{\varepsilon\varepsilon_0} t}}
+	\]
+	- з. релаксации заряда в провод. \\
+	Пусть $\tau$ - время релаксации $\left(\frac{Q(\tau)}{Q_0} = \frac{1}{e}\right) \implies \boxed{\tau = \frac{\varepsilon\varepsilon_0}{\sigma}}$
+	\begin{enumerate}
+		\item Хороший проводник: $\tau \sim 10^{-18} \div 10^{-19}$ с
+		\item Плохой проводник: $\tau \sim 1$ с.
+		\item if диэл. ($\sigma = 0$): $\tau \to \infty$
+	\end{enumerate}
+	Заряды не переносят энергию электромагнитного поля.
+
+	\section{Уравнения Максвелла в пустоте. Вывод волнового уравнения, скорость распространения электромагнитных волн}
+	Эл. заряды не переносят энергию электромагнитного поля. Докажем, что энергию электромагн. поля переносят электромагн. волны.
+	\subsection{Уравнения Максвелла в пустоте}
+	\[
+	\sigma = 0, \quad E_0 = 0, \quad \rho = 0
+	\]
+	\[
+	\begin{cases}
+		\operatorname{rot}\vec{E} = -\frac{\partial \vec{B}}{\partial t} \quad \Big| \operatorname{rot} \quad (1) \\[1mm]
+		\operatorname{rot}\vec{H} = \frac{\partial \vec{D}}{\partial t} \\[1mm]
+		\divop \vec{B} = 0 \\
+		\divop \vec{D} = 0 \\
+		\vec{D} = \varepsilon\varepsilon_0 \vec{E} \\
+		\vec{B} = \mu\mu_0 \vec{H}
+	\end{cases}
+	\]
+	\subsection{Волновое уравнение}
+	(1):
+	\[
+	\operatorname{rot}\operatorname{rot}\vec{E} = \operatorname{rot}\left(-\frac{\partial \vec{B}}{\partial t}\right) \implies -\nabla^2 \vec{E} + \grad(\divop \vec{E}) = -\frac{\partial}{\partial t}(\operatorname{rot}\vec{B})
+	\]
+	\[
+	\divop \vec{D} = 0 \implies \divop \vec{E} = 0 \implies -\nabla^2 \vec{E} = -\frac{\partial}{\partial t}(\mu\mu_0 \operatorname{rot}\vec{H}) \implies
+	\]
+	\[
+	\implies \nabla^2 \vec{E} = \mu\mu_0 \frac{\partial}{\partial t}\left(\frac{\partial \vec{D}}{\partial t}\right) \implies \boxed{\nabla^2 \vec{E} = \mu\mu_0 \varepsilon\varepsilon_0 \frac{\partial^2 \vec{E}}{\partial t^2}}
+	\]
+	\[
+	\textit{if } \underbrace{v = \frac{1}{\sqrt{\mu\mu_0 \varepsilon\varepsilon_0}}}_{\textit{фазовая скорость}} \implies \nabla^2 \vec{E} = \frac{1}{v^2} \frac{\partial^2 \vec{E}}{\partial t^2}
+	\]
+	\[
+	c = \frac{1}{\sqrt{\varepsilon_0 \mu_0}} \textit{ - скорость расп-я электромаг. волн в вакууме/пустоте.}
+	\]
+	Тогда в вещ-ве (среде):
+	\[
+	\boxed{v = \frac{c}{\sqrt{\mu\varepsilon}}}
+	\]
+
+	\section{Распространение сгустка Хевисайда в идеальном диэлектрике. Связь между напряженностями электрического и магнитного полей. Скорость распространения сгустка}
+	\subsection{Распространение сгустка Хевисайда в идеальном диэлектрике}
+	Идеальный диэлектрик - однородная, изотропная, непроводящая среда:
+	\[
+	\vec{D} = \varepsilon\varepsilon_0 \vec{E}; \quad \vec{B} = \mu\mu_0 \vec{H}; \quad \sigma = 0.
+	\]
+	\subsubsection*{Сгусток Хевисайда}
+	Условие: $\vec{E} \perp \vec{H}$.
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.35\textwidth]{photo_exphys3s/38.1.jpg}
+		\caption{Сгусток Хевисайда: $\vec{E} \perp \vec{H}$, сгусток движется со скоростью $\vec{v}$}
+		\label{fig:38.1}
+	\end{figure}
+	\[
+	\vec{E}_A = \vec{E}_C = \vec{E}_D; \quad \vec{H}_A = \vec{H}_C = \vec{H}_D
+	\]
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.55\textwidth]{photo_exphys3s/38.2.jpg}
+		\caption{Сгусток (вне его $E = 0$, $H = 0$), передний фронт движется со скоростью $\vec{v}$, задний - со скоростью $\vec{v}_1$; контуры ABCD и $A_1B_1C_1D_1$}
+		\label{fig:38.2}
+	\end{figure}
+	ABCD:
+	\[
+	\oint_L E_l dl = -\frac{d}{dt} \iint_S B_n dS
+	\]
+	\[
+	E \cdot \cancel{|AB|} = -\frac{d}{dt}(-\mu\mu_0 H) \cdot \cancel{|AB|} \cdot |BM|
+	\]
+	\[
+	E = \mu\mu_0 H \frac{d|BM|}{dt} \implies \boxed{E = \mu\mu_0 H \cdot v} \quad (1)
+	\]
+	$A_1B_1C_1D_1$:
+	\[
+	\oint_L E_l dl = -\frac{d}{dt} \iint_S B_n dS
+	\]
+	\[
+	-E \cdot \cancel{|C_1D_1|} = -\frac{d}{dt}(-\mu\mu_0 H) \cdot |M_1C_1| \cdot \cancel{|C_1D_1|} \implies
+	\]
+	\[
+	\implies E = -\mu\mu_0 H \underbrace{\frac{d}{dt}|M_1C_1|}_{-v_1} \implies \boxed{E = \mu\mu_0 H \cdot v_1} \quad (2)
+	\]
+	Из (1) и (2) $\implies \boxed{v = v_1}$ \\
+	Т.е. передний и задний фронты сгустка движутся с одинаковой скоростью $\implies$ толщина его не меняется в процессе распространения; он не меняет форму $\implies$ нет дисперсии при распространении сгустка в однородной, изотропной, непроводящей среде.
+	
+	\subsection{Скорость распространения сгустка}
+	GKLF: II фундаментальный закон Максвелла
+	\[
+	\oint_L H_l dl = \frac{d}{dt} \iint_S D_n dS
+	\]
+	\[
+	\oint_L H_l dl = H \cdot |FG|;
+	\]
+	\[
+	\iint_S D_n dS = \varepsilon\varepsilon_0 E \cdot |FG| \cdot |GR| \implies
+	\]
+	\[
+	H \cdot \cancel{|FG|} = \varepsilon\varepsilon_0 E \cdot \cancel{|FG|} \cdot \underbrace{\frac{d}{dt}|GR|}_{v}
+	\]
+	\[
+	\implies \boxed{H = \varepsilon\varepsilon_0 E \cdot v} \quad (3)
+	\]
+	\[
+	(3) \to (1) \implies E = \mu\mu_0 v H = \mu\mu_0 v^2 \varepsilon\varepsilon_0 E \implies
+	\]
+	\[
+	\implies 1 = \mu\mu_0 \varepsilon\varepsilon_0 v^2 \implies \boxed{v = \frac{1}{\sqrt{\varepsilon\varepsilon_0 \mu\mu_0}}} \quad (4)
+	\]
+	\textbf{!} Сгусток Хевисайда распространяется со скоростью э/м волны.
+	
+	\subsection{Связь между напряженностями электрического и магнитного полей}
+	\[
+	(4) \to (3) \implies H = \varepsilon\varepsilon_0 E \cdot \frac{1}{\sqrt{\varepsilon\varepsilon_0 \mu\mu_0}} \implies
+	\]
+	\[
+	\boxed{\sqrt{\mu\mu_0} H = \sqrt{\varepsilon\varepsilon_0} E} \quad (5)
+	\]
+		
+	\section{Уравнения Максвелла и электромагнитные волны. Доказательство поперечности электромагнитных волн}
+	\subsection{Уравнения Максвелла и электромагнитные волны}
+	Э/м волна распространяется в изотропной непроводящей среде. Уравнения Максвелла:
+	\[
+	\begin{cases}
+		\operatorname{rot}\vec{E} = -\frac{\partial \vec{B}}{\partial t} \\
+		\divop \vec{D} = 0 \\
+		\operatorname{rot}\vec{H} = \frac{\partial \vec{D}}{\partial t} \\
+		\divop \vec{B} = 0
+	\end{cases}
+	\]
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.35\textwidth]{photo_exphys3s/39.1.jpg}
+		\caption{Волна распространяется вдоль оси Ox со скоростью $\vec{v}$}
+		\label{fig:39.1}
+	\end{figure}
+	$E(x, t)$; $H(x, t)$
+	\[
+	\begin{vmatrix} \vec{i} & \vec{j} & \vec{k} \\ \frac{\partial}{\partial x} & \frac{\partial}{\partial y} & \frac{\partial}{\partial z} \\ E_x & E_y & E_z \end{vmatrix} = \vec{i}\left(\frac{\partial E_z}{\partial y} - \frac{\partial E_y}{\partial z}\right) - \vec{j}\left(\frac{\partial E_z}{\partial x} - \frac{\partial E_x}{\partial z}\right) + \vec{k}\left(\frac{\partial E_y}{\partial x} - \frac{\partial E_x}{\partial y}\right) =
+	\]
+	\[
+	= -\vec{i} \frac{\partial B_x}{\partial t} - \vec{j} \frac{\partial B_y}{\partial t} - \vec{k} \frac{\partial B_z}{\partial t}
+	\]
+	$\vec{E}$ - функция только $x$ и $t$.
+	\[
+	\divop \vec{D} = 0 \implies \frac{\partial D_x}{\partial x} + \cancelto{0}{\frac{\partial D_y}{\partial y}} + \cancelto{0}{\frac{\partial D_z}{\partial z}} = 0
+	\]
+	\[
+	\begin{cases}
+		\cancelto{0}{\frac{\partial E_z}{\partial y}} - \cancelto{0}{\frac{\partial E_y}{\partial z}} = -\frac{\partial B_x}{\partial t} \\[2mm]
+		\frac{\partial E_z}{\partial x} - \cancelto{0}{\frac{\partial E_x}{\partial z}} = \frac{\partial B_y}{\partial t} \\[2mm]
+		\frac{\partial E_y}{\partial x} - \cancelto{0}{\frac{\partial E_x}{\partial y}} = -\frac{\partial B_z}{\partial t} \\[2mm]
+		\frac{\partial D_x}{\partial x} = 0
+	\end{cases}
+	\implies
+	\boxed{
+		\begin{aligned}
+			&\frac{\partial B_x}{\partial t} = 0; && (1) \\
+			&\frac{\partial E_z}{\partial x} = \frac{\partial B_y}{\partial t}; && \\
+			&\frac{\partial E_y}{\partial x} = -\frac{\partial B_z}{\partial t}; && (5) \\
+			&\frac{\partial D_x}{\partial x} = 0 && (2)
+		\end{aligned}
+	}
+	\]
+	\[
+	\begin{vmatrix} \vec{i} & \vec{j} & \vec{k} \\ \frac{\partial}{\partial x} & \frac{\partial}{\partial y} & \frac{\partial}{\partial z} \\ H_x & H_y & H_z \end{vmatrix} = \vec{i}\left(\frac{\partial H_z}{\partial y} - \frac{\partial H_y}{\partial z}\right) - \vec{j}\left(\frac{\partial H_z}{\partial x} - \frac{\partial H_x}{\partial z}\right) + \vec{k}\left(\frac{\partial H_y}{\partial x} - \frac{\partial H_x}{\partial y}\right) =
+	\]
+	\[
+	= \vec{i} \frac{\partial D_x}{\partial t} + \vec{j} \frac{\partial D_y}{\partial t} + \vec{k} \frac{\partial D_z}{\partial t}
+	\]
+	Функция $\vec{H}$ зависит от времени и от координаты $x$.
+	\[
+	\divop \vec{B} = 0 \implies \frac{\partial B_x}{\partial x} + \cancelto{0}{\frac{\partial B_y}{\partial y}} + \cancelto{0}{\frac{\partial B_z}{\partial z}} = 0
+	\]
+	\[
+	\begin{cases}
+		\cancelto{0}{\frac{\partial H_z}{\partial y}} - \cancelto{0}{\frac{\partial H_y}{\partial z}} = \frac{\partial D_x}{\partial t} \\[2mm]
+		\cancelto{0}{\frac{\partial H_x}{\partial z}} - \frac{\partial H_z}{\partial x} = \frac{\partial D_y}{\partial t} \\[2mm]
+		\frac{\partial H_y}{\partial x} - \cancelto{0}{\frac{\partial H_x}{\partial y}} = \frac{\partial D_z}{\partial t} \\[2mm]
+		\frac{\partial B_x}{\partial x} = 0
+	\end{cases}
+	\implies
+	\boxed{
+		\begin{aligned}
+			&\frac{\partial D_x}{\partial t} = 0 && (3) \\
+			&-\frac{\partial H_z}{\partial x} = \frac{\partial D_y}{\partial t} && (6) \\
+			&\frac{\partial H_y}{\partial x} = \frac{\partial D_z}{\partial t} && \\
+			&\frac{\partial B_x}{\partial x} = 0 && (4)
+		\end{aligned}
+	}
+	\]
+	
+	\subsection{Доказательство поперечности электромагнитных волн}
+	(1) и (4) $\implies \frac{\partial B_x}{\partial t} = 0$ и $\frac{\partial B_x}{\partial x} = 0 \implies$
+	\[
+	\frac{\partial H_x}{\partial t} = 0 \textit{ и } \frac{\partial H_x}{\partial x} = 0 \implies H_x = 0, \quad \vec{H} \perp OX
+	\]
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.3\textwidth]{photo_exphys3s/39.2.jpg}
+		\caption{Проекция вектора $\vec{E}$ на ось x: $E_x = E\cos\alpha$}
+		\label{fig:39.2}
+	\end{figure}
+	(2) и (3) $\implies \frac{\partial D_x}{\partial t} = 0$ и $\frac{\partial D_x}{\partial x} = 0 \implies$
+	\[
+	\frac{\partial E_x}{\partial t} = 0 \textit{ и } \frac{\partial E_x}{\partial x} = 0 \implies E_x = 0, \quad \vec{E} \perp OX
+	\]
+	\textbf{!} $\implies$ \uline{Вывод}: э/м волна всегда поперечная. \\
+	(5) и (6) $\implies$
+	\[
+	\begin{cases}
+		\frac{\partial E_y}{\partial x} = -\mu\mu_0 \frac{\partial H_z}{\partial t} \\[2mm]
+		\frac{\partial H_z}{\partial x} = -\varepsilon\varepsilon_0 \frac{\partial E_y}{\partial t}
+	\end{cases}
+	\implies \boxed{\vec{E} \perp \vec{H}}
+	\]
+	
+
+	\section{Интерференция света. Опыт Юнга}
+	\subsection{Интерференция света}
+	Мы назовём интерференцией сложение 2-х когер. волн (колебаний) с перераспределением энергии в пространстве.
+	\[
+	E = E_0 \cos(\omega t - (\vec{k}, \vec{r})) \textit{ - плоская монохр. волна}
+	\]
+	Складываются 2 колебания:
+	\[
+	E_1(t) = E_{01} \cos(\omega_1 t + \varphi_1) \oplus E_2(t) = E_{02} \cos(\omega_2 t + \varphi_2)
+	\]
+	Условия:
+	\begin{enumerate}
+		\item $\omega_1 = \omega_2 = \omega$
+	\end{enumerate}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.45\textwidth]{photo_exphys3s/40.1.jpg}
+		\caption{Векторная диаграмма сложения колебаний $\vec{E}_{01}$ и $\vec{E}_{02}$}
+		\label{fig:40.1}
+	\end{figure}
+	\[
+	E_p = E_{op} \cos(\omega t + \varphi);
+	\]
+	\[
+	E_{op}^2 = E_{01}^2 + E_{02}^2 - 2E_{01}E_{02} \cdot \cos(180^\circ - (\varphi_2 - \varphi_1)) \implies
+	\]
+	\[
+	\implies E_{op}^2 = E_{01}^2 + E_{02}^2 + 2E_{01}E_{02} \cdot \cos(\varphi_2 - \varphi_1)
+	\]
+	\begin{enumerate}
+		\item if $\Delta\varphi = \varphi_2 - \varphi_1 = 2\pi m$, $m = 0, \pm 1, \pm 2, \ldots \implies \cos\Delta\varphi = 1 \implies E_{op}^2 = E_{01}^2 + E_{02}^2 + 2E_{01}E_{02}$
+		\[
+		\implies E_{op}^2 = |E_{01} + E_{02}|^2 \textit{ - \uline{max}}
+		\]
+		if $E_{01} = E_{02} = E_0 \implies I_p \sim E_{op}^2 = |2E_0|^2 = 4I_0$
+		\item if $\Delta\varphi = \varphi_2 - \varphi_1 = \pi(2m + 1) \implies \cos\Delta\varphi = -1 \implies E_{op}^2 = E_{01}^2 + E_{02}^2 - 2E_{01}E_{02} \implies$
+		\[
+		E_{op}^2 = |E_{01} - E_{02}|^2 \textit{ - \uline{min}}
+		\]
+		if $E_{01} = E_{02} = E_0 \implies I_p = 0$
+		\item $\Delta\varphi = f(t)$
+		\[
+		I_p \sim \langle E_{op}^2 \rangle = \langle E_{01}^2 + E_{02}^2 + 2E_{01}E_{02}\cos(f(t)) \rangle = \Big\{ \underbrace{\langle \cos(f(t)) \rangle = 0}_{\textit{если он} \neq const} \Big\} = \langle E_{01}^2 \rangle + \langle E_{02}^2 \rangle = I_1 + I_2
+		\]
+	\end{enumerate}
+	$\implies$ \uline{Условия когерентности}:
+	\begin{enumerate}
+		\item $\omega_1 = \omega_2 = \omega$
+		\item (см. п. 3)) $\Delta\varphi \neq f(t)$ - разность фаз не яв-ся ф-ей вр-ни.
+	\end{enumerate}
+	Э/м волны когерентны, если у них одинаковые частоты $\omega$ и разность фаз не $f(t)$.
+	\subsection{Опыт Юнга}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.7\textwidth]{photo_exphys3s/40.2.jpg}
+		\caption{Опыт Юнга: источник S, две щели на расстоянии d, экран Э на расстоянии l; $S_1 = r_1$, $S_2 = r_2$}
+		\label{fig:40.2}
+	\end{figure}
+	Разность фаз двух волн:
+	\[
+	\boxed{\Delta\varphi = \frac{2\pi}{\lambda} (\underbrace{r_1 n_1}_{S_1} - \underbrace{r_2 n_2}_{S_2}) = \frac{2\pi}{\lambda} \cdot \Delta},
+	\]
+	где $\Delta$ - опт. разность хода.
+	\[
+	\Delta\varphi = 2\pi m \implies \frac{2\pi}{\lambda} \cdot \Delta = 2\pi m \implies \boxed{\Delta = m\lambda} \textit{ - max}
+	\]
+	\[
+	\Delta\varphi = \pi(2m + 1) \implies \frac{2\pi}{\lambda} \cdot \Delta = \pi(2m + 1) \implies \boxed{\Delta = \left(m + \frac{1}{2}\right)\lambda} \textit{ - min}
+	\]
+	Найдём $\Delta$ для точки экрана с координатой $x$ ($d \ll l$):
+	\[
+	\left.
+	\begin{aligned}
+		r_1^2 &= l^2 + \left(x - \frac{d}{2}\right)^2 = l^2 + x^2 - xd + \frac{d^2}{4} \\
+		r_2^2 &= l^2 + \left(x + \frac{d}{2}\right)^2 = l^2 + x^2 + xd + \frac{d^2}{4}
+	\end{aligned}
+	\right\} \implies
+	\]
+	\[
+	r_2^2 - r_1^2 = 2xd = \underbrace{(r_2 - r_1)}_{\Delta} \underbrace{(r_2 + r_1)}_{\approx 2l}
+	\]
+	\[
+	\implies \Delta \cdot \cancel{2}l = \cancel{2}xd \implies \Delta = \frac{xd}{l};
+	\]
+	\[
+	\frac{x_{max} d}{l} = m\lambda \implies x_{max} = \frac{m\lambda l}{d}; \quad m = 0, \pm 1, \ldots
+	\]
+	\[
+	\frac{x_{min} d}{l} = \left(m + \frac{1}{2}\right)\lambda \implies x_{min} = \frac{(2m + 1)\lambda l}{2d}
+	\]
+	\[
+	\boxed{\Delta x = \frac{\lambda l}{d}} \qquad \lambda = \frac{\Delta x \cdot d}{l}
+	\]
+	\[
+	d \sim 10^{-3} \textit{ м}; \ l \sim 10 \textit{ м}; \ \Delta x \sim 10^{-2} \textit{ м} \implies \lambda \sim 10^{-6} \textit{ м}
+	\]
+
+	\section{Дифракция света. Метод зон Френеля. Прямолинейность распространения света}
+	\subsection{Дифракция света}
+	Дифракция - отклонение света от прямолинейного распространения с попаданием в область геом. тени и получением перераспределения энергии в пространстве (т.е. огибание светом препятствий).
+	
+	\subsection{Метод зон Френеля}
+	Каждая точка волнового фронта является источником вторичных сферич. волн. Эти волны когерентны и могут интерферировать. \\
+	Френель предложил разбить волн. фронт на зоны так, что расстояния от краёв соседних зон до точки P отличаются на $\frac{\lambda}{2}$:
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.45\textwidth]{photo_exphys3s/41.2.jpg}
+		\hspace{0.03\textwidth}
+		\includegraphics[width=0.18\textwidth]{photo_exphys3s/41.7.jpg}
+		\caption{Зоны Френеля: расстояния до точки P равны $b$, $b + \frac{\lambda}{2}$, $b + \lambda$, $b + \frac{3}{2}\lambda$ (слева); зоны 1, 2, 3 со стороны точки P (справа)}
+		\label{fig:41.2}
+	\end{figure}
+	$A_1, A_2, \ldots, A_{m-1}, A_m, A_{m+1}$ - амплитуды каждой зоны (не одинаковые, но очень близкие) $\implies$
+	\[
+	A_m = \frac{A_{m-1} + A_{m+1}}{2}
+	\]
+	\[
+	A_p = A_1 - A_2 + A_3 - A_4 + \ldots = \frac{A_1}{2} + \underbrace{\frac{A_1}{2} - A_2 + \frac{A_3}{2}}_{= 0} + \underbrace{\frac{A_3}{2} - A_4 + \frac{A_5}{2}}_{= 0} + \ldots = \frac{A_1}{2}
+	\]
+	\[
+	\boxed{A_p = \frac{A_1}{2}} \implies I_p = \frac{I_1}{4} \implies I_1 = 4I_p
+	\]
+	\uline{Спираль Френеля} (векторная диаграмма):
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.27\textwidth]{photo_exphys3s/41.3.jpg}
+		\hspace{0.03\textwidth}
+		\includegraphics[width=0.5\textwidth]{photo_exphys3s/41.4.jpg}
+		\caption{Векторная диаграмма: $A_1$ - амплитуда 1-ой зоны, $A_p = \frac{A_1}{2}$}
+		\label{fig:41.4}
+	\end{figure}
+	
+	\subsection{Прямолинейность распространения света}
+	Тема не разбиралась. 
+
+	\section{Дифракция света на круглом отверстии и непрозрачном диске. Пятно Пуассона}
+	\subsection{Дифракция Френеля на круглом отверстии}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.5\textwidth]{photo_exphys3s/42.1.jpg}
+		\caption{Источник S на расстоянии a от отверстия, экран Э на расстоянии b; $r_m$ - радиус m-й зоны, лучи (1) и (2) в точку P}
+		\label{fig:42.1}
+	\end{figure}
+	\[
+	\lambda \ll a, b; \qquad x \ll a, b
+	\]
+	Левый $\Delta$:
+	\[
+	(a + x)^2 = a^2 + r_m^2 \implies \cancel{a^2} + 2ax + \underbrace{x^2}_{\to 0} = \cancel{a^2} + r_m^2 \implies \boxed{2ax = r_m^2}
+	\]
+	Правый $\Delta$:
+	\[
+	\left(b - x + m\frac{\lambda}{2}\right)^2 = r_m^2 + b^2 \implies \cancel{b^2} - 2b\left(x - m\frac{\lambda}{2}\right) + \underbrace{\left(x - m\frac{\lambda}{2}\right)^2}_{\to 0} = r_m^2 + \cancel{b^2} \implies \boxed{-2bx + bm\lambda = r_m^2}
+	\]
+	\[
+	\begin{cases}
+		2ax = r_m^2 \\
+		-2bx + bm\lambda = r_m^2
+	\end{cases}
+	\implies \boxed{r_m = \sqrt{\frac{abm\lambda}{a + b}}}
+	\]
+	Если $a \to \infty$:
+	\[
+	r_m = \sqrt{\frac{bm\lambda}{1 + \frac{b}{a}}} \implies r_m = \sqrt{bm\lambda}
+	\]
+	\begin{enumerate}
+		\item Если $m \lesssim 8 \div 10$, то набл. дифракция Френеля.
+		\item Если $m \gtrsim 8 \div 10$, то геом. оптика без дифракции.
+		% Пункт 3 есть только на доске, конец строки на фото обрезан
+		\item Значительно меньше $m = 1$ - диф. Фраунгофера.
+	\end{enumerate}
+	\subsection{Дифракция света на непрозрачном диске}
+	Тема не разбиралась на лекциях.
+	\subsection{Пятно Пуассона}
+	Тема толком не разбиралась на лекциях.
+
+\section{Дифракция Фраунгофера. Условия минимумов и максимумов при дифракции Фраунгофера}
+	\subsection{Дифракция Фраунгофера}
+	\uline{Дифракция Фраунгофера} наблюдается, когда число открытых зон Френеля значительно меньше $m = 1$ (при $m \lesssim 8 \div 10$ - дифракция Френеля, при $m \gtrsim 8 \div 10$ - геом. оптика). \\
+	Это дифракция в параллельных лучах: на щель падает плоская волна, а картина наблюдается в фокальной плоскости линзы.
+	
+	\subsection{Ход лучей и движение волнового фронта}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.85\textwidth]{photo_exphys3s/43.1.jpg}
+		\caption{Дифракция Фраунгофера на щели $|AB| = b$: источник S в фокусе $F_1$ линзы Л1, волновой фронт, линза Л2, экран Э в фокальной плоскости $F_2$; справа - непогашенная зона}
+		\label{fig:43.1}
+	\end{figure}
+	Все, что перечисленно ниже можно не писать в билете и объяснить устно.
+	\begin{enumerate}
+		\item \uline{Источник S $\to$ линза Л1.} S - точечный источник в фокусе $F_1$ линзы Л1. Лучи расходятся, волновой фронт сферический.
+		\item \uline{Линза Л1 $\to$ щель.} После Л1 лучи идут параллельно, волновой фронт плоский и параллелен плоскости щели $|AB| = b$. Во все точки щели волна приходит в одной фазе.
+		\item \uline{Щель $\to$ линза Л2.} Каждая точка щели ($A, A_1, A_2, B$) - источник вторичных когерентных волн, свет идёт под разными углами $\varphi$. Для лучей под углом $\varphi$ фронт - плоскость $AC$, перпендикулярная лучам. Луч из B проходит до неё лишний путь $BC$.
+		\item \uline{Линза Л2 $\to$ экран.} Л2 собирает все параллельные лучи, идущие под углом $\varphi$, в одну точку D экрана Э, стоящего в фокальной плоскости $F_2$. Фронт после Л2 - сферический, сходящийся к D. Линза не вносит доп. разности хода, поэтому крайние лучи приходят в D с разностью хода $BC$. Лучи с $\varphi = 0$ собираются в фокусе $F_2$.
+	\end{enumerate}
+	
+	\subsection{Условия минимумов и максимумов}
+	Разность хода крайних лучей:
+	\[
+	BC = b \cdot \sin\varphi
+	\]
+	Разобьём $BC$ на отрезки по $\frac{\lambda}{2}$, тогда щель разобьётся на зоны ($AA_1, A_1A_2, A_2B$). Волны от соседних зон приходят в D в противофазе и гасят друг друга:
+	\begin{itemize}
+		\item число зон чётное - все зоны погашены попарно, min:
+		\[
+		\boxed{b\sin\varphi = m\lambda} \textit{ - min}
+		\]
+		\item число зон нечётное - одна зона остаётся непогашенной, max:
+		\[
+		\boxed{b\sin\varphi = (2m + 1)\frac{\lambda}{2}} \textit{ - max}
+		\]
+	\end{itemize}
+	$m = 1, 2, \ldots$; \quad $m = 0$ $\to$ центральный max (при $\varphi = 0$) \\
+	Пример 1. $b\sin\varphi = 3\frac{\lambda}{2} \to$ max, $m = 1$ \\
+	Пример 2. $b\sin\varphi = 7\frac{\lambda}{2} \to$ max, $m = 3$
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.85\textwidth]{photo_exphys3s/43.2.jpg}
+		\caption{Распределение интенсивности на экране: центральный (0-й, белый) max в $F_2$, 1-й min, 1-е max (от фиолетового к красному)}
+		\label{fig:43.2}
+	\end{figure}
+
+	\section{Дифракционная решетка. Условия главных максимумов и дополнительных минимумов}
+	\subsection{Дифракционная решетка}
+	\label{sec:difresh}
+	Дифракционная решётка - система из $N$ одинаковых параллельных щелей шириной $b$, расположенных на одинаковом расстоянии друг от друга. \\
+	$d$ - период решётки (расстояние между соответствующими точками соседних щелей):
+	\[
+	\boxed{d = \frac{l}{N}}
+	\]
+	где $l$ - длина решётки, $N$ - число щелей.
+	\subsection{Условия главных максимумов и дополнительных минимумов}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.5\textwidth]{photo_exphys3s/44.1.jpg}
+		\caption{Дифракционная решётка: ширина щели b, период d, разность хода $\delta$ соседних лучей; $d = \frac{l}{N}$}
+		\label{fig:44.1}
+	\end{figure}
+	\[
+	\delta = m\lambda \textit{ - max}
+	\]
+	\[
+	\delta = d\sin\varphi \implies \boxed{d\sin\varphi = m\lambda} \textit{ - главн. max}
+	\]
+	Порядок величин (всё, что получали для 1 щели - работает для N щелей): \\
+	$b \sim 0{,}7$ мкм, $d \sim 1{,}5$ мкм, $\lambda \sim 0{,}6$ мкм
+	\[
+	b\sin\varphi_{1min} = \lambda \implies \varphi_1 \sim 70^\circ
+	\]
+	\[
+	d\sin\varphi_{1max} = \lambda \implies \varphi_2 \sim 20^\circ
+	\]
+	\[
+	l = dN
+	\]
+	\[
+	l \cdot \sin\varphi = n\lambda \textit{ - min (дополнит.)} \implies
+	\]
+	\[
+	\implies dN\sin\varphi = n\lambda \implies \boxed{d\sin\varphi = \frac{n}{N}\lambda}, \quad n = 1, 2, \ldots, N - 1, N + 1, \ldots, 2N - 1, 2N + 1, \ldots
+	\]
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.85\textwidth]{photo_exphys3s/44.2.jpg}
+		\caption{Распределение интенсивности для решётки: главные максимумы под огибающей дифракции на одной щели (1 min от «b»), между ними - дополнительные минимумы; ф - фиол., кр - красн.}
+		\label{fig:44.2}
+	\end{figure}
+
+	\section{Дифракционная решетка. Разрешающая способность и угловая дисперсия}
+	\subsection{Дифракционная решетка}
+	см. \hyperref[sec:difresh]{вопрос 44}
+	\subsection{Угловая дисперсия}
+	\[
+	\boxed{D = \frac{\delta\varphi}{\delta\lambda}}
+	\]
+	- угловая дисперсия - угловое расст-ие между 2-мя спектральными линиями, отл. по длине волны на 1.
+	\[
+	d\sin\varphi = m\lambda \implies \delta(d\sin\varphi) = \delta(m\lambda) \implies d\cos\varphi \, \delta\varphi = m \, \delta\lambda \implies \boxed{D = \frac{\delta\varphi}{\delta\lambda} = \frac{m}{d\cos\varphi}}
+	\]
+	Для $\uparrow$ угла между 2-мя спектр. линиями: либо увел. порядок набл., либо $\downarrow d$.
+	\subsection{Разрешающая способность}
+	\[
+	\boxed{R = \frac{\lambda}{\delta\lambda}}
+	\]
+	- разрешающая способность - хар-ка, позволяющая видеть раздельно спектральные линии, отличающиеся на $\delta\lambda$.
+
+	\section{Нормальное падение электромагнитной волны на границу раздела двух сред}
+	Нормальное падение плоской монохроматич. волны на границу раздела двух изотропных реальных диэлектриков.
+	\[
+	E = E_m \cos(\omega t - kx), \qquad H = H_m \cos(\omega t - kx)
+	\]
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.85\textwidth]{photo_exphys3s/46.1.jpg}
+		\caption{Падающая ($\vec{E}, \vec{H}, \vec{v}_1$), отражённая ($\vec{E}_0, \vec{H}_0$) и прошедшая ($\vec{E}_\textit{пр}, \vec{H}_\textit{пр}, \vec{v}_2$) волны; контуры ABCD и $A_1B_1C_1D_1$, $h \to 0$; $\mu_1 = \mu_2 = 1$}
+		\label{fig:46.1}
+	\end{figure}
+	ABCD:
+	\[
+	\oint_L E_l dl = -\frac{d}{dt} \iint_S B_n dS, \quad h \to 0 \implies S \to 0 \implies \oint_L E_l dl = 0 \quad \left(\textit{или } \iint_S B_n dS = 0\right)
+	\]
+	\[
+	E \cdot \cancel{|AB|} + E_0 \cancel{|AB|} - E_\textit{пр} \cancel{|CD|} = 0 \implies E + E_0 - E_\textit{пр} = 0 \implies \boxed{E + E_0 = E_\textit{пр}} \quad (1)
+	\]
+	$A_1B_1C_1D_1$:
+	\[
+	\oint_L H_l dl = \frac{d}{dt} \iint_S D_n dS, \quad h \to 0 \implies S \to 0 \implies \iint_S D_n dS = 0 \implies \oint_L H_l dl = 0
+	\]
+	\[
+	H \cdot \cancel{|A_1B_1|} - H_0 \cancel{|A_1B_1|} - H_\textit{пр} \cancel{|C_1D_1|} = 0 \implies H - H_0 - H_\textit{пр} = 0 \implies \boxed{H - H_0 = H_\textit{пр}} \quad (2)
+	\]
+	\[
+	\sqrt{\varepsilon_1\varepsilon_0} E = \sqrt{\mu_0} H; \quad \sqrt{\varepsilon_1\varepsilon_0} E_0 = \sqrt{\mu_0} H_0; \quad \sqrt{\varepsilon_2\varepsilon_0} E_\textit{пр} = \sqrt{\mu_0} H_\textit{пр} \to \textit{в } (2)
+	\]
+	\[
+	\sqrt{\frac{\varepsilon_1\cancel{\varepsilon_0}}{\cancel{\mu_0}}} E - \sqrt{\frac{\varepsilon_1\cancel{\varepsilon_0}}{\cancel{\mu_0}}} E_0 = \sqrt{\frac{\varepsilon_2\cancel{\varepsilon_0}}{\cancel{\mu_0}}} E_\textit{пр} \implies \sqrt{\varepsilon_1} E - \sqrt{\varepsilon_1} E_0 = \sqrt{\varepsilon_2} E_\textit{пр}
+	\]
+	\[
+	\sqrt{\varepsilon} = n \quad (3)
+	\]
+	\[
+	(1) \textit{ и } (3) \implies
+	\begin{cases}
+		E + E_0 = E_\textit{пр} \\
+		n_1 E - n_1 E_0 = n_2 E_\textit{пр}
+	\end{cases}
+	\implies n_1 E + \cancel{n_1 E_0} + n_1 E - \cancel{n_1 E_0} = n_1 E_\textit{пр} + n_2 E_\textit{пр}
+	\]
+	\[
+	\implies 2n_1 E = E_\textit{пр}(n_1 + n_2) \implies \boxed{E_\textit{пр} = \frac{2n_1 E}{n_1 + n_2}} \quad (4)
+	\]
+	\[
+	En_2 + E_0 n_2 - n_1 E + n_1 E_0 = n_2 E_\textit{пр} - n_2 E_\textit{пр} = 0 \implies E(n_2 - n_1) + E_0(n_1 + n_2) = 0 \implies
+	\]
+	\[
+	\implies \boxed{E_0 = \frac{E(n_1 - n_2)}{n_1 + n_2}} \quad (5)
+	\]
+	\[
+	\textit{if } n_2 > n_1 \implies E_0 = -E\frac{(n_2 - n_1)}{n_1 + n_2} < 0 \ ! \implies E_0 = -E\frac{(n_2 - n_1)}{n_1 + n_2} \cos(\omega t + kx) =
+	\]
+	\[
+	= E\frac{n_2 - n_1}{n_1 + n_2} \cos(\omega t + kx + \pi) \textit{ - при отриц. амплитуде «}+\pi\textit{»!}
+	\]
+	Фаза отражённой волны мгновенно меняется на $\pi$.
+	\[
+	S = EH = \sqrt{\frac{\varepsilon\varepsilon_0}{\mu\mu_0}} E^2 = \sqrt{\frac{\varepsilon\varepsilon_0}{\mu\mu_0}} E_m^2 \cos^2(\omega t - kx)
+	\]
+	\[
+	\langle S \rangle = \frac{1}{2} \sqrt{\frac{\varepsilon\varepsilon_0}{\mu\mu_0}} E_m^2 = \frac{1}{2} \sqrt{\frac{\varepsilon_0}{\mu_0}} \cdot n \cdot E_m^2
+	\]
+	% В конспекте слово после «переносимого» читается плохо (похоже на «частицей»); по смыслу здесь энергия, переносимая волной
+	\begin{enumerate}
+		\item Интенсивность - кол-во энергии, переносимой волной за ед. времени через ед. поверхности: $I = \langle S \rangle$
+		\item Второе опред-е: за ед. времени через $\forall$ поверх-ть: $I = S_0 \langle S \rangle$
+	\end{enumerate}
+	\[
+	\rho = \frac{I_\textit{отр}}{I}; \qquad \tau = \frac{I_\textit{пропус.}}{I}
+	\]
+	\[
+	\rho = \frac{n_1 E_\textit{отр}^2}{n_1 E^2} = \left(\frac{n_1 - n_2}{n_1 + n_2}\right)^2, \qquad \tau = \frac{n_2 E_\textit{пр}^2}{n_1 E^2} = \frac{4n_1^2 E^2 n_2}{n_1 E^2 (n_1 + n_2)^2} = \frac{4n_1 n_2}{(n_1 + n_2)^2}
+	\]
+	\[
+	\rho + \tau = \frac{(n_1 - n_2)^2 + 4n_1 n_2}{(n_1 + n_2)^2} = \frac{n_1^2 - 2n_1 n_2 + n_2^2 + 4n_1 n_2}{(n_1 + n_2)^2} = \frac{(n_1 + n_2)^2}{(n_1 + n_2)^2} = 1 \implies \boxed{\rho + \tau = 1}
+	\]
+
+	\section{Формулы Френеля. Вывод формулы для p-волны. Формула тангенсов}
+	\subsection{Формулы Френеля}
+	\label{sec:frenel}
+	Рассм. модель сгустка Хевисайда. \\
+	\uline{P-волна} - ориентация (вектор $\vec{E}$ лежит в пл-ти падения).
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.6\textwidth]{photo_exphys3s/47.1.jpg}
+		\caption{P-волна: падающая ($\vec{E}, \vec{H}, \vec{v}_1$), отражённая ($\vec{E}_0, \vec{H}_0$, угол $\alpha'$) и преломлённая ($\vec{E}_\textit{пр}, \vec{H}_\textit{пр}, \vec{v}_2$, угол $\beta$); среды $n_1, \varepsilon_1, v_1$ и $n_2, \varepsilon_2, v_2$}
+		\label{fig:47.1}
+	\end{figure}
+	\uline{S-волна} - волна, в которой $\vec{E} \perp$ плоскости падения.
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.4\textwidth]{photo_exphys3s/47.2.jpg}
+		\caption{Фронты падающей, отражённой и преломлённой волн: треугольники ABC для углов $\alpha$, $\alpha'$, $\beta$}
+		\label{fig:47.2}
+	\end{figure}
+	\[
+	\left.
+	\begin{aligned}
+		BA &= v_1 t \\
+		AC &= vt
+	\end{aligned}
+	\right\} BA = AC \cdot \sin\alpha \implies v_1 t = vt\sin\alpha \implies \boxed{v = \frac{v_1}{\sin\alpha}} \quad (1)
+	\]
+	\[
+	\left.
+	\begin{aligned}
+		AB &= v_1 t \\
+		AC &= vt
+	\end{aligned}
+	\right\} AB = AC \cdot \sin\alpha' \implies v_1 t = vt \cdot \sin\alpha' \implies v = \frac{v_1}{\sin\alpha'} \quad (2)
+	\]
+	\[
+	\left.
+	\begin{aligned}
+		BC &= v_2 t \\
+		AC &= vt
+	\end{aligned}
+	\right\} BC = AC \cdot \sin\beta \implies v_2 t = vt\sin\beta \implies v = \frac{v_2}{\sin\beta} \quad (3)
+	\]
+	\[
+	(1) + (2) \implies \alpha = \alpha'
+	\]
+	\[
+	(1) + (3) \implies \frac{v_1}{v_2} = \frac{\sin\alpha}{\sin\beta} \implies \frac{\cancel{c} n_2}{n_1 \cancel{c}} = \frac{\sin\alpha}{\sin\beta} \implies \frac{n_2}{n_1} = \frac{\sin\alpha}{\sin\beta}
+	\]
+	\subsection{Вывод формулы для p-волны}
+	\subsubsection*{Граничные условия}
+	Падающая волна $E$ известна, неизвестны $E_0$ и $E_\textit{пр}$ $\implies$ нужны 2 уравнения.
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.4\textwidth]{photo_exphys3s/47.3.jpg}
+		\hspace{0.03\textwidth}
+		\includegraphics[width=0.33\textwidth]{photo_exphys3s/47.4.jpg}
+		\caption{Контуры на границе $n_1$/$n_2$ ($h \to 0$): для $\vec{E}$ (слева) и для $\vec{H}$ (справа)}
+		\label{fig:47.3}
+	\end{figure}
+	\[
+	\oint_L E_l dl = -\frac{d}{dt} \iint_S B_n dS
+	\]
+	\[
+	h \to 0 \implies S \to 0 \implies \iint_S B_n dS = 0
+	\]
+	\[
+	E\cancel{x}\cos\alpha - E_0\cancel{x}\cos\alpha - E_\textit{пр}\cancel{x}\cos\beta = 0
+	\]
+	\[
+	\boxed{E_\textit{пр}\cos\beta = E\cos\alpha - E_0\cos\alpha} \quad (4)
+	\]
+	\[
+	\oint_L H_l dl = \frac{d}{dt} \iint_S D_n dS
+	\]
+	\[
+	h \to 0 \implies S \to 0 \implies \iint_S D_n dS = 0
+	\]
+	\[
+	\boxed{H + H_0 = H_\textit{пр}} \quad (5)
+	\]
+	\[
+	\sqrt{\varepsilon\varepsilon_0} E = \sqrt{\mu\mu_0} H \overset{(5)}{\implies} \sqrt{\frac{\varepsilon_1\cancel{\varepsilon_0}}{\cancel{\mu_0}}} E_0 + \sqrt{\frac{\varepsilon_1\cancel{\varepsilon_0}}{\cancel{\mu_0}}} E = \sqrt{\frac{\varepsilon_2\cancel{\varepsilon_0}}{\cancel{\mu_0}}} E_\textit{пр} \implies
+	\]
+	\[
+	\implies \sqrt{\varepsilon_1} E_0 + \sqrt{\varepsilon_1} E = \sqrt{\varepsilon_2} E_\textit{пр} \implies n_1 E_0 + n_1 E = n_2 E_\textit{пр} \implies \frac{n_1}{n_2}(E_0 + E) = E_\textit{пр} \implies
+	\]
+	\[
+	\implies \boxed{\frac{\sin\beta}{\sin\alpha}(E_0 + E) = E_\textit{пр}} \quad (6)
+	\]
+	\[
+	(4) \textit{ и } (6) \implies
+	\begin{cases}
+		E\cos\alpha - E_0\cos\alpha = E_\textit{пр}\cos\beta & (1) \\[2mm]
+		\frac{\sin\beta}{\sin\alpha}(E_0 + E) = E_\textit{пр} & (2)
+	\end{cases}
+	\]
+	\subsubsection*{Отражённая волна. Формула тангенсов}
+	1. Выразим $E_0$. \\
+	Подставим (2) в (1):
+	\[
+	(E - E_0)\cos\alpha = \frac{\sin\beta}{\sin\alpha}(E_0 + E)\cos\beta \quad \Big| \cdot \sin\alpha
+	\]
+	\[
+	(E - E_0)\sin\alpha \cdot \cos\alpha = (E_0 + E)\sin\beta \cdot \cos\beta
+	\]
+	\[
+	(E - E_0)\sin 2\alpha = (E + E_0)\sin 2\beta
+	\]
+	\[
+	E(\sin 2\alpha - \sin 2\beta) = E_0(\sin 2\alpha + \sin 2\beta)
+	\]
+	\[
+	\implies E_0 = E\frac{\sin 2\alpha - \sin 2\beta}{\sin 2\alpha + \sin 2\beta} = E\frac{\cancel{2}\sin\frac{2\alpha - 2\beta}{2}\cos\frac{2\alpha + 2\beta}{2}}{\cancel{2}\sin\frac{2\alpha + 2\beta}{2}\cos\frac{2\alpha - 2\beta}{2}} =
+	\]
+	\[
+	\boxed{E_0 = E\frac{\operatorname{tg}(\alpha - \beta)}{\operatorname{tg}(\alpha + \beta)}} \textit{ - ф-ла тангенсов Френеля}
+	\]
+	\subsubsection*{Прошедшая волна}
+	2. Выразим $E_\textit{пр}$:
+	\[
+	E_\textit{пр} = E\frac{\sin\beta}{\sin\alpha}\left(\frac{\sin 2\alpha - \sin 2\beta}{\sin 2\alpha + \sin 2\beta} + 1\right)
+	\]
+	\[
+	E_\textit{пр} = E \frac{\sin\beta}{\sin\alpha} \cdot \frac{2\sin 2\alpha}{\sin 2\alpha + \sin 2\beta}
+	\]
+	\[
+	E_\textit{пр} = E \cdot \frac{\sin\beta}{\cancel{\sin\alpha}} \cdot \frac{4\cancel{\sin\alpha}\cos\alpha}{\sin 2\alpha + \sin 2\beta} = E \frac{4\sin\beta\cos\alpha}{\sin 2\alpha + \sin 2\beta}
+	\]
+	Т.к. $\sin 2\alpha + \sin 2\beta = 2\sin(\alpha + \beta)\cos(\alpha - \beta)$
+	\[
+	\boxed{E_\textit{пр} = E \frac{2\sin\beta\cos\alpha}{\sin(\alpha + \beta)\cos(\alpha - \beta)}}
+	\]
+
+	\section{Формулы Френеля. Вывод формулы для s-волны. Формула синусов}
+	\subsection{Формулы Френеля}
+	см. \hyperref[sec:frenel]{вопрос 47}
+	\subsection{S-волна. Граничные условия}
+	\uline{S-волна} - волна, в которой $\vec{E} \perp$ плоскости падения.
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.7\textwidth]{photo_exphys3s/48.1.jpg}
+		\caption{S-волна на границе сред $n_1$ и $n_2$: падающая ($\vec{E}, \vec{H}$), отражённая ($\vec{E}_0, \vec{H}_0$) и преломлённая ($\vec{E}_\textit{пр}, \vec{H}_\textit{пр}$); контуры ABCD и $A_1B_1C_1D_1$, $h \to 0$}
+		\label{fig:48.1}
+	\end{figure}
+	Падающая волна $E$ известна, неизвестны $E_0$ и $E_\textit{пр}$ $\implies$ нужны 2 уравнения. \\
+	\uline{ABCD}: II ф.з. Максвелла:
+	\[
+	\oint_L H_l dl = \frac{d}{dt} \iint_S D_n dS = 0
+	\]
+	\[
+	H\cos\alpha \cdot \cancel{|BC|} - H_0\cos\alpha \cancel{|BC|} - H_\textit{пр}\cos\beta \cancel{|DA|} = 0
+	\]
+	\[
+	\boxed{H\cos\alpha - H_0\cos\alpha = H_\textit{пр} \cdot \cos\beta} \quad (1)
+	\]
+	\uline{$A_1B_1C_1D_1$}: I ф.з. Максвелла:
+	\[
+	\oint_L E_l dl = -\frac{d}{dt} \iint_S B_n dS = 0
+	\]
+	\[
+	E|B_1C_1| + E_0|B_1C_1| - E_\textit{пр}|D_1A_1| = 0 \implies \boxed{E + E_0 = E_\textit{пр}} \quad (2)
+	\]
+	
+	\subsection{Формула синусов (отражённая волна)}
+	Перейдём в (1) от $H$ к $E$: $\sqrt{\varepsilon\varepsilon_0} E = \sqrt{\mu_0} H \implies$
+	\[
+	\sqrt{\frac{\varepsilon_1\varepsilon_0}{\mu_0}} E\cos\alpha - \sqrt{\frac{\varepsilon_1\varepsilon_0}{\mu_0}} E_0\cos\alpha = \sqrt{\frac{\varepsilon_2\varepsilon_0}{\mu_0}} E_\textit{пр}\cos\beta \implies
+	\]
+	\[
+	\implies \sqrt{\varepsilon_1} E\cos\alpha - \sqrt{\varepsilon_1} E_0\cos\alpha = \sqrt{\varepsilon_2} E_\textit{пр}\cos\beta \quad \Big| : \sqrt{\varepsilon_2}
+	\]
+	Подставим $E_\textit{пр}$ из (2):
+	\[
+	\sqrt{\frac{\varepsilon_1}{\varepsilon_2}} E\cos\alpha - \sqrt{\frac{\varepsilon_1}{\varepsilon_2}} E_0\cos\alpha = (E + E_0)\cos\beta; \qquad \sqrt{\frac{\varepsilon_1}{\varepsilon_2}} = \frac{\sin\beta}{\sin\alpha}
+	\]
+	\[
+	\frac{\sin\beta}{\sin\alpha}(E\cos\alpha - E_0\cos\alpha) = (E + E_0)\cos\beta \implies
+	\]
+	\[
+	\implies \sin\beta\cos\alpha \cdot E - \sin\beta\cos\alpha \cdot E_0 = \sin\alpha\cos\beta \cdot E + \sin\alpha\cos\beta \cdot E_0 \implies
+	\]
+	\[
+	\implies E_0(\sin\alpha\cos\beta + \sin\beta\cos\alpha) = E(\sin\beta\cos\alpha - \sin\alpha\cos\beta) \implies
+	\]
+	\[
+	\implies E_0 \cdot \sin(\alpha + \beta) = E\sin(\beta - \alpha) \implies
+	\]
+	\[
+	\implies \boxed{E_0 = -\frac{\sin(\alpha - \beta)}{\sin(\alpha + \beta)} \cdot E} \textit{ - ф-ла синусов Френеля}
+	\]
+	
+	\subsection{Прошедшая волна}
+	Подставим $E_0$ в (2):
+	\[
+	E_\textit{пр} = E + E_0 = E - E\frac{\sin(\alpha - \beta)}{\sin(\alpha + \beta)} = E\frac{\sin(\alpha + \beta) - \sin(\alpha - \beta)}{\sin(\alpha + \beta)} =
+	\]
+	\[
+	= E\frac{\cancel{\sin\alpha\cos\beta} + \cos\alpha\sin\beta - \cancel{\sin\alpha\cos\beta} + \cos\alpha\sin\beta}{\sin(\alpha + \beta)} \implies
+	\]
+	\[
+	\implies \boxed{E_\textit{пр} = \frac{2\cos\alpha\sin\beta}{\sin(\alpha + \beta)} \cdot E}
+	\]
+
+	\section{Анализ формул Френеля. Падение плоской электромагнитной волны из менее плотной в более оптически плотную среду. Угол Брюстера для p-волны}
+	\subsection{Падение плоской электромагнитной волны из менее плотной в более оптически плотную среду}
+	I. Случай падения из оптич-ки менее плотной среды в опт. более плотную.
+	\[
+	n_2 > n_1 \quad \left(\frac{n_2}{n_1} = n > 1\right)
+	\]
+	Коэффициент отражения:
+	\[
+	r = \frac{I_0}{I} = \left|\frac{E_0}{E}\right|^2
+	\]
+	Для p-волны:
+	\[
+	r_p = \left|\frac{\operatorname{tg}(\alpha - \beta)}{\operatorname{tg}(\alpha + \beta)}\right|^2;
+	\]
+	Для s-волны:
+	\[
+	r_s = \left|\frac{\sin(\alpha - \beta)}{\sin(\alpha + \beta)}\right|^2
+	\]
+	$0 < \alpha < \frac{\pi}{2}$: $0 < \beta < \beta_\textit{пр}$ ($\beta_\textit{пр}$ - $\beta$ предельный)
+	\[
+	\frac{1}{\sin\beta_\textit{пр}} = n \implies \sin\beta_\textit{пр} = \frac{1}{n}
+	\]
+	Стекло $n = \frac{3}{2} \implies \beta_\textit{пр} \approx 41^\circ$ \\
+	При $\alpha \to 0$:
+	\[
+	\left.
+	\begin{aligned}
+		\sin(\alpha \mp \beta) &\simeq \alpha \mp \beta \\
+		\operatorname{tg}(\alpha \mp \beta) &\simeq \alpha \mp \beta
+	\end{aligned}
+	\right\} \implies r_p = r_s = \left(\frac{\alpha - \beta}{\alpha + \beta}\right)^2 = \left(\frac{\frac{\alpha}{\beta} - 1}{\frac{\alpha}{\beta} + 1}\right)^2 = \left(\frac{\frac{\sin\alpha}{\sin\beta} - 1}{\frac{\sin\alpha}{\sin\beta} + 1}\right)^2 = \left(\frac{n - 1}{n + 1}\right)^2
+	\]
+	Стекло $r \approx 0{,}04 = 4\%$ \\
+	При $\alpha \to \frac{\pi}{2}$; $\beta \to \beta_\textit{пр}$
+	\[
+	r_p = \left|\frac{\operatorname{tg}\left(\frac{\pi}{2} - \beta_\textit{пр}\right)}{\operatorname{tg}\left(\frac{\pi}{2} + \beta_\textit{пр}\right)}\right|^2 = \left(-\frac{\operatorname{ctg}\beta_\textit{пр}}{\operatorname{ctg}\beta_\textit{пр}}\right)^2 = 1;
+	\]
+	\[
+	r_s = \left|\frac{\sin\left(\frac{\pi}{2} - \beta_\textit{пр}\right)}{\sin\left(\frac{\pi}{2} + \beta_\textit{пр}\right)}\right|^2 = \left|-\frac{\cos\beta_\textit{пр}}{\cos\beta_\textit{пр}}\right|^2 = 1.
+	\]
+	\subsection{Угол Брюстера}
+	Коэффициент отражения для p-волны ($r_p$) при $\alpha + \beta = \frac{\pi}{2} \implies r_p = 0$. \\
+	Такой угол $\alpha_\textit{Б}$ наз-ся \uline{углом Брюстера}:
+	\[
+	\operatorname{tg}(\alpha_\textit{Б} + \beta) = \operatorname{tg}\frac{\pi}{2} = \infty
+	\]
+	Если на границу раздела под $\alpha_\textit{Б}$ падает неполяризованный свет (суперпозиция p- и s-волн), то в отражённой компоненте будет только s-волна, т.е. отраженный свет будет линейно поляризованным.
+	\[
+	n = \frac{\sin\alpha}{\sin\beta} = \frac{\sin(\alpha_\textit{Б})}{\sin\left(\frac{\pi}{2} - \alpha_\textit{Б}\right)} = \frac{\sin\alpha_\textit{Б}}{\cos\alpha_\textit{Б}} = \operatorname{tg}\alpha_\textit{Б}
+	\]
+	\[
+	\implies \boxed{\operatorname{tg}\alpha_\textit{Б} = n}
+	\]
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.5\textwidth]{photo_exphys3s/49.1.jpg}
+		\caption{Зависимость $r_s$ и $r_p$ от угла падения $\alpha$: при $\alpha = 0$ $r = \left(\frac{n-1}{n+1}\right)^2$, при $\alpha_\textit{Б}$ $r_p = 0$, при $\alpha = \frac{\pi}{2}$ $r = 1$}
+		\label{fig:49.1}
+	\end{figure}
+
+	\section{Анализ формул Френеля. Падение плоской электромагнитной волны из более плотной в менее оптически плотную среду}
+	II. Падение ЭМВ из опт-ки более плотной среды в менее плотную.
+	\[
+	n_1 > n_2 \implies n_{12} < 1; \quad n = n_{21} > 1
+	\]
+	\[
+	\frac{\sin\alpha}{\sin\beta} = \frac{1}{n} < 1 \implies \beta > \alpha
+	\]
+	$0 < \alpha < \alpha_\textit{пр}$; при $\alpha_\textit{пр}$: $\beta \to \frac{\pi}{2} \implies$
+	\[
+	\boxed{\sin\alpha_\textit{пр} = \frac{1}{n}}
+	\]
+	$\alpha \to 0$:
+	\[
+	r_p = r_s = \left(\frac{\frac{1}{n} - 1}{\frac{1}{n} + 1}\right)^2 = \left(\frac{n - 1}{n + 1}\right)^2
+	\]
+	$\alpha \to \alpha_\textit{пр}$ и $\beta \to \frac{\pi}{2}$:
+	\[
+	r_p = \left[\frac{\operatorname{tg}\left(\alpha_\textit{пр} - \frac{\pi}{2}\right)}{\operatorname{tg}\left(\alpha_\textit{пр} + \frac{\pi}{2}\right)}\right]^2 = \left|-\frac{\operatorname{ctg}\alpha_\textit{пр}}{\operatorname{ctg}\alpha_\textit{пр}}\right| = 1;
+	\]
+	\[
+	r_s = \left|\frac{\sin\left(\alpha_\textit{пр} - \frac{\pi}{2}\right)}{\sin\left(\alpha_\textit{пр} + \frac{\pi}{2}\right)}\right|^2 = \left|-\frac{\cos\alpha_\textit{пр}}{\cos\alpha_\textit{пр}}\right|^2 = 1
+	\]
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.45\textwidth]{photo_exphys3s/50.1.jpg}
+		\caption{Зависимость $r_s$ и $r_p$ от угла падения $\alpha$ при падении из более плотной среды; под осью подписано «квантовый скин-эффект»}
+		\label{fig:50.1}
+	\end{figure}
+	Доп. вопрос на экз.!: $\alpha_\textit{Б} < \alpha_\textit{пр}$ (при $\forall$ углах падения) - в лекциях не рассматривался.
+
+	\section{Анализ формул Френеля. Изменение фазы волны при преломлении и отражении от границы двух сред}
+	III. Изменение фазы при прохождении раздела 2-х сред.
+	\begin{enumerate}
+		\item при $\alpha > \beta$ (отражение от оптически более плотной среды) \\
+		\uline{Для p-волны и s-волны}: $\implies$ прошедшая компонента имеет ту же фазу, как падающая. \\
+		Для p-волны при углах пад-ия от 0 до $\alpha_\textit{Б}$ фаза отраж-ой волны совп-ет с фазой падающей; при $\alpha_\textit{Б} < \alpha < \frac{\pi}{2}$ фаза сдвигается на $\pi$. \\
+		Фаза отражённой s-волны меняется на $\pi$ всегда.
+		\item при $\alpha < \beta$ (отр-ие от опт-ки менее плотной среды) \\
+		У прошедшей волны (и p-, и s-) фаза такая же, как у падающей. \\
+		$0 < \alpha < \alpha_\textit{Б}$ - у отражённой p-волны фаза меняется на $\pi$. \\
+		$\alpha_\textit{Б} < \alpha < \alpha_\textit{пр}$ - фаза у p-волны не меняется. \\
+		Для отражённой s-волны фаза такая же, как у пад-ей (изм-ий нет).
+	\end{enumerate}
+
+	\section{Законы внешнего фотоэффекта. Красная граница фотоэффекта. Формула Эйнштейна для фотоэффекта}
+
+	\section{Рассеяние рентгеновских лучей на свободных электронах. Эффект Комптона}
+
+\end{document}
