@@ -50,13 +50,13 @@
 	\[
 	|\vec{F}_{AB}| = |\vec{F}_{BA}| = k \frac{|q_1 q_2|}{r^2}
 	\]
-	Модель материальных точек (или точечных зарядов): заряды взаимодействуют друг с другом с силой, прямопропорциональной их произведению и обратнопропорциональной квадрату расстояния между ними. \\
+	Модель материальных точек (или точечных зарядов): заряды взаимодействуют друг с другом с силой, прямо пропорциональной их произведению и обратно пропорциональной квадрату расстояния между ними. \\
 	\[
 	k = \frac{1}{4\pi\epsilon_0}
 	\]
 	Если рассматривается вещество: 
 	\[
-	|\vec{F} = \frac{|Q_1|Q_2}{4\pi\epsilon_0 r^2}
+	|\vec{F}| = \frac{|Q_1||Q_2|}{4\pi\epsilon\epsilon_0 r^2}
 	\] где $\epsilon$ - диэлектрическая проницаемость вещества в вакууме. \\ 
 	\begin{figure}[htbp]
 		\centering
@@ -68,12 +68,12 @@
 	\subsection{Напряженность электрического поля}
 	\[
 	\vec{F_{AB}} = \sum_i q_i \vec{E}(\vec{r_i})
-	\] где $\vec{E}(\vec{r_i}) = \sum_j \frac{q_i}{4\pi\epsilon_0 r_{ij}} \frac{\vec{r_i} - \vec{r_j}}{|\vec{r_i} - \vec{r_j}|}.$ \\
+	\] где $\vec{E}(\vec{r_i}) = \sum_j \frac{q_j}{4\pi\epsilon_0 r_{ij}^2} \frac{\vec{r_i} - \vec{r_j}}{|\vec{r_i} - \vec{r_j}|}.$ \\
 	Физический смысл: силовая характеристика, равная силе, действующей на \uline{единичный положительный} заряд. \\ 
 	Свойства силовых линий (возможно, необязательно к указанию в ответе): 
 	\begin{enumerate}
-		\item Направление электростатического поля направлена по касатеоьной к силовой линии. 
-		\item Силовые линии электростатического поля начинаются на положительном заряде и заканчиваются на отрицательном или уходят в бесконечность. Магнитные линии не бывают замкнутыми!
+		\item Направление электростатического поля направлена по касательной к силовой линии. 
+		\item Силовые линии электростатического поля начинаются на положительном заряде и заканчиваются на отрицательном или уходят в бесконечность.
 		\item Густота силовых линий характеризует модуль напряженности.
 		\item Силовые линии никогда не пересекаются. 
 	\end{enumerate}
@@ -92,8 +92,8 @@
 	Распределение зарядов по телу:
 	\begin{enumerate}
 		\item $\rho = \frac{dq}{dV}$ - объемная плотность заряда; $q = \iiint\limits_V \rho dV$
-		\item $\sigma = \frac{dq}{dS}$ - поверхностная плотность заряда; $q = \iint\limits_S \rho dS$
-		\item $\lambda = \frac{dq}{dl}$ - линейная плотность заряда; $q = \int_l \rho dl$
+		\item $\sigma = \frac{dq}{dS}$ - поверхностная плотность заряда; $q = \iint\limits_S \sigma dS$
+		\item $\lambda = \frac{dq}{dl}$ - линейная плотность заряда; $q = \int_L \lambda dl$
 	\end{enumerate}
 	
 	\section{Теорема Гаусса в пустоте}
@@ -104,11 +104,11 @@
 		\label{fig:2.1}
 	\end{figure}
 	\[
-	\vec{E}(\vec{r}) = \sum_i \frac{q_i}{4\pi\epsilon_0 R_i^2}
+	\vec{E}(\vec{r}) = \sum_i \frac{q_i}{4\pi\epsilon_0 R_i^3} (\vec{r} - \vec{r_i})
 	\]
 	\[
 	\vec{D}(\vec{r}) = \epsilon_0 \vec{E}(\vec{r})
-	\] где $\vec{D}$ - вектор электромагнитной индукции (электрического смещения) \\
+	\] где $\vec{D}$ - вектор электрической индукции (электрического смещения) \\
 	Формулировка: Поток вектора электрической индукции через \uline{любую} замкнутую поверхность \uline{наружу} этой поверхности равен суммарному заряду, заключенному внутри этой поверхности. \\ 
 	Доказательство: (сначала для одного заряда)
 	\begin{figure}[htbp]
@@ -134,11 +134,11 @@
 	\[
 	\Phi = \oint d\Phi = \frac{q}{4\pi} \oint d\omega = \frac{q}{4\pi} \cdot 4\pi = q
 	\]
-	Если зарядов несколько $q_1, q_2, ..., q_n$, то по принципу суперпозции $\Phi = \Phi_1 + \Phi_2 + ... + \Phi_3 \implies \oiint\limits_S D_n dS = \sum_i q_i$ 
+	Если зарядов несколько $q_1, q_2, ..., q_n$, то по принципу суперпозиции $\Phi = \Phi_1 + \Phi_2 + ... + \Phi_n \implies \oiint\limits_S D_n dS = \sum_i q_i$ 
 	
 	\section{Потенциал электростатического поля. Связь напряженности и потенциала}
 	\subsection{Потенциал электростатического поля}
-	\subsection{Связь напряжения и потенциала} 
+	\subsection{Связь напряженности и потенциала} 
 	\begin{figure}[htbp]
 		\centering
 		\includegraphics[width=0.5\textwidth]{photo_exphys3s/3.jpg}
@@ -149,7 +149,7 @@
 	\vec{E}(\vec{r}) = \sum_i \frac{q_i}{4\pi\epsilon_0 R_i^2}(\vec{r} - \vec{r_i})
 	\]
 	\[
-	E_x(r) = \sum_i\frac{q_i}{4\pi\epsilon_0 R_i^3 (x - x_i)}
+	E_x(r) = \sum_i\frac{q_i}{4\pi\epsilon_0 R_i^3} (x - x_i)
 	\]
 	\[
 	R_i = \sqrt{(x-x_i)^2 + (y-y_i)^2 + (z - z_i)^2}
@@ -161,13 +161,13 @@
 	E_x(r) = -\sum_i \frac{q_i}{4\pi\epsilon_0} \frac{\partial}{\partial x} \frac{1}{R_i} = - \frac{\partial}{\partial x} \sum_i \frac{q_i}{4 \pi \epsilon_0 R_i}
 	\]
 	\[
-	\phi(r) = \sum_i \frac{q_i}{4\pi\epsilon_0r_i} \implies E_x(r) = -\frac{\partial \phi}{\partial x}, E_y = -\frac{\partial \phi}{\partial y}, E_z = -\frac{\partial \phi}{\partial z} 
+	\phi(r) = \sum_i \frac{q_i}{4\pi\epsilon_0R_i} \implies E_x(r) = -\frac{\partial \phi}{\partial x}, E_y = -\frac{\partial \phi}{\partial y}, E_z = -\frac{\partial \phi}{\partial z} 
 	\]
 	\[
 	\vec{E} = \vec{i} E_x + \vec{j} E_y + \vec{k} E_z = - (\vec{i} \frac{\partial \phi}{\partial x} + \vec{j}\frac{\partial \phi}{\partial y} + \vec{k} \frac{\partial \phi}{\partial z}) = -\operatorname{grad}\phi(r)
 	\]
 	\[
-	E_l = -\operatorname{grad} \phi = -\frac{\partial \phi}{\partial l}
+	E_l = -\operatorname{grad}_l \phi = -\frac{\partial \phi}{\partial l}
 	\]
 	\begin{figure}[htbp]
 		\centering
@@ -190,16 +190,16 @@
 	\vec{F} + \vec{F_{\text{эл}}} = 0 \implies \vec{F} = - \vec{F_\text{эл}} = -q\vec{E} 
 	\]
 	\[
-	\partial A = (\vec{F}, d\vec{l}) \implies A_{NM} = \int_N^M -q (\vec{E}, d\vec{l}) = -q \int_N^M E_l dl = -q \int_N^M -\frac{\partial\phi}{\partial l} dl = q \int_N^M d\phi = q(\phi_M - \phi_N)
+	\delta A = (\vec{F}, d\vec{l}) \implies A_{NM} = \int_N^M -q (\vec{E}, d\vec{l}) = -q \int_N^M E_l dl = -q \int_N^M -\frac{\partial\phi}{\partial l} dl = q \int_N^M d\phi = q(\phi_M - \phi_N)
 	\]
 	\[
-	A_{\text{эл}} = q (\phi_M - \phi_N) \implies W_\text{п} = q\phi
+	A_{\text{эл}} = q (\phi_N - \phi_M) \implies W_\text{п} = q\phi
 	\]
 	Если $M \to \infty$, то $W_\text{пот}(\infty) = 0 \implies A_\text{эл} = q\phi_N$. 
 	Таким образом, физический смысл потенциала заключается в том, что он является характеристикой, равной работе поля для переноса единичного положительного заряда из данной точки на бесконечность.
 	\uline{Замечания:}
 	\begin{enumerate}
-		\item Если т. N совпадает с т. M, то $A_\textit{поля} \implies \oint\delta A_\textit{поля} = 0 \implies$ электростатические силы консервативны. 
+		\item Если т. N совпадает с т. M, то $A_\textit{поля} = 0 \implies \oint\delta A_\textit{поля} = 0 \implies$ электростатические силы консервативны. 
 		\item $A = q(\phi_M - \phi_N) = W_\textit{кон} - W_\textit{нач}$. 
 	\end{enumerate}
 	\subsection{Потенциальная энергия заряженного тела}
@@ -209,8 +209,8 @@
 		\caption{К разбиению тела на малые части}
 		\label{fig:4.2}
 	\end{figure}
-	Разобъем тело на бесконечное малые части, каждая из которых будет иметь заряд $q_i$ $\implies Q = \sum_{i=1}^N q_i$. \\
-	Исходя из приницпа суперпозиции каждые 2 элемента взаимодействуют друг с другом по закону Кулона, \uline{независимо от наличия других малых частей}: $W = \sum_{i,j} W_{ij}$, где $W_{ij}$ - потенциальная энергия взаимодействия $q_i$ и $q_j$, а W - потенциальная энергия системы. \\ 
+	Разобьем тело на бесконечно малые части, каждая из которых будет иметь заряд $q_i$ $\implies Q = \sum_{i=1}^N q_i$. \\
+	Исходя из принципа суперпозиции каждые 2 элемента взаимодействуют друг с другом по закону Кулона, \uline{независимо от наличия других малых частей}: $W = \sum_{i,j} W_{ij}$, где $W_{ij}$ - потенциальная энергия взаимодействия $q_i$ и $q_j$, а W - потенциальная энергия системы. \\ 
 	\begin{figure}[H]
 		\centering
 		\includegraphics[width=0.4\textwidth]{photo_exphys3s/4.3.jpg}
@@ -230,15 +230,15 @@
 	
 	\section{Условие равновесного распределения зарядов на примере заряженного проводника}
 	Для нахождения равновесного состояния используем принцип виртуальных перемещений. Будем искать минимум потенциальной энергии взаимодействия зарядов методом неопределенных коэффициентов Лагранжа. \\
-	Условие связи: $\sum_i = q_i = Q$. Вариация: $W = \frac{1}{2} \sum_{ij}\frac{q_i q_j}{4\pi\epsilon_0 r_i}$ \\ 
+	Условие связи: $\sum_i q_i = Q$. Вариация: $W = \frac{1}{2} \sum_{ij, i\neq j}\frac{q_i q_j}{4\pi\epsilon_0 r_{ij}}$ \\ 
 	Составим вариационное уравнение: 
 	\[
-	\delta W = \alpha \delta (\sum_i q_i) = 0 (*)
+	\delta W - \alpha \delta (\sum_i q_i) = 0 (*)
 	\]
-	Рассмотрим $\delta W = \delta(\frac{1}{2} \sum_{ij, i\neq j} \frac{q_i q_j}{4\pi\epsilon_1 r_{ij}} = \frac{1}{2} \sum_{ij, i\neq j} \frac{\delta q_i q_j}{4\pi\epsilon_0 r_{ij}} + \frac{1}{2} \sum_{ij, i \neq j} \frac{q_i \delta q_j}{4\pi\epsilon_0 r_{ij}} = \sum_{ij, i\neq j} \frac{q_i \delta q_j}{4\pi\epsilon_0 r_{ij}} = \sum_i (\sum_{j, i\neq j} \frac{q_i}{4\pi\epsilon_0 r_{ij}}) \delta q_i = \sum_i \phi(r_i) \delta q_i$ \\
-	Из вариацонного условия (*): \\
-	$ \sum_i \phi (r_i) \delta q_i  - \alpha \delta (\sum_i q_i) = 0 \implies \sum_i \phi (r_i) \delta q_i - \sum_i \alpha \delta q_i = 0 \implies \sum_i (q(r_i) - \alpha) \delta q_i = 0$ \\
-	Это условие выполняется при \uline{любых} варьирующих $\delta q_i = 0$. Следовательно, $\phi (r_i) - \alpha = 0 \implies \phi (r_i) = \alpha = const$ \\
+	Рассмотрим $\delta W = \delta(\frac{1}{2} \sum_{ij, i\neq j} \frac{q_i q_j}{4\pi\epsilon_0 r_{ij}}) = \frac{1}{2} \sum_{ij, i\neq j} \frac{\delta q_i q_j}{4\pi\epsilon_0 r_{ij}} + \frac{1}{2} \sum_{ij, i \neq j} \frac{q_i \delta q_j}{4\pi\epsilon_0 r_{ij}} = \sum_{ij, i\neq j} \frac{q_i \delta q_j}{4\pi\epsilon_0 r_{ij}} = \sum_i (\sum_{j, i\neq j} \frac{q_i}{4\pi\epsilon_0 r_{ij}}) \delta q_i = \sum_i \phi(r_i) \delta q_i$ \\
+	Из вариационного условия (*): \\
+	$ \sum_i \phi (r_i) \delta q_i  - \alpha \delta (\sum_i q_i) = 0 \implies \sum_i \phi (r_i) \delta q_i - \sum_i \alpha \delta q_i = 0 \implies \sum_i (\phi(r_i) - \alpha) \delta q_i = 0$ \\
+	Это условие выполняется при \uline{любых} вариациях $\delta q_i$. Следовательно, $\phi (r_i) - \alpha = 0 \implies \phi (r_i) = \alpha = const$ \\
 	При равновесном распределении в любой точке проводника потенциал - константа. 
 	
 	\section{Свойства равновесного распределения зарядов в проводнике}
@@ -253,7 +253,7 @@
 			\label{fig:7.1}
 		\end{figure}
 		Тогда $\oiint D_n dS = \iiint_v \rho dV$. $\vec{E} = 0 \implies \vec{D} = 0 \implies \oiint_S D_n dS = 0 \implies \iiint_V \rho dV = 0$. \\
-		$v_\textit{мал} \implies \iiint_V \rho V = 0 \implies \rho = 0$. 
+		$v_\textit{мал} \implies \rho v = 0 \implies \rho = 0$. 
 		\item Напряженность электрического поля в любой точке поверхности проводника перпендикулярна его внешней поверхности. \\
 		\begin{figure}[H]
 			\centering
@@ -262,7 +262,7 @@
 			\label{fig:7.2}
 		\end{figure}
 		Док-во: $\phi (M) = \phi(M_1) = const \implies \frac{\Delta \phi}{\Delta l} = 0 \implies \frac{d\phi}{dl} = 0$. \\
-		$\frac{d\phi}{dl} = grad_l \phi = 0 \implies [E_l = -grad_l \phi] \implies E_l = 0 \implies \vec{E} \uparrow\uparrow \vec{n}$. 
+		$\frac{d\phi}{dl} = grad_l \phi = 0 \implies [E_l = -grad_l \phi] \implies E_l = 0 \implies \vec{E} \parallel \vec{n}$. 
 		\item $E = \frac{\sigma}{\epsilon_0}$, где $\sigma$ - поверхностная плотность заряда в данной точке проводника. \\
 		\begin{figure}[H]
 			\centering
@@ -279,12 +279,12 @@
 	\begin{figure}[H]
 		\centering
 		\includegraphics[width=0.4\textwidth]{photo_exphys3s/8.jpg}
-		\caption{Для любой точки M вожем выделить замкнутую Гауссову поверхность с некоторым объемом V}
+		\caption{Для любой точки M можем выделить замкнутую Гауссову поверхность с некоторым объемом V}
 		\label{fig:8}
 	\end{figure}
 	Таким образом: 
 	\[
-	\oiint_S D_n dS = \iiint_V \rho dV \implies [\textit{по теореме Гаусса-Остроградского}] \implies \iiint_V div \vec{D} dV = \iiint_V \rho dV \implies [\textit{выберем некоторый малый объем v}] \implies \div \vec{D} v = \rho v \implies \div \vec{D} = \rho
+	\oiint_S D_n dS = \iiint_V \rho dV \implies [\textit{по теореме Гаусса-Остроградского}] \implies \iiint_V \divop \vec{D} dV = \iiint_V \rho dV \implies [\textit{выберем некоторый малый объем v}] \implies \divop \vec{D} v = \rho v \implies \divop \vec{D} = \rho
 	\] - теорема Гаусса в дифференциальном виде. \\ 
 	$\vec{D} = \epsilon_0 \vec{E}$; $\vec{E} = -\grad \phi \implies \vec{D} = -\epsilon_0 \grad \phi \implies \divop \vec{D} = -\epsilon_0 \divop \grad \phi = -\epsilon_0 \nabla^2 \phi \implies -\epsilon_0 \nabla^2 \phi = \rho \implies \nabla^2 \phi = -\frac{\rho}{\epsilon_0} \equiv \Delta \phi = -\frac{\rho}{\epsilon_0}$ - уравнение Пуассона. \\
 	Если $\rho = 0 \implies [\Delta \phi = 0]$ - уравнение Лапласа \\
@@ -293,7 +293,7 @@
 	
 	\section{Поле, созданное точечным диполем.} 
 	Диполь - заряженный  объект из 2х точечных зарядов равных по модулю и противоположных по знаку на расстоянии l: $\vec{p} = q \vec{l}$ \\
-	Диполь называется точечным, если $l \to 0, q \to \infty$, т.е. $\vec{p} = \lim_{q\to\infty, l\to0} \frac{q}{\vec{l}}$. \\
+	Диполь называется точечным, если $l \to 0, q \to \infty$, т.е. $\vec{p} = \lim_{q\to\infty, l\to0} q\vec{l}$. \\
 	\begin{figure}[H]
 		\centering
 		\includegraphics[width=0.4\textwidth]{photo_exphys3s/9.jpg}
@@ -308,14 +308,13 @@
 	\vec{R} = \vec{R_0} - \vec{l} \implies R^2 = R_0^2 - 2 (\vec{R_0}, \vec{l}) + l^2 \approx R_0^2 - 2 (\vec{R_0}, \vec{l})
 	\]
 	\[
-	R^2 = R_0^2 (1 - 2\frac{(\vec{R_0}, \vec{l})}{R_0^2} \implies R = R_0 \sqrt{1 - \frac{2(\vec{R_0}, \vec{l})}{R_0^2}} 
-	\]
-	Тут точно должны быть какие-то слова
-	\[
-	\vec{E} = -\grad q = - \frac{1}{4\pi\epsilon_0} grad \frac{(\vec{p}, \vec{r})}{r^3} \implies [\grad \frac{1}{r^3} = - \frac{3}{r^4} \grad r = -\frac{\vec{r}}{r^5} \implies 
+	R^2 = R_0^2 (1 - 2\frac{(\vec{R_0}, \vec{l})}{R_0^2}) \implies R = R_0 \sqrt{1 - \frac{2(\vec{R_0}, \vec{l})}{R_0^2}} 
 	\]
 	\[
 	\frac{1}{R} = \frac{1}{R_0\sqrt{1 - \frac{2(\vec{R}_0, \vec{l})}{R_0^2}}} \approx \frac{1}{R_0} \left[1 + \frac{(\vec{l}, \vec{R}_0)}{R_0^2}\right] \implies \phi_M = -\frac{q}{4\pi\epsilon_0 R_0} + \frac{q}{4\pi\epsilon_0 R_0} + \frac{q (\vec{l}, \vec{R}_0)}{4\pi\epsilon_0 R_0^3} = \frac{(\vec{p}, \vec{R}_0)}{4\pi\epsilon_0 R_0^3}
+	\]
+	\[
+	\vec{E} = -\grad \phi = - \frac{1}{4\pi\epsilon_0} \grad \frac{(\vec{p}, \vec{r})}{r^3} \implies [\grad \frac{1}{r^3} = - \frac{3}{r^4} \grad r = -\frac{3\vec{r}}{r^5}] \implies
 	\]
 	\[
 	\implies \vec{E} = -\frac{1}{4\pi\epsilon_0} \left[\frac{\vec{p}}{r^3} - \frac{3(\vec{p}, \vec{r})\vec{r}}{r^5}\right]
@@ -325,7 +324,7 @@
 	\subsection{Электростатическое поле в диэлектрике} 
 	Диэлектрики - вещества, практически не содержащие свободных зарядов. При внесении диэлектрика во внешнее электростатическое поле $E_0$ происходит процесс поляризации: связанные заряды смещаются из положений равновесия, либо дипольные молекулы ориентируются по полю. В результате на поверхностях и в объеме диэлектрика возникают нескомпенсированные связанные заряды с объемной плотностью $\rho'$ и поверхностной плотностью $\sigma'$. 
 	\subsection{Вектор электрической поляризации}
-	$\vec{P}$ - вектор поляризации. $\vec{P} \cdot dV = \sum_i \vec{p_i}$ - суммарный дипоьльный момент объема dV.  Из последнего выражения можно выразить: $\vec{P} = \frac{\sum_i \vec{p_i}}{dV}$. Т.о. вектор поляризации - дипольный момент единичного объема dV. \\
+	$\vec{P}$ - вектор поляризации. $\vec{P} \cdot dV = \sum_i \vec{p_i}$ - суммарный дипольный момент объема dV.  Из последнего выражения можно выразить: $\vec{P} = \frac{\sum_i \vec{p_i}}{dV}$. Т.о. вектор поляризации - дипольный момент единичного объема dV. \\
 	Вектор поляризации состоит из двух составляющих: $\vec{P} = \vec{P_o} + \vec{P_\textit{инд}}$, где $\vec{P_o}$ - спонтанная поляризация (например, сегнетова соль), $\vec{P_\textit{инд}}$ - индуцированная поляризация. \\
 	\subsection{Связь электрических векторов}
 	$\vec{P} = (\epsilon - 1)\epsilon_0 \vec{E}$. Учитывая, что $\ae = \epsilon - 1$ - диэлектрическая восприимчивость: 
@@ -337,14 +336,14 @@
 	\]
 	
 	\section{Связь вектора электрической поляризации с объемной и поверхностной плотностями связанного заряда}
-	Эквивалентые данной поляризации связанные электрические заряды вычисляются по формулам: $\rho' = -\divop \vec{P}, \sigma' = P_n $, причем диэлектрик находится в пустоте, а $\vec{n}$ - внешняя нормаль. \\
+	Эквивалентные данной поляризации связанные электрические заряды вычисляются по формулам: $\rho' = -\divop \vec{P}, \sigma' = P_n $, причем диэлектрик находится в пустоте, а $\vec{n}$ - внешняя нормаль. \\
 	\begin{figure}[H]
 		\centering
 		\includegraphics[width=0.4\textwidth]{photo_exphys3s/11.1.jpg}
 		\caption{}
 		\label{fig:11.1}
 	\end{figure}
-	На рисунке: q - источник поля, а $\vec{r_q}$ - задает положение источника пока, $\vec{r_a}$ - задает положение точки наблюдателя. \\ 
+	На рисунке: q - источник поля, а $\vec{r_q}$ - задает положение источника поля, $\vec{r_a}$ - задает положение точки наблюдателя. \\ 
 	\[
 	\phi_\textit{1дип}  = \frac{1}{4\pi\epsilon_0} \frac{(\vec{P}, \vec{r})}{r^3}
 	\]
@@ -355,7 +354,7 @@
 	\vec{r} = \vec{r_a} - \vec{r_b} \implies r = \sqrt{(x_a - x_q)^2 + (y_a - y_q)^2 + (z_a - z_q)^2}
 	\]
 	\[
-	\frac{\delta}{\delta x_q} \frac{1}{r} = -\frac{1}{r_0} \frac{\delta}{\delta x_q} = \frac{x_a - x_q}{r^3}
+	\frac{\partial}{\partial x_q} \frac{1}{r} = -\frac{1}{r^2} \frac{\partial r}{\partial x_q} = \frac{x_a - x_q}{r^3}
 	\]
 	\[
 	\implies \grad_q \frac{1}{r} = \frac{\vec{r}}{r^3}
@@ -364,16 +363,16 @@
 	\implies \frac{\vec{P}, \vec{r}}{r^3} = (\vec{P}, \grad_q \frac{1}{r})
 	\]
 	\[
-	\divop \phi \vec{a} = \phi \divop \vec{a} + \grad (\phi, \vec{a}); \phi = \frac{1}{r}; \vec{a} \equiv \vec{P}
+	\divop \phi \vec{a} = \phi \divop \vec{a} + (\vec{a}, \grad \phi); \phi = \frac{1}{r}; \vec{a} \equiv \vec{P}
 	\]
 	\[
-	\implies \divop \frac{\vec{P}}{\vec{r}} = \frac{1}{2}\divop_a\vec{P} + \grad_q \frac{1}{r}
+	\implies \divop_q \frac{\vec{P}}{r} = \frac{1}{r}\divop_q\vec{P} + (\vec{P}, \grad_q \frac{1}{r})
 	\]	
 	\[
-	\implies (\vec{P}, \grad_q \frac{1}{r}) = \divop_q \frac{\vec{P}}{\vec{r}} - \frac{1}{r} \divop_q \vec{P} = \frac{(\vec{P}, \vec{r})}{r^3}
+	\implies (\vec{P}, \grad_q \frac{1}{r}) = \divop_q \frac{\vec{P}}{r} - \frac{1}{r} \divop_q \vec{P} = \frac{(\vec{P}, \vec{r})}{r^3}
 	\]
 	\[
-	\implies \phi = \frac{1}{4\pi\epsilon_0} \iiint_V \divop_q \frac{\vec{P}}{\vec{r}} dV - \frac{1}{4\pi\epsilon_0} \iiint_V \frac{1}{r} \divop_q \vec{P} dV
+	\implies \phi = \frac{1}{4\pi\epsilon_0} \iiint_V \divop_q \frac{\vec{P}}{r} dV - \frac{1}{4\pi\epsilon_0} \iiint_V \frac{1}{r} \divop_q \vec{P} dV
 	\]
 	К первому члену разности применим теорему Гаусса-Остроградского: 
 	\[
@@ -405,12 +404,12 @@
 		\label{fig:12.1}
 	\end{figure}
 	Формулировка: поток вектора электрической индукции через \uline{любую} замкнутую поверхность \uline{наружу} этой поверхности равен \uline{свободному} заряду, заключенному внутри этой поверхности. \\
-	Доказательство: пусть $S_3$ - площадь поверхности диэлеткрика внутри гауссовой поверхности, а $V_3$ - объем диэлектрика внутри гауссовой поверхности. Тогда:
+	Доказательство: пусть $S_3$ - площадь поверхности диэлектрика внутри гауссовой поверхности, а $V_3$ - объем диэлектрика внутри гауссовой поверхности. Тогда:
 	\[
-	Q' = \iint_S \sigma' dS + \iiint_{V_3} \rho' dV = \iint_{S_3} D_n dS - \iiint_{V_3} \divop \vec{P} dV = \iint_{S_3} D_n dS - \oiint_{S_3 + S_2} D_n dS = -\iint_{S_2} D_n dS
+	Q' = \iint_S \sigma' dS + \iiint_{V_3} \rho' dV = \iint_{S_3} P_n dS - \iiint_{V_3} \divop \vec{P} dV = \iint_{S_3} P_n dS - \oiint_{S_3 + S_2} P_n dS = -\iint_{S_2} P_n dS
 	\]
 	\[
-	\oiint_{S_1} P_n dS = 0 \implies Q' = -\oiint_{S_1} P_n dS - \iint_{S_3} P_n dS = -\oiint P_n dS
+	\oiint_{S_1} P_n dS = 0 \implies Q' = -\iint_{S_1} P_n dS - \iint_{S_2} P_n dS = -\oiint P_n dS
 	\]
 	\[
 	\oiint \epsilon_0 E_n dS = Q - \oiint_S P_n dS \implies \oiint_S (\epsilon_0 E_n + P_n)dS = Q \implies \oiint D_n dS = Q
@@ -430,7 +429,7 @@
 		\caption{}
 		\label{fig:13.3}
 	\end{figure}
-	Конденсатор - система проводников, локализирующих электрическое поле в определенной области. \\ 
+	Конденсатор - система проводников, локализующих электрическое поле в определенной области. \\ 
 	Емкость конденсатора не зависит от других тел и определяется только его размерами, геометрией и наполнением (диэлектриком внутри). \\
 	\[
 	C = \frac{q}{\phi_1 - \phi_2}. \text{Для проводника: } C = \frac{q}{\phi}
@@ -444,7 +443,7 @@
 		\label{fig:13.1}
 	\end{figure}
 	\[
-	\vec{F_\textit{эл}} = -q \vec{E}_+ = \frac{-q\sigma}{2\epsilon\epsilon_0}
+	\vec{F_\textit{эл}} = -q \vec{E}_+ = \frac{-q\sigma \vec{i}}{2\epsilon\epsilon_0}
 	\]
 	\[
 	\vec{F} + \vec{F_\textit{эл}} = 0 \implies \vec{F} = \frac{q \sigma \vec{i}}{2\epsilon\epsilon_0}
@@ -487,10 +486,10 @@
 	= E_{2\tau} x - E_{1\tau} x = 0 \implies E_{2\tau} = E_{1\tau}
 	\]
 	\[
-	D = \epsilon\epsilon_0 E \implies E = \frac{D}{\epsilon\epsilon_0} \implies \frac{D_{1\tau}}{\epsilon\epsilon_0} = \frac{D_{2\tau}}{\epsilon\epsilon_0} \implies \frac{D_{1\tau}}{D_{2\tau}} = \frac{\epsilon_1}{\epsilon_2} 
+	D = \epsilon\epsilon_0 E \implies E = \frac{D}{\epsilon\epsilon_0} \implies \frac{D_{1\tau}}{\epsilon_1\epsilon_0} = \frac{D_{2\tau}}{\epsilon_2\epsilon_0} \implies \frac{D_{1\tau}}{D_{2\tau}} = \frac{\epsilon_1}{\epsilon_2} 
 	\]
 	\[
-	\oiint D_n dS = 0 \implies \iint_\textit{бок} D_n dS + \iint_{S1} D_{n1} dS + \iint_{S2} D_{n2} dS = -D_{n1} S_1 + D_{n2} D_2 = 0 \implies D_{n1} = D_{n2}
+	\oiint D_n dS = 0 \implies \iint_\textit{бок} D_n dS + \iint_{S1} D_{n1} dS + \iint_{S2} D_{n2} dS = -D_{n1} S_1 + D_{n2} S_2 = 0 \implies D_{n1} = D_{n2}
 	\]
 	\[
 	D = \epsilon\epsilon_0E \implies \epsilon_1 \epsilon_0 E_{1n} = \epsilon_2 \epsilon_0 E_{2n} \implies \frac{E_{1n}}{E_{2n}} = \frac{\epsilon_2}{\epsilon_1}
@@ -498,7 +497,7 @@
 	где каждый из векторов $D, E$ раскладывается на две составляющие: тангенциальную и нормальную
 	
 	\section{Теорема Томсона в электростатике}
-	Формулировка: потенциальная энергия взаимодействия зарядов можно представить как энергию электрического поля, созданными этими зарядами во всем бесконечном пространстве, т.е. $W_\textit{проводник} = W_\textit{поля}$
+	Формулировка: потенциальную энергию взаимодействия зарядов можно представить как энергию электрического поля, созданного этими зарядами во всем бесконечном пространстве, т.е. $W_\textit{проводник} = W_\textit{поля}$
 	Доказательство: \\
 	\begin{figure}[H]
 		\centering
@@ -512,18 +511,18 @@
 		\[
 		=  \{ E_n = \frac{\sigma}{\epsilon_0} \} = \frac{1}{2} \oiint_S \phi\epsilon_0 E_n dS = \{ E_n = -\frac{d\phi}{dn} \} \implies W_\textit{проводник} = -\frac{\epsilon_0}{2} \oiint_S \phi \frac{d\phi}{dn} dS 
 		\]
-		\item 1-я формула Грина: $\oiint_{S + \sum} \phi \frac{d\phi}{d\nu} dS = \iiint_{\widetilde{v}} \phi \nabla^2 dV + \iiint_{\widetilde{v}} (\grad \phi)^2 dV$ \\
+		\item 1-я формула Грина: $\oiint_{S + \sum} \phi \frac{d\phi}{d\nu} dS = \iiint_{\widetilde{v}} \phi \nabla^2 \phi dV + \iiint_{\widetilde{v}} (\grad \phi)^2 dV$ \\
 		\[
-		\iint_\sum \phi \frac{d\phi}{d\nu} dS = 0 \to 0, \nabla^2\phi = 0 \implies \oiint_S \phi \frac{d\phi}{d\nu} dS = \iiint_{\widetilde{v}} (\grad^2 \phi) dV \implies
+		\iint_\sum \phi \frac{d\phi}{d\nu} dS \to 0, \nabla^2\phi = 0 \implies \oiint_S \phi \frac{d\phi}{d\nu} dS = \iiint_{\widetilde{v}} (\grad \phi)^2 dV \implies
 		\]
 		\[
 		\implies -\oiint_S \phi \frac{d\phi}{dn}dS = \iiint_{\widetilde{v}} (\grad \phi)^2 dV \implies
 		\]
 		\[
-		\implies -\frac{\epsilon_0}{2}\oiint_S \phi \frac{d\phi}{dn} dS = \iiint_{\widetilde{v}} (\grad \phi)^2 dV \implies
+		\implies -\frac{\epsilon_0}{2}\oiint_S \phi \frac{d\phi}{dn} dS = \frac{\epsilon_0}{2} \iiint_{\widetilde{v}} (\grad \phi)^2 dV \implies
 		\]
 		\[
-		\implies \{ \vec{E} = -\vec{\grad}\phi \} \implies -\frac{\epsilon_0}{2} \oiint_S \frac{\delta\phi}{\delta n} dS =
+		\implies \{ \vec{E} = -\vec{\grad}\phi \} \implies -\frac{\epsilon_0}{2} \oiint_S \phi \frac{d\phi}{dn} dS =
 		\]
 		\[
 		= \iiint_{\widetilde{v}} \frac{\epsilon_0 E^2}{2} dV = W_\textit{эл. поля} 
@@ -544,17 +543,17 @@
 		\caption{к плотности тока}
 		\label{fig:15.1}
 	\end{figure}
-	Из рисунка: рассмотрим dq (количество положительного электричества) через dS за время t до t + dt. Тогда $dq = j\cdot n\cdot dS\cdot dt \implies I = \iint_S j\cdot n\cdot dS$ \\
+	Из рисунка: рассмотрим dq (количество положительного электричества) через dS за время t до t + dt. Тогда $dq = j_n\cdot dS\cdot dt \implies I = \iint_S j_n\cdot dS$ \\
 	Свойства плотности тока: \\
 	\begin{enumerate}
-		\item $\oiint_S j\cdot n dS = 0 \implies \iiint_V \divop \vec{j} dV = 0 \implies \textit{\{v-мал\}} \implies v\divop \vec{j} = 0 \implies \divop \vec{j} = 0$. Т.о. дивергенция тока в любой точке проводника равна 0 (нет источников и стоков) \\
+		\item $\oiint_S j_n dS = 0 \implies \iiint_V \divop \vec{j} dV = 0 \implies \textit{\{v-мал\}} \implies v\divop \vec{j} = 0 \implies \divop \vec{j} = 0$. Т.о. дивергенция тока в любой точке проводника равна 0 (нет источников и стоков) \\
 		\begin{figure}[H]
 			\centering
 			\includegraphics[width=0.4\textwidth]{photo_exphys3s/15.2.jpg}
 			\caption{к свойствам плотности тока 1}
 			\label{fig:15.2}
 		\end{figure}
-		\item Т.к. ток не выхожит наружу проводника, то нормальная составляющая плотности тока в любой поверхности проводника равна 0: $j\cdot n \big|_{S} = 0$. \\
+		\item Т.к. ток не выходит наружу проводника, то нормальная составляющая плотности тока в любой поверхности проводника равна 0: $j_n \big|_{S} = 0$. \\
 		\begin{figure}[H]
 			\centering
 			\includegraphics[width=0.4\textwidth]{photo_exphys3s/15.3.jpg}
@@ -577,7 +576,7 @@
 	\]
 	\begin{enumerate}
 		\item Дифференциальный закон Ома (далее - ДЗО) в проводнике вне источника тока: $\vec{j}= \sigma \vec{E}$, где $\sigma$ - удельная теплопроводность (зависит от материала), $\rho = \frac{1}{\sigma}$ - удельное сопротивление.
-		\item ДЗО в проводнике внутри источника тока: $\vec{j} = \sigma (\vec{E} + \vec{E_0})$, где $E_0$ - сила неэлектрческого происхождения, действующая на единицу положительного заряда внутри источника.
+		\item ДЗО в проводнике внутри источника тока: $\vec{j} = \sigma (\vec{E} + \vec{E_0})$, где $E_0$ - сила неэлектрического происхождения, действующая на единицу положительного заряда внутри источника.
 		\item закон Джоуля-Ленца:
 		\[
 		q \cdot dV \cdot dt = \delta Q = \frac{j^2}{\sigma} \cdot dV \cdot dt \implies q = \frac{j^2}{\sigma} 
@@ -618,7 +617,7 @@
 	\] т.о. получили закон Ома для замкнутой цепи: $\epsilon = I(R+ r)$. \\
 	Если цепь разомкнута, то $I = 0 \implies E_l = -E_{0l}$
 	\[
-	\phi_1 - \phi_2 - \int_{1b2} E_l dl = -\int_{1b2} E_l dl = -\epsilon \implies  \phi_2 - \phi_1 = \epsilon
+	\phi_1 - \phi_2 = \int_{1b2} E_l dl = -\int_{1b2} E_{0l} dl = -\epsilon \implies  \phi_2 - \phi_1 = \epsilon
 	\]
 	
 	\section{Постоянный электрический ток. Теорема Друде-Лоренца электрического тока в металлах}
@@ -639,7 +638,7 @@
 		\label{fig:17.1}
 	\end{figure}
 	\[
-	u = \frac{u_{max}}{2} - \frac{a\tau}{2} - \frac{e\tau}{2m} E
+	u = \frac{u_{max}}{2} = \frac{a\tau}{2} = \frac{e\tau}{2m} E
 	\]
 	\begin{figure}[H]
 		\centering
@@ -648,17 +647,17 @@
 		\label{fig:17.2}
 	\end{figure}
 	\[
-	dN = n \cdot dV = n \cdot S \cdot u dt \implies dq = e \cdot dN = e \cdot n \cdot S \cdot u \cdot \implies
+	dN = n \cdot dV = n \cdot S \cdot u dt \implies dq = e \cdot dN = e \cdot n \cdot S \cdot u \cdot dt \implies
 	\]
 	\[
-	\implies j \cdot dS \cdot dt = e \cdot n \cdot S \cdot u \cdot \implies j = e\cdot n\cdot u; \vec{j} = -e\cdot n \vec{u}
+	\implies j \cdot dS \cdot dt = e \cdot n \cdot S \cdot u \cdot dt \implies j = e\cdot n\cdot u; \vec{j} = -e\cdot n \vec{u}
 	\]
 	\[
 	j = enu = en\frac{e\tau}{2m} E \implies j = \frac{ne^2\tau}{2m} E; \vec{j} = \sigma \vec{E} \implies \sigma = \frac{ne^2\tau}{2m}	
 	\]
 	Проверим найденную $\sigma$:
 	\[
-	q dV dt = \frac{m v_{max}^2}{2} \cdot ndV \cdot \frac{dt}{\tau} = \frac{m a^2 t^2}{2}\cdot \frac{n}{\tau} dV dt \implies q = \frac{ma^2\tau}{2} n = \frac{m\tau e^2 E^2}{2m^2} n = \frac{\tau e^2 n}{2m} E^2 = \sigma E^2
+	q dV dt = \frac{m v_{max}^2}{2} \cdot ndV \cdot \frac{dt}{\tau} = \frac{m a^2 \tau^2}{2}\cdot \frac{n}{\tau} dV dt \implies q = \frac{ma^2\tau}{2} n = \frac{m\tau e^2 E^2}{2m^2} n = \frac{\tau e^2 n}{2m} E^2 = \sigma E^2
 	\]
 	
 	\section{Закон Ампера. Понятие магнитного поля, индукция магнитного поля. Закон Био-Савара}
