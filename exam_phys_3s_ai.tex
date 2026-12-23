@@ -72,7 +72,7 @@
 	Физический смысл: силовая характеристика, равная силе, действующей на \uline{единичный положительный} заряд. \\ 
 	Свойства силовых линий (возможно, необязательно к указанию в ответе): 
 	\begin{enumerate}
-		\item Направление электростатического поля направлена по касательной к силовой линии. 
+		\item Напряженность электростатического поля направлена по касательной к силовой линии. 
 		\item Силовые линии электростатического поля начинаются на положительном заряде и заканчиваются на отрицательном или уходят в бесконечность.
 		\item Густота силовых линий характеризует модуль напряженности.
 		\item Силовые линии никогда не пересекаются. 
@@ -87,7 +87,7 @@
 	\end{figure}
 	Взаимодействие двух элементов (тел A и B) не зависит от других элементов. 
 	\[
-	\vec{F_{AB}} = \sum_{ij} \vec{F_{ij}} = \sum_{ij} \frac{q_i q_j}{4\pi\epsilon_0 r_{ij}} \frac{\vec{r_i} - \vec{r_j}}{|\vec{r_i} - \vec{r_j}|}
+	\vec{F_{AB}} = \sum_{ij} \vec{F_{ij}} = \sum_{ij} \frac{q_i q_j}{4\pi\epsilon_0 r_{ij}^2} \frac{\vec{r_i} - \vec{r_j}}{|\vec{r_i} - \vec{r_j}|}
 	\] где $\vec{r_{ij}} = \vec{r_i} - \vec{r_j}$
 	Распределение зарядов по телу:
 	\begin{enumerate}
@@ -138,6 +138,12 @@
 	
 	\section{Потенциал электростатического поля. Связь напряженности и потенциала}
 	\subsection{Потенциал электростатического поля}
+	Потенциал - энергетическая характеристика электростатического поля, равная работе поля по переносу единичного положительного заряда из данной точки на бесконечность.
+	\[
+	\phi(r) = \sum_i \frac{q_i}{4\pi\epsilon_0 R_i}
+	\] - потенциал электростатического поля, где $\vec{R_i} = \vec{r} - \vec{r_i}$. \\
+	Потенциальная энергия заряда q в точке с потенциалом $\phi$: $W_\textit{п} = q\phi$. \\
+	Работа поля при перемещении заряда q из т. N в т. M: $A_\textit{эл} = q(\phi_N - \phi_M)$. Если $M \to \infty$, то $W_\textit{пот}(\infty) = 0 \implies A_\textit{эл} = q\phi_N$ (вывод см. вопрос 4).
 	\subsection{Связь напряженности и потенциала} 
 	\begin{figure}[htbp]
 		\centering
@@ -146,7 +152,7 @@
 		\label{fig:3}
 	\end{figure}
 	\[
-	\vec{E}(\vec{r}) = \sum_i \frac{q_i}{4\pi\epsilon_0 R_i^2}(\vec{r} - \vec{r_i})
+	\vec{E}(\vec{r}) = \sum_i \frac{q_i}{4\pi\epsilon_0 R_i^3}(\vec{r} - \vec{r_i})
 	\]
 	\[
 	E_x(r) = \sum_i\frac{q_i}{4\pi\epsilon_0 R_i^3} (x - x_i)
@@ -178,6 +184,11 @@
 	
 	\section{Потенциал электростатического поля. Физический смысл потенциала}
 	\subsection{Потенциал электростатического поля}
+	Потенциал - энергетическая характеристика электростатического поля, равная работе поля по переносу единичного положительного заряда из данной точки на бесконечность.
+	\[
+	\phi(r) = \sum_i \frac{q_i}{4\pi\epsilon_0 R_i}
+	\] - потенциал электростатического поля, где $\vec{R_i} = \vec{r} - \vec{r_i}$. \\
+	Связь с напряженностью (вывод см. вопрос 3): $\vec{E} = -\grad \phi$, $E_l = -\grad_l \phi = -\frac{\partial \phi}{\partial l}$.
 	\subsection{Физический смысл потенциала}
 	\begin{figure}[H]
 		\centering
@@ -196,7 +207,7 @@
 	A_{\text{эл}} = q (\phi_N - \phi_M) \implies W_\text{п} = q\phi
 	\]
 	Если $M \to \infty$, то $W_\text{пот}(\infty) = 0 \implies A_\text{эл} = q\phi_N$. 
-	Таким образом, физический смысл потенциала заключается в том, что он является характеристикой, равной работе поля для переноса единичного положительного заряда из данной точки на бесконечность.
+	Таким образом, физический смысл потенциала заключается в том, что он является энергетической характеристикой электростатического поля, равной работе поля для переноса единичного положительного заряда из данной точки на бесконечность.
 	\uline{Замечания:}
 	\begin{enumerate}
 		\item Если т. N совпадает с т. M, то $A_\textit{поля} = 0 \implies \oint\delta A_\textit{поля} = 0 \implies$ электростатические силы консервативны. 
@@ -218,7 +229,7 @@
 		\label{fig:4.3}
 	\end{figure}
 	\[
-	A = q_i \phi(r_{ij}) - q_j \cdot 0 = q_j \frac{q_i}{4\pi\epsilon r_{ij}} = \frac{q_i q_j}{4\pi\epsilon r_{ij}} = W_{ij} \implies W = \frac{1}{2} \sum_{i, j, i \neq j} \frac{q_i q_j}{4\pi\epsilon_0 r_{ij}}
+	A = q_j \phi(r_{ij}) - q_j \cdot 0 = q_j \frac{q_i}{4\pi\epsilon_0 r_{ij}} = \frac{q_i q_j}{4\pi\epsilon_0 r_{ij}} = W_{ij} \implies W = \frac{1}{2} \sum_{i, j, i \neq j} \frac{q_i q_j}{4\pi\epsilon_0 r_{ij}}
 	\]
 	
 	\section{Два фундаментальных свойства электростатического поля в пустоте.}
@@ -235,7 +246,7 @@
 	\[
 	\delta W - \alpha \delta (\sum_i q_i) = 0 (*)
 	\]
-	Рассмотрим $\delta W = \delta(\frac{1}{2} \sum_{ij, i\neq j} \frac{q_i q_j}{4\pi\epsilon_0 r_{ij}}) = \frac{1}{2} \sum_{ij, i\neq j} \frac{\delta q_i q_j}{4\pi\epsilon_0 r_{ij}} + \frac{1}{2} \sum_{ij, i \neq j} \frac{q_i \delta q_j}{4\pi\epsilon_0 r_{ij}} = \sum_{ij, i\neq j} \frac{q_i \delta q_j}{4\pi\epsilon_0 r_{ij}} = \sum_i (\sum_{j, i\neq j} \frac{q_i}{4\pi\epsilon_0 r_{ij}}) \delta q_i = \sum_i \phi(r_i) \delta q_i$ \\
+	Рассмотрим $\delta W = \delta(\frac{1}{2} \sum_{ij, i\neq j} \frac{q_i q_j}{4\pi\epsilon_0 r_{ij}}) = \frac{1}{2} \sum_{ij, i\neq j} \frac{\delta q_i q_j}{4\pi\epsilon_0 r_{ij}} + \frac{1}{2} \sum_{ij, i \neq j} \frac{q_i \delta q_j}{4\pi\epsilon_0 r_{ij}} = \sum_{ij, i\neq j} \frac{q_i \delta q_j}{4\pi\epsilon_0 r_{ij}} = \sum_i (\sum_{j, i\neq j} \frac{q_j}{4\pi\epsilon_0 r_{ij}}) \delta q_i = \sum_i \phi(r_i) \delta q_i$ \\
 	Из вариационного условия (*): \\
 	$ \sum_i \phi (r_i) \delta q_i  - \alpha \delta (\sum_i q_i) = 0 \implies \sum_i \phi (r_i) \delta q_i - \sum_i \alpha \delta q_i = 0 \implies \sum_i (\phi(r_i) - \alpha) \delta q_i = 0$ \\
 	Это условие выполняется при \uline{любых} вариациях $\delta q_i$. Следовательно, $\phi (r_i) - \alpha = 0 \implies \phi (r_i) = \alpha = const$ \\
@@ -284,7 +295,13 @@
 	\end{figure}
 	Таким образом: 
 	\[
-	\oiint_S D_n dS = \iiint_V \rho dV \implies [\textit{по теореме Гаусса-Остроградского}] \implies \iiint_V \divop \vec{D} dV = \iiint_V \rho dV \implies [\textit{выберем некоторый малый объем v}] \implies \divop \vec{D} v = \rho v \implies \divop \vec{D} = \rho
+	\oiint_S D_n dS = \iiint_V \rho dV \implies [\textit{по теореме Гаусса-Остроградского}] \implies
+	\]
+	\[
+	\implies \iiint_V \divop \vec{D} dV = \iiint_V \rho dV \implies [\textit{выберем некоторый малый объем v}] \implies
+	\]
+	\[
+	\implies \divop \vec{D} v = \rho v \implies \divop \vec{D} = \rho
 	\] - теорема Гаусса в дифференциальном виде. \\ 
 	$\vec{D} = \epsilon_0 \vec{E}$; $\vec{E} = -\grad \phi \implies \vec{D} = -\epsilon_0 \grad \phi \implies \divop \vec{D} = -\epsilon_0 \divop \grad \phi = -\epsilon_0 \nabla^2 \phi \implies -\epsilon_0 \nabla^2 \phi = \rho \implies \nabla^2 \phi = -\frac{\rho}{\epsilon_0} \equiv \Delta \phi = -\frac{\rho}{\epsilon_0}$ - уравнение Пуассона. \\
 	Если $\rho = 0 \implies [\Delta \phi = 0]$ - уравнение Лапласа \\
@@ -314,7 +331,10 @@
 	\frac{1}{R} = \frac{1}{R_0\sqrt{1 - \frac{2(\vec{R}_0, \vec{l})}{R_0^2}}} \approx \frac{1}{R_0} \left[1 + \frac{(\vec{l}, \vec{R}_0)}{R_0^2}\right] \implies \phi_M = -\frac{q}{4\pi\epsilon_0 R_0} + \frac{q}{4\pi\epsilon_0 R_0} + \frac{q (\vec{l}, \vec{R}_0)}{4\pi\epsilon_0 R_0^3} = \frac{(\vec{p}, \vec{R}_0)}{4\pi\epsilon_0 R_0^3}
 	\]
 	\[
-	\vec{E} = -\grad \phi = - \frac{1}{4\pi\epsilon_0} \grad \frac{(\vec{p}, \vec{r})}{r^3} \implies [\grad \frac{1}{r^3} = - \frac{3}{r^4} \grad r = -\frac{3\vec{r}}{r^5}] \implies
+	\boxed{\phi(r) = \frac{(\vec{p}, \vec{r})}{4\pi\epsilon_0 r^3}}
+	\]
+	\[
+	\vec{E} = -\grad \phi = - \frac{1}{4\pi\epsilon_0} \grad \frac{(\vec{p}, \vec{r})}{r^3} \implies [\grad \frac{1}{r^3} = - \frac{3}{r^4} \grad r = -\frac{3\vec{r}}{r^5}; \; \grad (\vec{p}, \vec{r}) = \vec{p}] \implies
 	\]
 	\[
 	\implies \vec{E} = -\frac{1}{4\pi\epsilon_0} \left[\frac{\vec{p}}{r^3} - \frac{3(\vec{p}, \vec{r})\vec{r}}{r^5}\right]
@@ -345,13 +365,16 @@
 	\end{figure}
 	На рисунке: q - источник поля, а $\vec{r_q}$ - задает положение источника поля, $\vec{r_a}$ - задает положение точки наблюдателя. \\ 
 	\[
-	\phi_\textit{1дип}  = \frac{1}{4\pi\epsilon_0} \frac{(\vec{P}, \vec{r})}{r^3}
+	\phi_\textit{1дип}  = \frac{1}{4\pi\epsilon_0} \frac{(\vec{p}, \vec{r})}{r^3}
 	\]
 	\[
-	d\phi = \sum \phi_\textit{1дип} = \sum_i \frac{1}{4\pi\epsilon_0} \frac{(\vec{P_i}, \vec{r_i})}{r^3} = \frac{1}{4\pi\epsilon_0} \frac{\sum (\vec{P_i}, \vec{r_i})}{r^3} \implies q_M = \iiint_V \frac{1}{4\pi\epsilon_0} \frac{(\vec{P}, \vec{r})}{r^3} dV
+	d\phi = \sum \phi_\textit{1дип} = \sum_i \frac{1}{4\pi\epsilon_0} \frac{(\vec{p_i}, \vec{r_i})}{r^3} = \frac{1}{4\pi\epsilon_0} \frac{\sum (\vec{p_i}, \vec{r_i})}{r^3} = \frac{1}{4\pi\epsilon_0} \frac{(\vec{P}, \vec{r})}{r^3} dV
 	\]
 	\[
-	\vec{r} = \vec{r_a} - \vec{r_b} \implies r = \sqrt{(x_a - x_q)^2 + (y_a - y_q)^2 + (z_a - z_q)^2}
+	\implies \phi_M = \iiint_V \frac{1}{4\pi\epsilon_0} \frac{(\vec{P}, \vec{r})}{r^3} dV
+	\]
+	\[
+	\vec{r} = \vec{r_a} - \vec{r_q} \implies r = \sqrt{(x_a - x_q)^2 + (y_a - y_q)^2 + (z_a - z_q)^2}
 	\]
 	\[
 	\frac{\partial}{\partial x_q} \frac{1}{r} = -\frac{1}{r^2} \frac{\partial r}{\partial x_q} = \frac{x_a - x_q}{r^3}
@@ -360,7 +383,7 @@
 	\implies \grad_q \frac{1}{r} = \frac{\vec{r}}{r^3}
 	\]
 	\[
-	\implies \frac{\vec{P}, \vec{r}}{r^3} = (\vec{P}, \grad_q \frac{1}{r})
+	\implies \frac{(\vec{P}, \vec{r})}{r^3} = (\vec{P}, \grad_q \frac{1}{r})
 	\]
 	\[
 	\divop \phi \vec{a} = \phi \divop \vec{a} + (\vec{a}, \grad \phi); \phi = \frac{1}{r}; \vec{a} \equiv \vec{P}
@@ -406,7 +429,7 @@
 	Формулировка: поток вектора электрической индукции через \uline{любую} замкнутую поверхность \uline{наружу} этой поверхности равен \uline{свободному} заряду, заключенному внутри этой поверхности. \\
 	Доказательство: пусть $S_3$ - площадь поверхности диэлектрика внутри гауссовой поверхности, а $V_3$ - объем диэлектрика внутри гауссовой поверхности. Тогда:
 	\[
-	Q' = \iint_S \sigma' dS + \iiint_{V_3} \rho' dV = \iint_{S_3} P_n dS - \iiint_{V_3} \divop \vec{P} dV = \iint_{S_3} P_n dS - \oiint_{S_3 + S_2} P_n dS = -\iint_{S_2} P_n dS
+	Q' = \iint_{S_3} \sigma' dS + \iiint_{V_3} \rho' dV = \iint_{S_3} P_n dS - \iiint_{V_3} \divop \vec{P} dV = \iint_{S_3} P_n dS - \oiint_{S_3 + S_2} P_n dS = -\iint_{S_2} P_n dS
 	\]
 	\[
 	\oiint_{S_1} P_n dS = 0 \implies Q' = -\iint_{S_1} P_n dS - \iint_{S_2} P_n dS = -\oiint P_n dS
@@ -477,17 +500,28 @@
 	\] - энергия электрического поля
 	
 	\section{Изменение электростатических векторов на границе раздела двух диэлектриков}
-	% рис
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.5\textwidth]{photo_exphys3s/q14_1.jpg}
+		\caption{Контур ABCD на границе раздела диэлектриков, $h \to 0$}
+		\label{fig:q14_1}
+	\end{figure}
 	\[
 	\oint E_l dl = 0 \implies \int_A^B E_l dl + \int_B^C E_l dl + \int_C^D E_l dl + \int_D^A E_l dl =
 	\]
-	Т.к. AB, CD имеют нулевую проекцию на границу раздела диэлектриков, соответствующие этим отрезкам интегралы зануляются. 
+	Т.к. $h \to 0$, интегралы по отрезкам AB и CD зануляются. 
 	\[
 	= E_{2\tau} x - E_{1\tau} x = 0 \implies E_{2\tau} = E_{1\tau}
 	\]
 	\[
 	D = \epsilon\epsilon_0 E \implies E = \frac{D}{\epsilon\epsilon_0} \implies \frac{D_{1\tau}}{\epsilon_1\epsilon_0} = \frac{D_{2\tau}}{\epsilon_2\epsilon_0} \implies \frac{D_{1\tau}}{D_{2\tau}} = \frac{\epsilon_1}{\epsilon_2} 
 	\]
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.5\textwidth]{photo_exphys3s/q14_2.jpg}
+		\caption{Цилиндр на границе раздела диэлектриков, $h \to 0$, $S_1 = S_2$}
+		\label{fig:q14_2}
+	\end{figure}
 	\[
 	\oiint D_n dS = 0 \implies \iint_\textit{бок} D_n dS + \iint_{S1} D_{n1} dS + \iint_{S2} D_{n2} dS = -D_{n1} S_1 + D_{n2} S_2 = 0 \implies D_{n1} = D_{n2}
 	\]
@@ -511,9 +545,9 @@
 		\[
 		=  \{ E_n = \frac{\sigma}{\epsilon_0} \} = \frac{1}{2} \oiint_S \phi\epsilon_0 E_n dS = \{ E_n = -\frac{d\phi}{dn} \} \implies W_\textit{проводник} = -\frac{\epsilon_0}{2} \oiint_S \phi \frac{d\phi}{dn} dS 
 		\]
-		\item 1-я формула Грина: $\oiint_{S + \sum} \phi \frac{d\phi}{d\nu} dS = \iiint_{\widetilde{v}} \phi \nabla^2 \phi dV + \iiint_{\widetilde{v}} (\grad \phi)^2 dV$ \\
+		\item 1-я формула Грина: $\oiint_{S + \Sigma} \phi \frac{d\phi}{d\nu} dS = \iiint_{\widetilde{v}} \phi \nabla^2 \phi dV + \iiint_{\widetilde{v}} (\grad \phi)^2 dV$, где $\widetilde{v}$ - все бесконечное пространство, кроме проводника объемом V. \\
 		\[
-		\iint_\sum \phi \frac{d\phi}{d\nu} dS \to 0, \nabla^2\phi = 0 \implies \oiint_S \phi \frac{d\phi}{d\nu} dS = \iiint_{\widetilde{v}} (\grad \phi)^2 dV \implies
+		\iint_\Sigma \phi \frac{d\phi}{d\nu} dS \to 0, \nabla^2\phi = 0 \implies \oiint_S \phi \frac{d\phi}{d\nu} dS = \iiint_{\widetilde{v}} (\grad \phi)^2 dV \implies
 		\]
 		\[
 		\implies -\oiint_S \phi \frac{d\phi}{dn}dS = \iiint_{\widetilde{v}} (\grad \phi)^2 dV \implies
@@ -609,12 +643,15 @@
 	\end{enumerate}
 	Учитывая, что: 1. $I = j_l S = \textit{const}$ и 2. $\oint_l E_l dl = 0$ рассмотрим интегралы по каждому из участков: 
 	\[
-	\int_{2a1} E_l dl = \int_{2a1} \frac{jl}{\sigma} dl = \int_{2a1} \frac{j_l S}{S \sigma} dl = I \int_{2a1} \frac{1}{\sigma S} dl
+	\int_{2a1} E_l dl = \int_{2a1} \frac{j_l}{\sigma} dl = \int_{2a1} \frac{j_l S}{S \sigma} dl = I \int_{2a1} \frac{1}{\sigma S} dl
 	\]
 	Аналогично находится $\int_{1b2} (E_l + E_{0l}) dl = I \int_{1b2} \frac{1}{\sigma S} dl$ \\
 	\[
-	\int_{2a1} E_l dl + \int_{1b2} (E_l + E_{0l}) dl = I (\int_{2a1} \frac{\rho dl}{S} + \int_{1b2} \frac{\rho dl}{S}) \implies \epsilon = I(R + r)
-	\] т.о. получили закон Ома для замкнутой цепи: $\epsilon = I(R+ r)$. \\
+	\int_{2a1} E_l dl + \int_{1b2} (E_l + E_{0l}) dl = I (\int_{2a1} \frac{\rho dl}{S} + \int_{1b2} \frac{\rho dl}{S}) \implies
+	\]
+	\[
+	\implies \underbrace{\int_{2a1} E_l dl + \int_{1b2} E_l dl}_{\oint_l E_l dl = 0} + \underbrace{\int_{1b2} E_{0l} dl}_{\epsilon} = I (\underbrace{\int_{2a1} \frac{\rho dl}{S}}_{R} + \underbrace{\int_{1b2} \frac{\rho dl}{S}}_{r}) \implies \epsilon = I(R + r)
+	\] где $\epsilon = \int_{1b2} E_{0l} dl$ - ЭДС источника тока, т.о. получили закон Ома для замкнутой цепи: $\epsilon = I(R+ r)$. \\
 	Если цепь разомкнута, то $I = 0 \implies E_l = -E_{0l}$
 	\[
 	\phi_1 - \phi_2 = \int_{1b2} E_l dl = -\int_{1b2} E_{0l} dl = -\epsilon \implies  \phi_2 - \phi_1 = \epsilon
