@@ -43,6 +43,19 @@
 \newcommand{\grad}{\mathop{\mathrm{grad}}\nolimits}
 \newcommand{\divop}{\mathop{\mathrm{div}}\nolimits}
 
+% Векторные рисунки
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc, decorations.markings, patterns}
+\tikzset{
+	phvec/.style={-{Stealth[length=2.4mm]}, thick},                     % вектор
+	phdim/.style={{Stealth[length=2mm]}-{Stealth[length=2mm]}},         % размерная линия
+	phbody/.style={draw, thick, fill=gray!12},                          % тело
+	phdot/.style={circle, fill, inner sep=1.2pt},                       % точка
+	phflow/.style={postaction={decorate}, decoration={markings, mark=at position #1 with {\arrow{Stealth[length=2.6mm]}}}}, % стрелка на линии
+	pics/phout/.style={code={\draw[thick, fill=white] (0,0) circle (3.2pt); \fill (0,0) circle (1.1pt);}},  % вектор на нас
+	pics/phin/.style={code={\draw[thick, fill=white] (0,0) circle (3.2pt); \draw[thick] (45:3.2pt) -- (225:3.2pt) (135:3.2pt) -- (315:3.2pt);}} % вектор от нас
+}
+
 \begin{document}
 	
 	\section{Закон Кулона. Напряженность электростатического поля. Принцип суперпозиции.} 
@@ -385,8 +398,14 @@
 	Следствие: в любом диэлектрике сумма связанных зарядов всегда равна 0. 
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=0.4\textwidth]{photo_exphys3s/11.2.jpg}
-		\caption{К следствию. vec\{n\} $\equiv \vec{n}$ - нормаль}
+		\begin{tikzpicture}
+			\draw[thick] plot[smooth, tension=0.6] coordinates {(3.3,0.1) (2.8,0.55) (2.8,1.3) (2.3,2.0) (1.4,2.2) (0.9,1.95) (0.1,1.6) (0,0.9) (0.1,0.25) (0.7,0)} -- (2.95,-0.05) .. controls (3.3,-0.05) and (3.4,0.0) .. (3.3,0.1);
+			\node at (1.6,1.5) {V};
+			\node at (1.35,0.55) {диэлектрик};
+			\draw[phvec] (2.35,1.95) -- (3.3,2.7) node[right] {$\vec{n}$};
+			\draw (2.82,1.05) -- (3.2,1.12) node[right] {S};
+		\end{tikzpicture}
+		\caption{К следствию. $\vec{n}$ - нормаль}
 		\label{fig:11.2}
 	\end{figure}
 	\[
@@ -664,7 +683,26 @@
 	\subsection{Закон Ампера}
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=0.6\textwidth]{photo_exphys3s/19.1.jpg}
+		\begin{tikzpicture}
+			\draw[thick, phflow=0.09] plot[smooth cycle] coordinates {(3.7,1.5) (3.5,2.5) (2.6,3.2) (1.0,2.8) (0.65,1.8) (0.9,1.0) (1.9,0.45) (3.2,0.7)};
+			\draw[thick, phflow=0.09] plot[smooth cycle] coordinates {(4.95,2.0) (5.5,3.0) (6.4,3.4) (7.4,2.9) (7.95,2.0) (7.4,0.6) (6.3,0.1) (5.5,0.7)};
+			\coordinate (O) at (4.3,-0.2);
+			\coordinate (i) at (3.7,1.5);
+			\coordinate (j) at (7.95,2.0);
+			\node at (0.7,3.3) {A};
+			\node at (7.8,3.4) {B};
+			\node[right] at (3.35,2.85) {$I_1$};
+			\node[left] at (5.3,3.0) {$I_2$};
+			\draw[phvec] (O) -- node[left] {$\vec{r_i}$} (i);
+			\draw[phvec] (O) -- node[below right] {$\vec{r_j}$} (j);
+			\draw[phvec] (j) -- (i);
+			\node at (4.4,1.9) {$\vec{r_i} - \vec{r_j}$};
+			\draw[phvec, very thick] (i) -- ++(-0.02,0.6);
+			\node[left] at (3.6,1.75) {$d\vec{l}_i$};
+			\draw[phvec, very thick] (j) -- ++(-0.05,-0.6);
+			\node[right] at (8.0,1.8) {$d\vec{l}_j$};
+			\node[phdot] at (O) {};
+		\end{tikzpicture}
 		\caption{Взаимодействие двух контуров с токами: $I_1$ - контур A (слева), $I_2$ - контур B (справа)}
 		\label{fig:ampere}
 	\end{figure}
@@ -680,7 +718,19 @@
 	Пример определения направления силы:
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=0.5\textwidth]{photo_exphys3s/19.2.jpg}
+		\begin{tikzpicture}
+			\coordinate (i) at (0,0);
+			\coordinate (j) at (3,1.15);
+			\draw[phvec] (j) -- node[above left] {$\vec{r}_{ij}$} (i);
+			\draw[dashed] (j) -- (4.7,0.6);
+			\draw[phvec, very thick] (j) -- (3,0.1) node[right] {$d\vec{l}_j$};
+			\draw[phvec, very thick] (i) -- (0.28,0.95);
+			\node[below] at (0.15,0) {$d\vec{l}_i$};
+			\draw[phvec] (i) -- (-1.15,0.34) node[below left] {$\vec{F}_{ij}$};
+			\draw (0.056,0.19) -- (-0.136,0.247) -- (-0.192,0.057);
+			\pic at (3.05,1.45) {phin};
+			\node[right] at (3.4,1.55) {$[d\vec{l}_j, \vec{r}_{ij}]$};
+		\end{tikzpicture}
 		\caption{Вектор $[d\vec{l}_j, \vec{r}_{ij}]$ направлен от нас ($\otimes$), сила $\vec{F}_{ij}$ перпендикулярна $d\vec{l}_i$}
 		\label{fig:ampere_example}
 	\end{figure}
@@ -713,7 +763,13 @@
 		\]
 		\begin{figure}[H]
 			\centering
-			\includegraphics[width=0.2\textwidth]{photo_exphys3s/20.1.jpg}
+			\begin{tikzpicture}
+				\draw[thick] (0,0) circle (1.1);
+				\draw[phvec] (228:1.1) arc[start angle=228, end angle=200, radius=1.1];
+				\pic at (0,0) {phin};
+				\node[right] at (0.12,0.05) {$\vec{n}$};
+				\node[right] at (-20:1.1) {L};
+			\end{tikzpicture}
 			\caption{К теореме Стокса}
 			\label{fig:stokes}
 		\end{figure}
@@ -724,7 +780,31 @@
 	\subsection{Векторный магнитный потенциал}
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=0.4\textwidth]{photo_exphys3s/20.2.jpg}
+		\begin{tikzpicture}[scale=0.75]
+			\draw[double, double distance=6pt, thick] plot[smooth cycle] coordinates {(3.7,5.8) (4.6,4.9) (4.45,3.5) (3.6,2.15) (2.6,1.7) (1.75,2.1) (1.5,3.1) (1.9,4.5) (2.75,5.5)};
+			% участок dV: тот же контур, закрашенный только внутри полоски около точки q
+			\begin{scope}
+				\clip[shift={(4.45,3.5)}, rotate=70] (-0.38,-0.5) rectangle (0.38,0.5);
+				\draw[double=gray!55, double distance=6pt, thick] plot[smooth cycle] coordinates {(3.7,5.8) (4.6,4.9) (4.45,3.5) (3.6,2.15) (2.6,1.7) (1.75,2.1) (1.5,3.1) (1.9,4.5) (2.75,5.5)};
+			\end{scope}
+			\begin{scope}[shift={(4.45,3.5)}, rotate=70]
+				\draw[thick] (-0.38,-0.135) -- (-0.38,0.135) (0.38,-0.135) -- (0.38,0.135);
+			\end{scope}
+			\coordinate (q) at (4.45,3.5);
+			\coordinate (O) at (5.1,0.9);
+			\coordinate (A) at (7.2,3.9);
+			\draw[phvec, very thick] (q) -- ++(71:0.85);
+			\node[left] at (4.3,3.75) {$d\vec{l}_i$};
+			\draw (4.62,3.72) -- (5.1,4.3) node[above right, inner sep=1pt] {$dV$};
+			\draw[phvec] (q) -- node[above, pos=0.68] {$\vec{R}_i$} (A);
+			\draw[phvec] (O) -- node[left] {$\vec{r}_q$} (q);
+			\draw[phvec] (O) -- node[below right] {$\vec{r}_a$} (A);
+			\node[phdot, label=above:{A}] at (A) {};
+			\node[phdot, label=below:{O}] at (O) {};
+			\draw[phvec, very thick] (1.63,3.8) -- (1.5,2.95);
+			\node[left] at (1.4,3.0) {$\vec{j}$};
+			\draw (2.6,1.7) -- (2.85,1.2) node[below, inner sep=1pt] {S};
+		\end{tikzpicture}
 		\caption{Проводник с током: элемент $d\vec{l}_i$ (объём $dV$) в точке q, точка наблюдения A}
 		\label{fig:vector_potential}
 	\end{figure}
@@ -816,7 +896,20 @@
 	\subsection*{\textsl{Контекст вопроса:} Магнитный диполь}
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=0.35\textwidth]{photo_exphys3s/23.1.jpg}
+		\begin{tikzpicture}
+			\draw[thick, pattern=north east lines, pattern color=gray] (0,0) ellipse (1.3 and 0.6);
+			\draw[phvec] (-0.35,-0.578) -- (0.05,-0.6) node[below] {$I$};
+			\draw[phvec] (0,0) -- (0,1.4) node[right] {$\vec{n}$};
+			\draw[phvec] (0,0) -- (1.25,0);
+			\node[right] at (1.25,0.35) {$R$};
+			\draw (0.85,-0.2) -- (1.35,-0.75) node[right, inner sep=1pt] {S};
+			\node[phdot] at (0,0) {};
+			\draw[phvec] (3.2,-0.4) -- (3.2,0.8) node[left] {$\vec{m}$};
+			\draw[phvec] (3.2,-0.4) -- node[below, pos=0.85] {$\vec{r}$} (6.0,-0.4);
+			\node[phdot] at (3.2,-0.4) {};
+			\pic at (6.13,-0.4) {phin};
+			\node[right] at (6.3,-0.2) {$\vec{A}$};
+		\end{tikzpicture}
 		\caption{Магнитный диполь: виток с током I площадью S, нормаль $\vec{n}$}
 		\label{fig:23.1}
 	\end{figure}
@@ -833,7 +926,15 @@
 	$\vec{M}$ - вектор намагниченности: $\vec{M} \cdot dV = \sum_i \vec{m_i}$ - суммарный магнитный момент объёма dV. Т.о. намагниченность - магнитный момент единичного объёма. \\
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=0.4\textwidth]{photo_exphys3s/23.2.jpg}
+		\begin{tikzpicture}[scale=0.85]
+			\draw[thick] plot[smooth cycle, tension=0.8] coordinates {(0,1.4) (0.4,3.4) (1.5,4.1) (2.4,3.1) (2.6,1.8) (2.0,0.5) (0.9,-0.1) (0.15,0.4)};
+			\draw (2.0,3.45) -- (2.5,4.1) node[right] {магнетик};
+			\node at (1.0,2.9) {$dV$};
+			\draw[thick] (1.2,1.15) circle (0.24);
+			\node at (1.2,1.15) {\small н};
+			\node[above] at (1.35,1.45) {$\vec{m}_i$};
+			\draw[phvec] (1.43,1.22) -- node[below right, pos=0.75] {$\vec{r}$} (3.9,2.2);
+		\end{tikzpicture}
 		\caption{Магнетик: элемент объёма dV с моментами $\vec{m_i}$, ищем $\vec{A}$ в точке наблюдения}
 		\label{fig:23.2}
 	\end{figure}
@@ -874,13 +975,33 @@
 	\]
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=0.4\textwidth]{photo_exphys3s/24.3.jpg}
+		\begin{tikzpicture}[scale=0.85]
+			\draw[thick] plot[smooth cycle, tension=0.8] coordinates {(0,1.3) (0.4,2.7) (1.4,3.3) (2.7,2.8) (3.2,1.5) (2.7,0.2) (1.7,-0.15) (0.6,0.25)};
+			\node at (0.75,1.3) {$dV$};
+			\draw[phvec] (2.1,1.63) -- (2.6,3.1) node[above] {$\vec{M}$};
+			\draw[phvec] (2.18,1.5) -- node[above, pos=0.85] {$\vec{R}$} (5.4,1.5);
+			\draw[thick, fill=white] (2.05,1.5) circle (0.14);
+			\pic at (5.52,1.5) {phin};
+			\node[right] at (5.65,1.75) {$\vec{A}$};
+		\end{tikzpicture}
 		\caption{Намагниченный объём dV и точка наблюдения}
 		\label{fig:24.3}
 	\end{figure}
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=0.4\textwidth]{photo_exphys3s/24.4.jpg}
+		\begin{tikzpicture}[scale=0.85]
+			\draw[thick] plot[smooth cycle, tension=0.7] coordinates {(0,1.4) (0.2,2.7) (0.9,3.5) (1.9,3.2) (3.1,3.3) (3.9,2.5) (4.1,1.5) (3.5,0.5) (2.3,0.1) (0.9,0) (0.1,0.6)};
+			\draw[phvec, very thick] (1.35,1.15) -- (1.9,2.3);
+			\node[left] at (1.6,1.95) {$\vec{j}_\textit{мол}$};
+			\draw[phvec] (1.45,1.05) -- node[below, pos=0.85] {$\vec{R}$} (6.0,1.75);
+			\draw[thick, fill=white] (1.3,1.03) circle (0.15);
+			\coordinate (P) at (3.9,2.5);
+			\draw[phvec, very thick] (P) -- ++(-0.6,0.95) node[above right, xshift=1mm] {$\vec{i}_\textit{мол}$};
+			\draw[phvec] (P) -- node[above] {$\vec{R}$} (6.0,1.9);
+			\node[phdot] at (P) {};
+			\pic at (6.13,1.82) {phin};
+			\node[right] at (6.25,1.95) {$\vec{A}$};
+		\end{tikzpicture}
 		\caption{Эквивалентные объёмные $\vec{j}_\textit{мол}$ и поверхностные $\vec{i}_\textit{мол}$ токи}
 		\label{fig:24.4}
 	\end{figure}
@@ -917,7 +1038,35 @@
 	В веществе к току проводимости добавляются молекулярные токи: $\frac{1}{\mu_0} \oint_L B_l dl = I + I_\textit{мол}$.
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=0.4\textwidth]{photo_exphys3s/25.1.jpg}
+		\begin{tikzpicture}[scale=0.9]
+			\begin{scope}
+				\clip (0,0) ellipse (2.2 and 0.85);
+				\fill[pattern=north east lines] (2.55,0) ellipse (1.45 and 0.62);
+			\end{scope}
+			\draw[thick] (2.55,0) ellipse (1.45 and 1.9);
+			\draw[dashed] (2.55,0) ++(180:1.45) arc[start angle=180, end angle=0, x radius=1.45, y radius=0.62];
+			\draw (2.55,0) ++(180:1.45) arc[start angle=180, end angle=360, x radius=1.45, y radius=0.62];
+			\draw[thick] (0,0) ellipse (2.2 and 0.85);
+			\begin{scope}
+				\clip (2.55,0) ellipse (1.45 and 0.62);
+				\draw[line width=2pt] (0,0) ellipse (2.2 and 0.85);
+			\end{scope}
+			\begin{scope}
+				\clip (0,0) ellipse (2.2 and 0.85);
+				\draw[very thick] (2.55,0) ellipse (1.45 and 0.62);
+			\end{scope}
+			\draw[phvec] (-0.2,0.847) -- (-0.45,0.83);
+			\draw[phvec] (-0.45,-0.83) -- (-0.1,-0.849);
+			\draw[phvec] (-0.4,0) -- (-0.4,1.6) node[left] {$\vec{n}$};
+			\node[phdot] at (-0.4,0) {};
+			\draw[phvec] (1.65,0.05) -- (1.65,1.35) node[right] {$\vec{n}$};
+			\node[phdot] at (1.65,0.05) {};
+			\draw (1.12,0.15) .. controls (0.75,0.9) .. (0.95,1.95) node[above] {$L_3$};
+			\draw (3.6,1.32) -- (4.2,1.6) node[right] {магнетик};
+			\draw (-1.9,-0.45) -- (-2.2,-1.4) node[below] {$L_1$};
+			\draw (1.5,-0.25) .. controls (1.2,-1.0) .. (1.1,-1.8) node[below] {S};
+			\draw (2.18,-0.15) .. controls (3.1,-0.3) and (3.6,-1.0) .. (4.2,-1.6) node[below] {$L_2$};
+		\end{tikzpicture}
 		\caption{Контур $L = L_1 + L_2$: $L_1$ - в пустоте, $L_2$ - через магнетик}
 		\label{fig:25.1}
 	\end{figure}
@@ -927,7 +1076,24 @@
 	\]
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=0.3\textwidth]{photo_exphys3s/25.2.jpg}
+		\begin{tikzpicture}[scale=0.8]
+			\begin{scope}
+				\clip plot[smooth] coordinates {(5.3,5.65) (4.2,5.2) (3.25,4.3) (2.95,3.4) (3.1,2.7) (3.5,2.1) (4.3,1.7)} -- (6,1.7) -- (6,5.65) -- cycle;
+				\fill[pattern=north east lines] plot[smooth] coordinates {(0.8,5.2) (2.4,5.1) (3.5,4.6) (4.1,3.7) (3.9,2.7) (3.0,2.1) (1.5,1.9)} -- cycle;
+			\end{scope}
+			\draw[thick] plot[smooth] coordinates {(5.3,5.65) (4.2,5.2) (3.25,4.3) (2.95,3.4) (3.1,2.7) (3.5,2.1) (4.3,1.7)};
+			\draw[thick] plot[smooth] coordinates {(0.8,5.2) (2.4,5.1) (3.5,4.6) (4.1,3.7) (3.9,2.7) (3.0,2.1) (1.5,1.9)};
+			\node[right] at (5.3,5.7) {магнетик};
+			\coordinate (p) at (2.95,3.4);
+			\draw[line width=2pt] plot[smooth] coordinates {(2.97,3.75) (2.95,3.4) (3.1,2.7)};
+			\draw[phvec] (p) -- (1.5,3.4) node[above] {$\vec{\nu}$};
+			\draw[phvec] (p) -- (2.95,6.0) node[above] {$[\vec{\nu}, d\vec{l}]$};
+			\draw[phvec] (3.1,2.7) -- (3.6,1.2) node[right] {$d\vec{l}$};
+			\node[phdot] at (p) {};
+			\draw (3.7,3.9) -- (4.5,4.4) node[right] {S};
+			\draw (4.03,3.1) -- (4.6,2.7) node[right] {$L_2$};
+			\draw (3.05,2.85) .. controls (2.75,1.8) .. (2.8,1.0) node[below] {$L_3$};
+		\end{tikzpicture}
 		\caption{Линия $L_3$ на поверхности магнетика, $\vec{\nu}$ - нормаль к поверхности магнетика}
 		\label{fig:25.2}
 	\end{figure}
@@ -979,7 +1145,21 @@
 	\subsubsection*{Поле внутри соленоида}
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=0.45\textwidth]{photo_exphys3s/27.1.jpg}
+		\begin{tikzpicture}
+			\draw[thick] (0,0) ellipse (0.7 and 1.6);
+			\draw[thick] (0,1.6) -- (6.5,1.6) arc[start angle=90, end angle=-90, x radius=0.8, y radius=1.6] -- (0,-1.6);
+			\foreach \x in {0.75,1.05,1.35,1.65}
+				\draw[phvec] (\x,1.6) .. controls (\x+0.05,1.85) and (\x+0.2,1.75) .. (\x+0.3,1.3) .. controls (\x+0.4,0.9) .. (\x+0.42,0.25);
+			\draw[phvec] (0,0) -- (5.7,0) node[below] {$\vec{H}$};
+			\draw[thick, phflow/.list={0.23,0.435,0.7,0.95}] (2.5,1.2) -- (5.0,1.2) -- (5.0,2.05) -- (2.5,2.05) -- cycle;
+			\pic at (3.85,1.6) {phout};
+			\node[fill=white, inner sep=1pt] at (3.45,1.6) {$I$};
+			\node[below left, inner sep=1.5pt] at (2.5,1.2) {A};
+			\node[above left, inner sep=1.5pt] at (2.5,2.05) {B};
+			\node[above right, inner sep=1.5pt] at (5.0,2.05) {C};
+			\node[below right, inner sep=1.5pt] at (5.0,1.2) {D};
+			\node[right] at (5.8,2.1) {$H = 0$};
+		\end{tikzpicture}
 		\caption{Контур ABCD к нахождению поля соленоида, снаружи $H = 0$}
 		\label{fig:27.1}
 	\end{figure}
@@ -993,7 +1173,40 @@
 	\subsubsection*{Работа по расширению соленоида}
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=0.6\textwidth]{photo_exphys3s/27.2.jpg}
+		\begin{tikzpicture}[scale=0.95]
+			% соленоид
+			\draw[thick] (0,0) ellipse (0.25 and 0.75);
+			\draw[thick] (0,0.75) -- (3.8,0.75) arc[start angle=90, end angle=-90, x radius=0.35, y radius=0.75] -- (0,-0.75);
+			\draw[dashed] (3.8,0.75) arc[start angle=90, end angle=270, x radius=0.25, y radius=0.75];
+			\draw[dashed] (0,0) -- (4.15,0);
+			\pic at (0.55,0.75) {phout};
+			\draw[phvec] (1.8,0.75) -- (2.6,0.75) node[above] {$\frac{\vec{B}}{2}$};
+			\draw[phvec] (1.8,0.75) -- (2.2,0.2) node[right, inner sep=1.5pt] {$d\vec{l}$};
+			\node[right] at (4.7,0.55) {$d\vec{F}_A = I[d\vec{l}, \frac{\vec{B}}{2}]$};
+			% вид с торца
+			\draw[thick] (1.0,-2.9) circle (0.65);
+			\node[phdot] at (1.0,-2.9) {};
+			\draw[phvec] (1.0,-2.25) -- (1.0,-1.45) node[right, yshift=-1mm] {$d\vec{F}_A$};
+			\draw[phvec] (1.0,-2.25) -- (1.9,-2.25) node[right] {$d\vec{l}$};
+			\pic at (1.0,-2.25) {phin};
+			\node[left] at (0.85,-2.0) {$\frac{\vec{B}}{2}$};
+			% расширение соленоида
+			\begin{scope}[shift={(5.2,-2.9)}]
+				\draw[thick] (0,0) ellipse (0.3 and 0.75);
+				\draw[thick] (2.7,0) ellipse (0.3 and 0.75);
+				\draw[thick] (0,0.75) -- (2.7,0.75) (0,-0.75) -- (2.7,-0.75);
+				\draw[dashed] (0,0) ellipse (0.65 and 1.35);
+				\draw[dashed] (2.7,0) ellipse (0.65 and 1.35);
+				\draw[dashed] (0,1.35) -- (2.7,1.35) (0,-1.35) -- (2.7,-1.35);
+				\draw[dash dot] (-1.0,0) -- (3.7,0);
+				\draw[thick] (0,0) -- node[right, inner sep=2pt] {$r$} (0,0.75);
+				\draw[phvec] (0,0.75) -- (0,1.75) node[above] {$d\vec{r}$};
+				\draw[phvec] (1.4,0.75) -- (1.4,1.85) node[right] {$d\vec{F}_A$};
+				\draw[phvec] (1.4,0.75) -- (1.4,-0.4);
+				\node[right] at (1.4,0.35) {$d\vec{F}$};
+				\node[phdot] at (1.4,0.75) {};
+			\end{scope}
+		\end{tikzpicture}
 		\caption{Силы Ампера на витки соленоида при расширении от r до r + dr}
 		\label{fig:27.2}
 	\end{figure}
@@ -1048,7 +1261,24 @@
 		\item Нормальные составляющие.
 		\begin{figure}[H]
 			\centering
-			\includegraphics[width=0.45\textwidth]{photo_exphys3s/28.1.jpg}
+			\begin{tikzpicture}
+				\draw (-3.6,0) -- (2.6,0);
+				\node at (-3.2,1.0) {$\mu_2$};
+				\node at (-3.2,-0.9) {$\mu_1$};
+				\draw[thick, pattern=north east lines, pattern color=gray] (0,0.6) ellipse (1.6 and 0.55);
+				\draw[thick] (-1.6,0.6) -- (-1.6,-0.7) arc[start angle=180, end angle=360, x radius=1.6, y radius=0.55] -- (1.6,0.6);
+				\draw[dashed] (-1.6,-0.7) arc[start angle=180, end angle=0, x radius=1.6, y radius=0.55];
+				\draw[phvec] (0,0.6) -- (0,2.0) node[right] {$\vec{n}_2$};
+				\node[phdot] at (0,0.6) {};
+				\draw[phvec] (0,-0.7) -- (0,-2.0) node[right] {$\vec{n}_1$};
+				\node[phdot] at (0,-0.7) {};
+				\draw[phvec] (-0.75,-1.8) -- (0,0) node[below right] {$\vec{B}_1$};
+				\draw[phvec] (0,0) -- (2.2,1.9) node[right] {$\vec{B}_2$};
+				\draw (-1.35,0.8) -- (-1.5,1.35) node[above] {$S_2$};
+				\draw (1.2,-0.95) -- (1.6,-1.4) node[right] {$S_1$};
+				\draw (1.6,0.3) -- (1.95,0.45) node[right] {$h \to 0$};
+				\node[right] at (2.6,-0.5) {$S_1 = S_2 = S$};
+			\end{tikzpicture}
 			\caption{Цилиндр высоты $h \to 0$ на границе магнетиков $\mu_1$ и $\mu_2$, $S_1 = S_2 = S$}
 			\label{fig:28.1}
 		\end{figure}
@@ -1065,7 +1295,15 @@
 		\item Тангенциальные составляющие.
 		\begin{figure}[H]
 			\centering
-			\includegraphics[width=0.45\textwidth]{photo_exphys3s/28.2.jpg}
+			\begin{tikzpicture}
+				\draw (-2.6,0) -- (3.4,0);
+				\node at (-2.3,0.75) {$\mu_2$};
+				\node at (-2.3,-0.65) {$\mu_1$};
+				\draw[thick, phflow/.list={0.09,0.36,0.63,0.86}] (-1.3,-0.75) node[below left] {A} -- (-1.3,0.75) node[above] {B} -- node[above, pos=0.4] {$a$} (2.5,0.75) node[right, yshift=1mm] {C} -- (2.5,-0.75) node[below] {D} -- node[below, pos=0.35] {$a$} cycle;
+				\draw[phvec] (-0.55,-1.9) -- (0.8,0) node[below right] {$\vec{H}_1$};
+				\draw[phvec] (0.8,0) -- (3.6,1.75) node[right] {$\vec{H}_2$};
+				\draw (2.5,-0.45) -- (2.9,-0.45) node[right] {$h \to 0$};
+			\end{tikzpicture}
 			\caption{Контур ABCD высоты $h \to 0$ на границе магнетиков, длина стороны a}
 			\label{fig:28.2}
 		\end{figure}
@@ -1136,7 +1374,14 @@
 	\]
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=0.22\textwidth]{photo_exphys3s/30.2.jpg}
+		\begin{tikzpicture}
+			\draw[thick] plot[smooth cycle, tension=0.6] coordinates {(-1.15,0.35) (0,1.0) (1.3,0.8) (1.55,0.2) (1.0,-0.7) (0,-1.2) (-0.7,-1.0) (-1.25,-0.9) (-1.3,-0.2)};
+			\draw[phvec] (0,0) -- (0,1.9) node[right] {$\vec{n}$};
+			\draw[phvec] (-0.75,-0.72) -- (1.8,1.73) node[right] {$\vec{B}$};
+			\draw (0,0.65) arc[start angle=90, end angle=43.8, radius=0.65];
+			\node at (67:0.95) {$\alpha$};
+			\node at (1.45,-0.85) {$R$};
+		\end{tikzpicture}
 		\caption{Контур R, нормаль $\vec{n}$ и вектор $\vec{B}$ под углом $\alpha$}
 		\label{fig:30.2}
 	\end{figure}
@@ -1146,7 +1391,22 @@
 	Пример:
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=0.22\textwidth]{photo_exphys3s/30.3.jpg}
+		\begin{tikzpicture}
+			\draw[thick] plot[smooth cycle, tension=0.8] coordinates {(-1.5,0.0) (-0.9,0.75) (0.15,0.95) (1.3,0.6) (1.35,-0.05) (0.6,-0.35) (-0.4,-0.36) (-1.3,-0.3)};
+			\draw[phvec] (0.75,-0.32) -- (0.25,-0.375);
+			\draw[thick, phflow=0.82] (-0.07,-1.3) .. controls (-0.1,0.3) and (-0.5,1.2) .. (-2.1,1.4);
+			\draw[thick, phflow=0.82] (-0.03,-1.3) .. controls (0.0,0.0) and (0.6,1.3) .. (1.9,1.65);
+			\draw[phvec] (0.05,0.45) -- (0.05,1.65) node[right] {$\vec{B}$};
+			\node[phdot] at (0.05,0.45) {};
+			\draw[phvec] (-0.8,0.05) -- (-0.8,-0.85) node[left] {$\vec{B}_\textit{инд}$};
+			\node[phdot] at (-0.8,0.05) {};
+			\node[right] at (0.65,-0.75) {$I_\textit{инд}$};
+			\draw[thick, fill=white] (-0.3,-2.5) rectangle (0.2,-1.3);
+			\draw[thick] (-0.3,-1.9) -- (0.2,-1.9);
+			\node[right] at (0.25,-1.55) {N};
+			\node[right] at (0.25,-2.25) {S};
+			\draw[phvec] (-0.9,-2.1) -- node[left] {$\vec{u}$} (-0.9,-1.3);
+		\end{tikzpicture}
 		\caption{Магнит (N, S) приближается к контуру со скоростью $\vec{u}$: $\vec{B}$, $I_\textit{инд}$, $\vec{B}_\textit{инд}$}
 		\label{fig:30.3}
 	\end{figure}
@@ -1191,7 +1451,21 @@
 	\end{enumerate}
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=0.25\textwidth]{photo_exphys3s/31.1.jpg}
+		\begin{tikzpicture}
+			\draw[thick] (-0.17,-1.4) rectangle (0.17,1.4);
+			\node[left] at (-0.2,1.4) {$+$};
+			\node[left] at (-0.2,-1.4) {$-$};
+			\draw[phvec] (0,0) -- (0,1.1);
+			\draw[phvec] (0,0) -- (0,-1.1);
+			\node[phdot] at (0,0) {};
+			\node[right] at (0.2,1.1) {$\vec{F}_\textit{эл}$};
+			\node[right] at (0.2,-0.9) {$\vec{F}_\textit{м}$};
+			\draw[phvec] (0.17,0) -- (1.6,0) node[above] {$\vec{u}$};
+			\draw[phvec] (-0.75,0.9) -- node[left] {$\vec{E}$} (-0.75,-0.8);
+			\node at (-1.5,-0.55) {$l$};
+			\pic at (-1.9,0.15) {phin};
+			\node[left] at (-2.05,0.2) {$\vec{B}$};
+		\end{tikzpicture}
 		\caption{Проводник длины l движется со скоростью $\vec{u}$ в поле $\vec{B}$; $\vec{F}_\textit{м}$, $\vec{F}_\textit{эл}$, $\vec{E}$}
 		\label{fig:31.1}
 	\end{figure}
@@ -1368,7 +1642,12 @@
 	Возьмём некий V:
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=0.25\textwidth]{photo_exphys3s/35.1.jpg}
+		\begin{tikzpicture}
+			\draw[thick] plot[smooth cycle, tension=0.7] coordinates {(-1.0,-0.9) (-0.95,0.1) (-0.45,0.95) (0.3,1.1) (1.0,0.8) (1.15,0) (0.6,-0.85) (-0.15,-1.1)};
+			\node at (-0.1,0.15) {V};
+			\draw[phvec] (1.02,0.75) -- (1.8,1.15) node[right] {$\vec{n}$};
+			\draw (1.05,-0.25) .. controls (1.3,-0.2) .. (1.45,-0.4) node[below right, inner sep=1pt] {$S_0$};
+		\end{tikzpicture}
 		\caption{Объём V, ограниченный поверхностью $S_0$ с нормалью $\vec{n}$}
 		\label{fig:35.1}
 	\end{figure}
@@ -1396,7 +1675,14 @@
 	Снаружи $\sigma = 0$; \quad $t = 0$: $Q(0) = Q_0$
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=0.22\textwidth]{photo_exphys3s/36.1.jpg}
+		\begin{tikzpicture}
+			\draw[thick] (0,0) circle (1.35);
+			\node at (0.1,0.4) {проводник};
+			\node at (0.1,-0.3) {$Q_0$};
+			\node at (-0.8,-0.5) {V};
+			\draw[phvec] (50:1.35) -- (50:2.25) node[right] {$\vec{n}$};
+			\draw (-45:1.35) -- (1.0,-1.35) node[below right, inner sep=1pt] {S};
+		\end{tikzpicture}
 		\caption{Проводник объёма V с зарядом $Q_0$, поверхность S, нормаль $\vec{n}$}
 		\label{fig:36.1}
 	\end{figure}
@@ -2058,9 +2344,40 @@
 	Падающая волна $E$ известна, неизвестны $E_0$ и $E_\textit{пр}$ $\implies$ нужны 2 уравнения.
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=0.4\textwidth]{photo_exphys3s/47.3.jpg}
+		\begin{tikzpicture}
+			\draw[thick] (-2.5,0) -- (2.9,0);
+			\node at (-2.4,0.45) {$n_1$};
+			\node at (-2.4,-0.55) {$n_2$};
+			\draw[phvec] (0,0) -- (43:2.2) node[above right, inner sep=1pt] {$\vec{E}$};
+			\draw[phvec] (0,0) -- (137:2.2) node[above left, inner sep=1pt] {$\vec{E}_0$};
+			\draw[phvec] (207:1.75) -- (0,0);
+			\node[below] at (207:1.75) {$\vec{E}_\textit{пр}$};
+			\draw (0.5,0) arc[start angle=0, end angle=43, radius=0.5];
+			\draw (-0.5,0) arc[start angle=180, end angle=137, radius=0.5];
+			\draw (-0.62,0) arc[start angle=180, end angle=207, radius=0.62];
+			\draw (-0.7,0) arc[start angle=180, end angle=207, radius=0.7];
+			\node at (20:0.78) {$\alpha$};
+			\node at (159:0.8) {$\alpha$};
+			\node at (193:1.0) {$\beta$};
+			\draw[thick, phflow/.list={0.27,0.78}] (1.3,-0.35) -- (1.3,0.35) -- (2.5,0.35) -- (2.5,-0.35) -- cycle;
+			\node[above] at (1.9,0.4) {$x$};
+			\node[below] at (1.9,-0.4) {$x$};
+			\node[below right, inner sep=2pt] at (2.5,0) {$h \to 0$};
+		\end{tikzpicture}
 		\hspace{0.03\textwidth}
-		\includegraphics[width=0.33\textwidth]{photo_exphys3s/47.4.jpg}
+		\begin{tikzpicture}
+			\draw[thick] (-2.4,0) -- (2.3,0);
+			\draw[thick, phflow/.list={0.24,0.72}] (1.4,1.0) -- (0.05,-0.2) -- (0.05,-0.85) -- (1.4,0.35) -- cycle;
+			\node[above left, inner sep=2pt] at (0.75,0.45) {$x$};
+			\node[below right, inner sep=2pt] at (0.8,-0.25) {$x$};
+			\node[right] at (1.4,0.68) {$h \to 0$};
+			\pic at (-1.85,1.3) {phout};
+			\node[right] at (-1.75,1.4) {$\vec{H}_0$};
+			\pic at (-0.45,1.3) {phout};
+			\node[right] at (-0.35,1.4) {$\vec{H}$};
+			\pic at (-1.95,-0.95) {phout};
+			\node[right] at (-1.85,-0.95) {$\vec{H}_\textit{пр}$};
+		\end{tikzpicture}
 		\caption{Контуры на границе $n_1$/$n_2$ ($h \to 0$): для $\vec{E}$ (слева) и для $\vec{H}$ (справа)}
 		\label{fig:47.3}
 	\end{figure}
