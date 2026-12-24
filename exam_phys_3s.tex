@@ -20,16 +20,17 @@
 \usepackage[dvipsnames]{xcolor}
 \definecolor{accentNavy}{RGB}{20, 45, 85}
 
+\usepackage{titlesec} 
 \usepackage{hyperref}
 \hypersetup{
 	colorlinks=true,
 	linkcolor=accentNavy,
+	linktoc=all,
 	citecolor=accentNavy,
 	urlcolor=accentNavy
 }
 
 % Стилизация заголовков
-\usepackage{titlesec}
 \titleformat{\section}
 {\normalfont\Large\bfseries\color{accentNavy}}{\thesection}{1em}{}
 
@@ -43,7 +44,7 @@
 \newcommand{\grad}{\mathop{\mathrm{grad}}\nolimits}
 \newcommand{\divop}{\mathop{\mathrm{div}}\nolimits}
 
-% Векторные рисунки
+% графика
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta, calc, decorations.markings, patterns}
 \tikzset{
@@ -56,7 +57,40 @@
 	pics/phin/.style={code={\draw[thick, fill=white] (0,0) circle (3.2pt); \draw[thick] (45:3.2pt) -- (225:3.2pt) (135:3.2pt) -- (315:3.2pt);}} % вектор от нас
 }
 
+% дизайн
+\usepackage{fancyhdr}
+\newcommand{\feedback}{@ArsenyKrasilnikov}
+\setlength{\headheight}{15pt}
+\addtolength{\topmargin}{-3pt}
+\fancyhf{}
+\fancyhead[C]{\small Нашли проблему? Сообщите об этом: \feedback}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{}
+\pagestyle{fancy}
+
+% Содержание: обычный шрифт, точки до номера страницы
+\makeatletter
+\renewcommand{\l@section}{\@dottedtocline{1}{0em}{2em}}
+\def\@tocrmarg{2.55em plus 1fil}
+% цель ссылки ставится прямо у номера вопроса, чтобы не отрывалась на границе страниц
+\titleformat{\section}
+{\normalfont\Large\bfseries\color{accentNavy}}{\sectionanchor\thesection}{1em}{}
+\let\sectionanchor\@empty
+\let\oldttl@select\ttl@select
+\def\ttl@select#1{%
+  \def\ttl@tmpa{#1}\def\ttl@tmpb{section}%
+  \ifttl@label\ifx\ttl@tmpa\ttl@tmpb
+    \let\sectionanchor\ttl@Hy@saveanchor
+    \let\ttl@Hy@saveanchor\@empty
+  \fi\fi
+  \oldttl@select{#1}}
+\makeatother
+
 \begin{document}
+	\setcounter{tocdepth}{1}
+	\tableofcontents
+	\newpage
 	
 	\section{Закон Кулона. Напряженность электростатического поля. Принцип суперпозиции.} 
 	\subsection{Закон Кулона (1785 г.)}
@@ -110,6 +144,7 @@
 	\end{enumerate}
 	
 	\section{Теорема Гаусса в пустоте}
+	\label{sec:gauss_empty}
 	\begin{figure}[htbp]
 		\centering
 		\includegraphics[width=0.5\textwidth]{photo_exphys3s/2.1.jpg}
@@ -150,13 +185,14 @@
 	Если зарядов несколько $q_1, q_2, ..., q_n$, то по принципу суперпозиции $\Phi = \Phi_1 + \Phi_2 + ... + \Phi_n \implies \oiint\limits_S D_n dS = \sum_i q_i$ 
 	
 	\section{Потенциал электростатического поля. Связь напряженности и потенциала}
+	\label{sec:potential_field}
 	\subsection{Потенциал электростатического поля}
 	Потенциал - энергетическая характеристика электростатического поля, равная работе поля по переносу единичного положительного заряда из данной точки на бесконечность.
 	\[
 	\phi(r) = \sum_i \frac{q_i}{4\pi\epsilon_0 R_i}
 	\] - потенциал электростатического поля, где $\vec{R_i} = \vec{r} - \vec{r_i}$. \\
 	Потенциальная энергия заряда q в точке с потенциалом $\phi$: $W_\textit{п} = q\phi$. \\
-	Работа поля при перемещении заряда q из т. N в т. M: $A_\textit{эл} = q(\phi_N - \phi_M)$. Если $M \to \infty$, то $W_\textit{пот}(\infty) = 0 \implies A_\textit{эл} = q\phi_N$ (вывод см. вопрос 4).
+	Работа поля при перемещении заряда q из т. N в т. M: $A_\textit{эл} = q(\phi_N - \phi_M)$. Если $M \to \infty$, то $W_\textit{пот}(\infty) = 0 \implies A_\textit{эл} = q\phi_N$ (вывод см. \hyperref[sec:potential_meaning]{вопрос 4}).
 	\subsection{Связь напряженности и потенциала} 
 	\begin{figure}[htbp]
 		\centering
@@ -196,12 +232,13 @@
 	\end{figure}
 	
 	\section{Потенциал электростатического поля. Физический смысл потенциала}
+	\label{sec:potential_meaning}
 	\subsection{Потенциал электростатического поля}
 	Потенциал - энергетическая характеристика электростатического поля, равная работе поля по переносу единичного положительного заряда из данной точки на бесконечность.
 	\[
 	\phi(r) = \sum_i \frac{q_i}{4\pi\epsilon_0 R_i}
 	\] - потенциал электростатического поля, где $\vec{R_i} = \vec{r} - \vec{r_i}$. \\
-	Связь с напряженностью (вывод см. вопрос 3): $\vec{E} = -\grad \phi$, $E_l = -\grad_l \phi = -\frac{\partial \phi}{\partial l}$.
+	Связь с напряженностью (вывод см. \hyperref[sec:potential_field]{вопрос 3}): $\vec{E} = -\grad \phi$, $E_l = -\grad_l \phi = -\frac{\partial \phi}{\partial l}$.
 	\subsection{Физический смысл потенциала}
 	\begin{figure}[H]
 		\centering
@@ -249,7 +286,7 @@
 	\begin{enumerate}
 		\item $\oint_L (\vec{E}, d\vec{l}) = \oint_L E_l dl = 0$. Циркуляция вектора напряженности электростатического поля по любому замкнутому контуру равно 0. \\
 		Док-во: $\delta A = (\vec{F}_\textit{эл}, d\vec{l}) = (q\vec{E}, d\vec{l}) = q(\vec{E}, d\vec{l}); A = \oint_L \delta A = 0 \implies \oint_L q(\vec{E}, d\vec{l}) = 0 \implies q \oint (\vec{E}, d\vec{l}) = 0  \implies \oint_L (\vec{E}, d\vec{l}) = 0$
-		\item т. Гаусса $\oiint D_n dS = Q$. Формулировку и доказательство см. вопрос 2. 
+		\item т. Гаусса $\oiint D_n dS = Q$. Формулировку и доказательство см. \hyperref[sec:gauss_empty]{вопрос 2}. 
 	\end{enumerate}
 	
 	\section{Условие равновесного распределения зарядов на примере заряженного проводника}
@@ -608,7 +645,9 @@
 	Вывод: доказав эту теорему Томсон перевел теорию дальнодействия в теорию близкодействия, т.е. определил электрическому полю самостоятельное физическое существование как материального объекта.
 	
 	\section{Постоянный электрический ток. Основные дифференциальные законы постоянного тока}
+	\label{sec:current}
 	\subsection{Постоянный электрический ток}
+	\label{sec:current_def}
 	Электрическим током называют направленное движение электрических зарядов.
 	\[
 	I = \frac{\Delta q}{\Delta t} = \frac{dq}{dt}
@@ -669,7 +708,7 @@
 	\end{enumerate}
 	\section{Постоянный электрический ток. Интегральные законы постоянного тока. Понятие ЭДС источника тока}
 	\subsection{Постоянный электрический ток}
-	см. раздел 16.1
+	см. \hyperref[sec:current_def]{вопрос 16.1}
 	\subsection{Интегральные законы постоянного тока. Понятие ЭДС источника тока}
 	
 	Рассмотрим два участка:
@@ -701,7 +740,7 @@
 	
 	\section{Постоянный электрический ток. Теорема Друде-Лоренца электрического тока в металлах}
 	\subsection{Постоянный электрический ток}
-	см раздел вопроса 16.1
+	см. \hyperref[sec:current_def]{вопрос 16.1}
 	\subsection{Теорема Друде-Лоренца электрического тока в металлах}
 	$v_\textit{тепл} \approx 100 \frac{\textit{км}}{\textit{с}}$, l - длина свободного пробега, $\tau$ - время свободного пробега. \\ 
 	При включении электрического поля появляется скорость движения электронов - т.н. дрейфовая скорость u, приблизительно равная 1 мм/с. \\
@@ -813,6 +852,7 @@
 	\end{enumerate}
 	
 	\section{Векторный магнитный потенциал. Связь индукции магнитного поля с векторным магнитным потенциалом}
+	\label{sec:vector_potential}
 	\subsection{Сведения из векторного анализа}
 	\begin{enumerate}
 		\item $\operatorname{rot}(\phi\vec{a}) = \phi \operatorname{rot}\vec{a} + [\grad \phi, \vec{a}]$
@@ -902,11 +942,12 @@
 	\]
 	
 	\section{Свойство векторного магнитного потенциала}
+	\label{sec:vector_potential_property}
 	Важное свойство векторного магнитного потенциала: в любой точке пространства
 	\[
 	\divop \vec{A} = 0
 	\]
-	Доказательство: вспомним свойства плотности тока (см. вопрос 16): $\divop \vec{j} = 0$; $j_n \big|_{S} = 0$.
+	Доказательство: вспомним свойства плотности тока (см. \hyperref[sec:current]{вопрос 16}): $\divop \vec{j} = 0$; $j_n \big|_{S} = 0$.
 	\[
 	\divop \vec{A} = \frac{\mu_0}{4\pi} \iiint_V \divop_a \frac{\vec{j}}{R} dV; \quad \divop(\phi\vec{a}) = \phi \divop \vec{a} + (\grad \phi, \vec{a}); \quad \phi \equiv \frac{1}{R}, \vec{a} \equiv \vec{j}
 	\]
@@ -930,11 +971,11 @@
 	\section{Теорема Стокса в пустоте в интегральной и дифференциальной формах}
 	\label{sec:stocks_empty}
 	\subsection{Дифференциальная форма}
-	Известно (см. вопрос 20): $\vec{B} = \operatorname{rot}\vec{A}$, $\vec{A} = \frac{\mu_0}{4\pi} \iiint_V \frac{\vec{j}}{R} dV$. В пустоте $\vec{B} = \mu_0 \vec{H}$, тогда:
+	Известно (см. \hyperref[sec:vector_potential]{вопрос 20}): $\vec{B} = \operatorname{rot}\vec{A}$, $\vec{A} = \frac{\mu_0}{4\pi} \iiint_V \frac{\vec{j}}{R} dV$. В пустоте $\vec{B} = \mu_0 \vec{H}$, тогда:
 	\[
 	\mu_0 \vec{H} = \operatorname{rot}\vec{A} \quad \Big| \cdot \operatorname{rot} \implies \operatorname{rot}(\mu_0 \vec{H}) = \operatorname{rot}\operatorname{rot}\vec{A} \implies \mu_0 \operatorname{rot}\vec{H} = -\nabla^2 \vec{A} + \grad \divop \vec{A}
 	\]
-	По свойству векторного магнитного потенциала (см. вопрос 21) $\divop \vec{A} = 0$:
+	По свойству векторного магнитного потенциала (см. \hyperref[sec:vector_potential_property]{вопрос 21}) $\divop \vec{A} = 0$:
 	\[
 	\implies \mu_0 \operatorname{rot}\vec{H} = -\nabla^2 \vec{A}
 	\]
@@ -1094,7 +1135,7 @@
 	
 	\section{Теорема Стокса при наличии магнетика}
 	\label{sec:stocks_magnetic}
-	В пустоте (\hyperref[sec:stocks_empty]{см. вопрос 22}): $\oint_L H_l dl = I$; $\frac{1}{\mu_0} \oint_L B_l dl = I$. \\
+	В пустоте (см. \hyperref[sec:stocks_empty]{вопрос 22}): $\oint_L H_l dl = I$; $\frac{1}{\mu_0} \oint_L B_l dl = I$. \\
 	В веществе к току проводимости добавляются молекулярные токи: $\frac{1}{\mu_0} \oint_L B_l dl = I + I_\textit{мол}$.
 	\begin{figure}[H]
 		\centering
@@ -1513,7 +1554,7 @@
 
 	\section{Закон электромагнитной индукции Фарадея. Возникновение ЭДС индукции при движении проводников в магнитном поле}
 	\subsection{Закон электромагнитной индукции Фарадея}
-	\hyperref[sec:faraday]{см. вопрос 30}.
+	см. \hyperref[sec:faraday]{вопрос 30}.
 	\subsection{Возникновение ЭДС индукции при движении проводников в магнитном поле}
 	\begin{enumerate}
 		\item $\vec{B} = const$
@@ -1586,7 +1627,7 @@
 	\end{enumerate}
 
 	\section{Второй фундаментальный закон Максвелла. Переменное электрическое поле. Ток смещения}
-	1) Уравнение непрерывности (в отсутствии зарядов) и 2) при наличии зарядов - \hyperref[sec:current_inf]{см. вопрос 32}.
+	1) Уравнение непрерывности (в отсутствии зарядов) и 2) при наличии зарядов - см. \hyperref[sec:current_inf]{вопрос 32}.
 	\begin{enumerate}
 		\setcounter{enumi}{2}
 		\item
